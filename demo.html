@@ -8,62 +8,73 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sinhala@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sinhala@5/700.css">
 <style>
-:root{--bg:#0a0f1c;--panel:#121a2e;--line:#243152;--text:#eef2fb;--muted:#9fb0d0;--a:#ffb23e;--b:#3ee0c5}
+:root{--bg:#0a0f1c;--panel:#131d33;--line:#2a3756;--text:#eef2fb;--muted:#a7b6d4;--a:#ffb23e;--b:#3ee0c5}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Noto Sans Sinhala","Iskoola Pota",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;padding-bottom:84px;overflow-x:hidden}
+body{font-family:"Noto Sans Sinhala","Iskoola Pota",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding-bottom:86px;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:980px;margin:0 auto;padding:0 20px}
-.ribbon{background:var(--a);color:#1b1300;text-align:center;font-size:.8rem;font-weight:700;padding:6px 12px}
-.hero{position:relative;min-height:74vh;display:flex;align-items:flex-end}
-#scene{position:absolute;inset:0;width:100%;height:100%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,28,.15),rgba(10,15,28,.96) 82%);pointer-events:none}
-.hero .wrap{position:relative;z-index:2;padding-bottom:44px;width:100%}
-.chip{display:inline-block;padding:5px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(18,26,46,.75);font-size:.82rem;color:var(--b);margin:0 6px 12px 0}
-h1{font-size:clamp(2rem,7vw,3.6rem);line-height:1.15}
-.tagline{color:var(--muted);margin:10px 0 22px;font-size:1.05rem;max-width:560px}
+img{display:block;max-width:100%}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.ribbon{background:var(--a);color:#1b1300;text-align:center;font-size:.78rem;font-weight:700;padding:6px 12px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(10,15,28,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.bar .nm{font-weight:700;font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+.bar a{background:var(--a);color:#1b1300;font-weight:700;padding:9px 16px;border-radius:999px;font-size:.86rem}
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;isolation:isolate}
+.hero .photo{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-2}
+.hero .grad{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,15,28,.35) 0%,rgba(10,15,28,.55) 45%,rgba(10,15,28,.97) 100%)}
+#scene{position:absolute;top:0;right:0;width:55%;height:72%;z-index:-1;opacity:.95}
+@media(max-width:760px){#scene{width:100%;height:46%;opacity:.8}}
+.hero .wrap{position:relative;z-index:2;padding:0 20px 46px;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(10,15,28,.55);backdrop-filter:blur(6px);font-size:.82rem}
+.chip.star{color:#ffd98a;border-color:rgba(255,178,62,.5)}
+h1{font-size:clamp(2.1rem,8vw,4rem);line-height:1.08;letter-spacing:-.5px;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.tagline{color:#dbe4f5;margin:12px 0 24px;font-size:1.08rem;max-width:540px}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:700;border:1px solid var(--line);font-family:inherit;font-size:.96rem;cursor:pointer;background:transparent;color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:14px 24px;border-radius:999px;font-weight:700;border:1px solid rgba(255,255,255,.22);font-family:inherit;font-size:.98rem;cursor:pointer;background:rgba(255,255,255,.06);color:#fff;backdrop-filter:blur(6px)}
 .btn.main{background:var(--a);color:#1b1300;border-color:var(--a)}
-section{padding:54px 0}
-h2{font-size:1.6rem;margin-bottom:6px}
-.sub{color:var(--muted);margin-bottom:22px}
-.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
-.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
-.item small{display:block;color:var(--b)}
+section{padding:52px 0}
+h2{font-size:1.65rem;margin-bottom:4px}
+.sub{color:var(--muted);margin-bottom:24px}
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:170px 170px;gap:12px}
+.gal .cell{border-radius:16px;overflow:hidden;position:relative;background:linear-gradient(135deg,#1a2747,#243a66)}
+.gal .cell:first-child{grid-row:1/3}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal .cell:hover img{transform:scale(1.07)}
+@media(max-width:620px){.gal{grid-template-columns:1fr 1fr;grid-template-rows:130px 130px}.gal .cell:first-child{grid-row:auto;grid-column:1/3}}
+.cols{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:start}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item b{font-weight:700}
+.item small{display:block;color:var(--b);font-weight:700;margin-top:2px}
 .qty{display:flex;align-items:center;gap:10px;font-weight:700}
-.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#0c1324;color:var(--text);font-size:1.1rem;cursor:pointer}
-.total{display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem;margin:16px 0}
+.qty button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#0c1324;color:#fff;font-size:1.15rem;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:1.15rem;margin:16px 0}
 .wa{width:100%;background:#25d366;color:#04210f;border:0;border-radius:14px;padding:15px;font-weight:700;font-family:inherit;font-size:1rem;cursor:pointer}
 .bubble{display:none;margin-top:12px;background:#dcf8c6;color:#10240f;border-radius:12px;padding:12px 14px;font-size:.88rem;white-space:pre-line}
-.info p{color:var(--muted);margin-bottom:12px}
-.info b{color:var(--text);display:block}
-.list a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+.info p{color:var(--muted);margin-bottom:14px;font-size:.95rem}
+.info b{color:var(--text);display:block;margin-bottom:1px}
+.list a{display:block;padding:13px 2px;border-bottom:1px solid var(--line)}
+.list a:last-child{border-bottom:0}
 .list small{color:var(--muted)}
-.pitch{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#101a33;border-top:1px solid var(--a);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:.86rem}
-.pitch a{background:var(--a);color:#1b1300;font-weight:700;padding:8px 16px;border-radius:999px}
-@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.pitch{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#101a33;border-top:1px solid var(--a);padding:9px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:.85rem}
+.pitch b{color:var(--a)}
+.pitch a{background:var(--a);color:#1b1300;font-weight:700;padding:9px 17px;border-radius:999px}
 </style>
 </head>
 <body>
-<div class="ribbon">SAMPLE DEMO · මේක නිල website එක නෙවෙයි · Items සහ මිල sample විතරයි</div>
+<div class="ribbon">SAMPLE DEMO · මේක නිල website එක නෙවෙයි · Photos සහ මිල උදාහරණ විතරයි</div>
 <div id="app"></div>
-<div class="pitch"><span>මේ වගේ website එකක් ඔයාගේ business එකට: <b>රු. 20,000</b></span><a id="pitchBtn" target="_blank" rel="noopener">Inkora එකට WhatsApp කරන්න</a></div>
+<div class="pitch"><span>මේ වගේ website එකක්: <b>රු. 20,000</b></span><a id="pitchBtn" target="_blank" rel="noopener">Inkora එකට WhatsApp කරන්න</a></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-/* ============================================================
-   CONFIG 1: ඔයාගේ විස්තර
-   ============================================================ */
+/* CONFIG 1: ඔයාගේ WhatsApp number (රටේ code එකත් එක්ක, + නැතුව) */
 var STUDIO_WHATSAPP = "94720237972";
 
-/* ============================================================
-   CONFIG 2: BUSINESS LIST. අලුත් demo එකක් = අලුත් පේළියක්.
-   slug  : link එකේ නම  (demo.html?b=slug)
-   type  : rest | gym | car | mart
-   items : (optional) ඇත්ත menu/මිල දාන්න. නැත්නම් sample ඒවා පෙන්නනවා.
-           උදා: items:[["Chicken Kottu",1200],["Fried Rice",1100]]
-   ============================================================ */
+/* CONFIG 2: BUSINESS LIST. items දැම්මොත් ඇත්ත menu එක. photo වෙනම දාන්න ඕන නෑ. */
 var B = [
  {slug:"goals-gym", name:"Goal's Gym", type:"gym", area:"Rajagiriya", phone:"076 345 4848", rating:4.9, reviews:719, cid:"9378348502172757071"},
  {slug:"land-of-kings", name:"Land of Kings Cafe & Restaurant", type:"rest", area:"Battaramulla", phone:"070 339 9599", rating:4.2, reviews:2167, cid:"8596326645931661623"},
@@ -87,108 +98,124 @@ var B = [
  {slug:"wash-my-car", name:"WASH MY CAR", type:"car", area:"Kandy", phone:"077 976 2869", rating:4.5, reviews:43, cid:"7076538504941570716"}
 ];
 
-/* CONFIG 3: business වර්ගය අනුව පාට, වචන, sample items */
-var T = {
- rest:{c1:0xffb23e,c2:0xff6b4a,tag:"Menu එක බලලා, order එක WhatsApp එකෙන් දාන්න.",h:"Menu",cta:"Order එක WhatsApp කරන්න",word:"Order",
-       items:[["Chicken Kottu",1200],["Seafood Fried Rice",1450],["Devilled Chicken",1350],["Iced Coffee",550]]},
- gym:{c1:0x3ee0c5,c2:0x4a8bff,tag:"Package එකක් තෝරලා අදම join වෙන්න.",h:"Membership packages",cta:"Join request එක WhatsApp කරන්න",word:"Join request",
-       items:[["1 Month Membership",5000],["3 Months Membership",13500],["12 Months Membership",45000],["Personal Training session",2000]]},
- car:{c1:0x4a8bff,c2:0x3ee0c5,tag:"Service එක තෝරලා time slot එකක් book කරන්න.",h:"Services",cta:"Booking එක WhatsApp කරන්න",word:"Booking",
-       items:[["Body Wash",1500],["Interior Cleaning",3500],["Cut & Polish",12000],["Full Service",9500]]},
- mart:{c1:0x8be04a,c2:0xffb23e,tag:"බඩු ටික තෝරලා delivery order එක WhatsApp කරන්න.",h:"Order online",cta:"Order එක WhatsApp කරන්න",word:"Order",
-       items:[["Rice 5kg",1300],["Milk Powder 400g",1150],["Eggs (10)",450],["Bread",220]]}
+/* CONFIG 3: වර්ගය අනුව පාට, වචන, sample items, photos */
+var U="https://images.unsplash.com/", OPT="?auto=format&fit=crop&q=70&w=";
+function img(id,w){return U+id+OPT+w;}
+var T={
+ rest:{c1:0xffb23e,c2:0xff6b4a,accent:"#ffb23e",tag:"Menu එක බලලා, order එක WhatsApp එකෙන් දාන්න.",h:"Menu",cta:"Order එක WhatsApp කරන්න",word:"Order",
+   hero:"photo-1517248135467-4c7edcad34c4", gal:["photo-1504674900247-0877df9cc836","photo-1414235077428-338989a2e8c0","photo-1540189549336-e6e99c3679fe"],
+   items:[["Chicken Kottu",1200],["Seafood Fried Rice",1450],["Devilled Chicken",1350],["Iced Coffee",550]]},
+ gym:{c1:0x3ee0c5,c2:0x4a8bff,accent:"#3ee0c5",tag:"Package එකක් තෝරලා අදම join වෙන්න.",h:"Membership packages",cta:"Join request එක WhatsApp කරන්න",word:"Join request",
+   hero:"photo-1534438327276-14e5300c3a48", gal:["photo-1571019613454-1cb2f99b2d8b","photo-1534368420009-621bfab424a8","photo-1517836357463-d25dfeac3438"],
+   items:[["1 Month Membership",5000],["3 Months Membership",13500],["12 Months Membership",45000],["Personal Training session",2000]]},
+ car:{c1:0x4a8bff,c2:0x3ee0c5,accent:"#4a8bff",tag:"Service එක තෝරලා time slot එකක් book කරන්න.",h:"Services",cta:"Booking එක WhatsApp කරන්න",word:"Booking",
+   hero:"photo-1552519507-da3b142c6e3d", gal:["photo-1486006920555-c77dcf18193c","photo-1503376780353-7e6692767b70","photo-1607860108855-64acf2078ed9"],
+   items:[["Body Wash",1500],["Interior Cleaning",3500],["Cut & Polish",12000],["Full Service",9500]]},
+ mart:{c1:0x8be04a,c2:0xffb23e,accent:"#8be04a",tag:"බඩු ටික තෝරලා delivery order එක WhatsApp කරන්න.",h:"Order online",cta:"Order එක WhatsApp කරන්න",word:"Order",
+   hero:"photo-1542838132-92c53300491e", gal:["photo-1556767576-5ec41e3239ea","photo-1578916171728-46686eac8d58","photo-1583258292688-d0213dc5a3a8"],
+   items:[["Rice 5kg",1300],["Milk Powder 400g",1150],["Eggs (10)",450],["Bread",220]]}
 };
 
-/* ================= මෙතනින් පහළ වෙනස් කරන්න ඕන නෑ ================= */
-function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-function money(n){ return "රු. " + n.toLocaleString("en-US"); }
-var app = document.getElementById("app");
-var slug = new URLSearchParams(location.search).get("b");
-var biz = B.filter(function(x){ return x.slug === slug; })[0];
-document.getElementById("pitchBtn").href = "https://wa.me/" + STUDIO_WHATSAPP + "?text=" +
-  encodeURIComponent("Hello Inkora, මම " + (biz ? biz.name + " demo එක" : "demo එක") + " බැලුවා. මට විස්තර දැනගන්න ඕන.");
+/* ================= පහළ වෙනස් කරන්න ඕන නෑ ================= */
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function money(n){return "රු. "+n.toLocaleString("en-US");}
+function safeImg(src){var im=new Image();im.loading="lazy";im.src=src;im.onerror=function(){im.remove();};return im;}
+var app=document.getElementById("app");
+var slug=new URLSearchParams(location.search).get("b");
+var biz=B.filter(function(x){return x.slug===slug;})[0];
+document.getElementById("pitchBtn").href="https://wa.me/"+STUDIO_WHATSAPP+"?text="+encodeURIComponent("Hello Inkora, මම "+(biz?biz.name+" demo එක":"demo එක")+" බැලුවා. මට විස්තර දැනගන්න ඕන.");
 
-if (!biz) {
-  var w = el("div", "wrap"); w.style.paddingTop = "40px";
-  w.appendChild(el("h2", null, "Demo links (" + B.length + ")"));
-  w.appendChild(el("p", "sub", "Link එකක් ඔබලා open කරලා, address bar එකේ link එක copy කරන්න."));
-  var l = el("div", "card list");
-  B.forEach(function(x){ var a = el("a"); a.href = "?b=" + x.slug; a.textContent = x.name + " "; a.appendChild(el("small", null, "· " + x.area + " · ?b=" + x.slug)); l.appendChild(a); });
-  w.appendChild(l); app.appendChild(w);
-} else {
-  var t = T[biz.type], items = biz.items || t.items, qty = items.map(function(){ return 0; }); qty[0] = 1;
-  document.title = biz.name + " | Sample demo";
+if(!biz){
+ var w=el("div","wrap");w.style.paddingTop="40px";
+ w.appendChild(el("h2",null,"Demo links ("+B.length+")"));
+ w.appendChild(el("p","sub","නමක් ඔබලා open කරලා, address bar එකේ link එක copy කරන්න."));
+ var l=el("div","card list");
+ B.forEach(function(x){var a=el("a");a.href="?b="+x.slug;a.textContent=x.name+" ";a.appendChild(el("small",null,"· "+x.area+" · ?b="+x.slug));l.appendChild(a);});
+ w.appendChild(l);app.appendChild(w);
+}else{
+ var t=T[biz.type],items=biz.items||t.items,qty=items.map(function(){return 0;});qty[0]=1;
+ document.title=biz.name+" | Sample demo";
+ document.documentElement.style.setProperty("--a",t.accent);
 
-  var hero = el("div", "hero"); var cv = el("canvas"); cv.id = "scene"; hero.appendChild(cv);
-  var hw = el("div", "wrap");
-  hw.appendChild(el("span", "chip", "📍 " + biz.area));
-  hw.appendChild(el("span", "chip", "★ " + biz.rating.toFixed(1) + " Google rating · reviews " + biz.reviews.toLocaleString("en-US")));
-  hw.appendChild(el("h1", null, biz.name));
-  hw.appendChild(el("p", "tagline", t.tag));
-  var bt = el("div", "btns");
-  var b1 = el("a", "btn main", t.h + " බලන්න"); b1.href = "#order";
-  var b2 = el("a", "btn", "📞 " + biz.phone); b2.href = "tel:" + biz.phone.replace(/\s/g, "");
-  var b3 = el("a", "btn", "Google Maps"); b3.href = "https://maps.google.com/maps?cid=" + biz.cid; b3.target = "_blank"; b3.rel = "noopener";
-  bt.appendChild(b1); bt.appendChild(b2); bt.appendChild(b3); hw.appendChild(bt); hero.appendChild(hw); app.appendChild(hero);
+ var bar=el("div","bar"),bw=el("div","wrap");
+ bw.appendChild(el("div","nm",biz.name));
+ var ba=el("a",null,t.h+" / Order");ba.href="#order";bw.appendChild(ba);bar.appendChild(bw);app.appendChild(bar);
 
-  var sec = el("section"); sec.id = "order"; var sw = el("div", "wrap");
-  sw.appendChild(el("h2", null, t.h));
-  sw.appendChild(el("p", "sub", "තෝරන්න, ගාණ බලන්න, එක button එකකින් යවන්න."));
-  var cols = el("div", "cols"), card = el("div", "card"), box = el("div");
-  var tot = el("div", "total"), totL = el("span", null, "Total"), totV = el("span"); tot.appendChild(totL); tot.appendChild(totV);
-  var wa = el("button", "wa", t.cta); wa.type = "button"; var msg = el("div", "bubble");
-  function total(){ return items.reduce(function(s, it, i){ return s + it[1] * qty[i]; }, 0); }
-  function draw(){
-    box.textContent = "";
-    items.forEach(function(it, i){
-      var r = el("div", "item"), n = el("div", null, it[0]); n.appendChild(el("small", null, money(it[1])));
-      var q = el("div", "qty"), m = el("button", null, "−"), c = el("span", null, qty[i]), p = el("button", null, "+");
-      m.type = p.type = "button"; m.setAttribute("aria-label", "අඩු කරන්න"); p.setAttribute("aria-label", "එකතු කරන්න");
-      m.onclick = function(){ if (qty[i] > 0) { qty[i]--; draw(); } }; p.onclick = function(){ qty[i]++; draw(); };
-      q.appendChild(m); q.appendChild(c); q.appendChild(p); r.appendChild(n); r.appendChild(q); box.appendChild(r);
-    });
-    totV.textContent = money(total()); msg.style.display = "none";
-  }
-  wa.onclick = function(){
-    var lines = []; items.forEach(function(it, i){ if (qty[i]) lines.push(qty[i] + " x " + it[0]); });
-    msg.textContent = lines.length
-      ? "ඇත්ත site එකේදී මේ message එක කෙලින්ම " + biz.name + " එකේ WhatsApp එකට එනවා:\n\n" + t.word + ":\n" + lines.join("\n") + "\nTotal: " + money(total())
-      : "මුලින් item එකක් තෝරන්න.";
-    msg.style.display = "block";
-  };
-  card.appendChild(box); card.appendChild(tot); card.appendChild(wa); card.appendChild(msg);
-  var info = el("div", "card info");
-  [["Location", biz.area + " · Google Maps button එකෙන් directions"], ["Call", biz.phone], ["Opening hours", "ඔයාලගේ වෙලාවල් මෙතන පෙන්නනවා"], ["Photos", "ඔයාලගේ තැනේ photos gallery එකක් මෙතනට එනවා"]]
-    .forEach(function(r){ var p = el("p"); p.appendChild(el("b", null, r[0])); p.appendChild(document.createTextNode(r[1])); info.appendChild(p); });
-  cols.appendChild(card); cols.appendChild(info); sw.appendChild(cols); sec.appendChild(sw); app.appendChild(sec);
-  draw();
+ var hero=el("div","hero");
+ var ph=el("div","photo");ph.style.backgroundImage="url('"+img(t.hero,1400)+"'), linear-gradient(135deg,#17233f,#0a0f1c)";hero.appendChild(ph);
+ hero.appendChild(el("div","grad"));
+ var cv=el("canvas");cv.id="scene";hero.appendChild(cv);
+ var hw=el("div","wrap");
+ var chips=el("div","chips");
+ chips.appendChild(el("span","chip","📍 "+biz.area));
+ chips.appendChild(el("span","chip star","★ "+biz.rating.toFixed(1)+" · reviews "+biz.reviews.toLocaleString("en-US")));
+ hw.appendChild(chips);
+ hw.appendChild(el("h1",null,biz.name));
+ hw.appendChild(el("p","tagline",t.tag));
+ var bt=el("div","btns");
+ var b1=el("a","btn main",t.h+" බලන්න");b1.href="#order";
+ var b2=el("a","btn","📞 "+biz.phone);b2.href="tel:"+biz.phone.replace(/\s/g,"");
+ var b3=el("a","btn","🗺️ Google Maps");b3.href="https://maps.google.com/maps?cid="+biz.cid;b3.target="_blank";b3.rel="noopener";
+ bt.appendChild(b1);bt.appendChild(b2);bt.appendChild(b3);hw.appendChild(bt);hero.appendChild(hw);app.appendChild(hero);
 
-  /* 3D hero */
-  (function(){
-    if (typeof THREE === "undefined") return;
-    var R; try { R = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); } catch (e) { return; }
-    var small = innerWidth < 720; R.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 2));
-    var S = new THREE.Scene(), C = new THREE.PerspectiveCamera(50, 1, .1, 100); C.position.z = 9;
-    var G = new THREE.Group(); S.add(G);
-    var geo = biz.type === "gym" ? new THREE.OctahedronGeometry(2.3, 0) : biz.type === "car" ? new THREE.TorusGeometry(1.9, .7, 12, 40)
-            : biz.type === "mart" ? new THREE.BoxGeometry(2.8, 2.8, 2.8) : new THREE.TorusKnotGeometry(1.5, .5, 90, 12);
-    var core = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color: 0x34508f, roughness: .3, metalness: .7, flatShading: true}));
-    var wire = new THREE.Mesh(new THREE.IcosahedronGeometry(3.4, 1), new THREE.MeshBasicMaterial({color: t.c1, wireframe: true, transparent: true, opacity: .28}));
-    G.add(core, wire);
-    var n = small ? 300 : 700, P = new Float32Array(n * 3); for (var i = 0; i < n * 3; i++) P[i] = (Math.random() - .5) * 26;
-    var pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(P, 3));
-    var st = new THREE.Points(pg, new THREE.PointsMaterial({color: 0x9fb0d0, size: .05})); S.add(st);
-    S.add(new THREE.AmbientLight(0xffffff, .5));
-    var l1 = new THREE.PointLight(t.c1, 1.8, 40); l1.position.set(6, 5, 7); S.add(l1);
-    var l2 = new THREE.PointLight(t.c2, 1.5, 40); l2.position.set(-7, -4, 5); S.add(l2);
-    function size(){ var w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); C.aspect = w / h; C.updateProjectionMatrix();
-      G.position.set(w > 900 ? 3.2 : 0, w > 900 ? .6 : 1.8, 0); G.scale.setScalar(w > 900 ? 1 : .6); }
-    size(); addEventListener("resize", size);
-    var vis = true; if ("IntersectionObserver" in window) new IntersectionObserver(function(e){ vis = e[0].isIntersecting; }).observe(cv);
-    var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    (function f(ms){ if (!still) requestAnimationFrame(f); if (!vis || document.hidden) return; var s = (ms || 0) * .001;
-      core.rotation.y = s * .3; core.rotation.x = s * .15; wire.rotation.y = -s * .12; st.rotation.y = s * .02; R.render(S, C); })(0);
-  })();
+ var gs=el("section"),gw=el("div","wrap");
+ gw.appendChild(el("h2",null,"Gallery"));
+ gw.appendChild(el("p","sub","ඇත්ත site එකේදී ඔයාලගේම photos මෙතනට එනවා."));
+ var gal=el("div","gal");
+ [t.gal[0],t.gal[1],t.gal[2],t.hero].forEach(function(id){var c=el("div","cell");c.appendChild(safeImg(img(id,700)));gal.appendChild(c);});
+ gw.appendChild(gal);gs.appendChild(gw);app.appendChild(gs);
+
+ var sec=el("section");sec.id="order";var sw=el("div","wrap");
+ sw.appendChild(el("h2",null,t.h));
+ sw.appendChild(el("p","sub","තෝරන්න, ගාණ බලන්න, එක button එකකින් යවන්න."));
+ var cols=el("div","cols"),card=el("div","card"),box=el("div");
+ var tot=el("div","total"),totL=el("span",null,"Total"),totV=el("span");tot.appendChild(totL);tot.appendChild(totV);
+ var wa=el("button","wa",t.cta);wa.type="button";var msg=el("div","bubble");
+ function total(){return items.reduce(function(s,it,i){return s+it[1]*qty[i];},0);}
+ function draw(){
+  box.textContent="";
+  items.forEach(function(it,i){
+   var r=el("div","item"),n=el("div");n.appendChild(el("b",null,it[0]));n.appendChild(el("small",null,money(it[1])));
+   var q=el("div","qty"),m=el("button",null,"−"),c=el("span",null,qty[i]),p=el("button",null,"+");
+   m.type=p.type="button";m.setAttribute("aria-label","අඩු");p.setAttribute("aria-label","එකතු");
+   m.onclick=function(){if(qty[i]>0){qty[i]--;draw();}};p.onclick=function(){qty[i]++;draw();};
+   q.appendChild(m);q.appendChild(c);q.appendChild(p);r.appendChild(n);r.appendChild(q);box.appendChild(r);
+  });
+  totV.textContent=money(total());msg.style.display="none";
+ }
+ wa.onclick=function(){
+  var lines=[];items.forEach(function(it,i){if(qty[i])lines.push(qty[i]+" x "+it[0]);});
+  msg.textContent=lines.length?"ඇත්ත site එකේදී මේ message එක කෙලින්ම "+biz.name+" එකේ WhatsApp එකට එනවා:\n\n"+t.word+":\n"+lines.join("\n")+"\nTotal: "+money(total()):"මුලින් item එකක් තෝරන්න.";
+  msg.style.display="block";
+ };
+ card.appendChild(box);card.appendChild(tot);card.appendChild(wa);card.appendChild(msg);
+ var info=el("div","card info");
+ [["📍 Location",biz.area+" · Maps button එකෙන් directions"],["📞 Call",biz.phone],["🕒 Opening hours","ඔයාලගේ වෙලාවල් මෙතන පෙන්නනවා"],["⭐ Google rating",biz.rating.toFixed(1)+" ("+biz.reviews.toLocaleString("en-US")+" reviews)"]]
+  .forEach(function(r){var p=el("p");p.appendChild(el("b",null,r[0]));p.appendChild(document.createTextNode(r[1]));info.appendChild(p);});
+ cols.appendChild(card);cols.appendChild(info);sw.appendChild(cols);sec.appendChild(sw);app.appendChild(sec);
+ draw();
+
+ (function(){
+  if(typeof THREE==="undefined")return;
+  var R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){return;}
+  var small=innerWidth<760;R.setPixelRatio(Math.min(devicePixelRatio||1,small?1.5:2));
+  var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(50,1,.1,100);C.position.z=8;
+  var G=new THREE.Group();S.add(G);
+  var geo=biz.type==="gym"?new THREE.OctahedronGeometry(2.1,0):biz.type==="car"?new THREE.TorusGeometry(1.7,.62,16,48)
+         :biz.type==="mart"?new THREE.DodecahedronGeometry(2.1,0):new THREE.IcosahedronGeometry(2.1,0);
+  var core=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x33528f,roughness:.25,metalness:.75,flatShading:true}));
+  var wire=new THREE.Mesh(new THREE.IcosahedronGeometry(2.9,1),new THREE.MeshBasicMaterial({color:t.c1,wireframe:true,transparent:true,opacity:.3}));
+  G.add(core,wire);
+  S.add(new THREE.AmbientLight(0xffffff,.55));
+  var l1=new THREE.PointLight(t.c1,2,40);l1.position.set(6,5,7);S.add(l1);
+  var l2=new THREE.PointLight(t.c2,1.7,40);l2.position.set(-7,-4,5);S.add(l2);
+  function size(){var w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();G.scale.setScalar(small?.78:1);}
+  size();addEventListener("resize",size);
+  var vis=true;if("IntersectionObserver" in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;}).observe(cv);
+  var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  (function f(ms){if(!still)requestAnimationFrame(f);if(!vis||document.hidden)return;var s=(ms||0)*.001;
+   core.rotation.y=s*.32;core.rotation.x=s*.16;wire.rotation.y=-s*.14;wire.rotation.z=s*.1;R.render(S,C);})(0);
+ })();
 }
 </script>
 </body>
