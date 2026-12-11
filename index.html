@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkora Web Studio | 3D websites for Sri Lankan businesses</title>
+<meta name="description" content="Inkora Web Studio: WhatsApp orders සහ bookings ගන්න 3D, mobile-friendly websites. මුලින්ම නොමිලේ demo එකක් බලන්න.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sinhala@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sinhala@5/700.css">
+<style>
+/* ============ CONFIG: වෙනස් කරන්න ඕන දේවල් මෙතන ============ */
+:root{
+  --bg:#0a0f1c; --panel:#121a2e; --line:#243152;
+  --text:#eef2fb; --muted:#9fb0d0;
+  --accent:#ffb23e; --accent2:#3ee0c5;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans Sinhala","Iskoola Pota",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(10,15,28,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-weight:700;font-size:1.1rem;letter-spacing:.3px}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:22px;font-size:.92rem;color:var(--muted)}
+nav a:hover{color:var(--text)}
+.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:700;font-size:.98rem;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn-main{background:var(--accent);color:#1b1300}
+.btn-main:hover{filter:brightness(1.08)}
+.btn-ghost{border-color:var(--line);color:var(--text);background:transparent}
+.btn-ghost:hover{border-color:var(--accent2)}
+.btn-sm{padding:9px 16px;font-size:.86rem}
+
+.hero{position:relative;min-height:88vh;display:flex;align-items:center}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(10,15,28,.25),rgba(10,15,28,.92) 70%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:60px}
+.tag{display:inline-block;padding:5px 14px;border:1px solid var(--line);border-radius:999px;font-size:.82rem;color:var(--accent2);margin-bottom:18px;background:rgba(18,26,46,.7)}
+h1{font-size:clamp(1.9rem,5.4vw,3.4rem);line-height:1.25;max-width:720px}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{margin:18px 0 28px;max-width:560px;color:var(--muted);font-size:1.05rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.trust{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.88rem;color:var(--muted)}
+.trust b{color:var(--accent2);font-weight:700}
+
+section{padding:76px 0;scroll-margin-top:62px}
+h2{font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.3;margin-bottom:10px}
+.sub{color:var(--muted);max-width:620px;margin-bottom:34px}
+.grid{display:grid;gap:18px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent2)}
+.card h3{font-size:1.12rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.94rem}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(62,224,197,.12);margin-bottom:14px;font-size:1.4rem}
+
+.steps{counter-reset:s}
+.step{position:relative;padding-left:62px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--accent);color:#1b1300}
+
+.price{display:flex;flex-direction:column}
+.price .amt{font-size:1.9rem;font-weight:700;margin:6px 0 2px}
+.price .amt small{font-size:.85rem;color:var(--muted);font-weight:400}
+.price ul{list-style:none;margin:14px 0 22px;flex:1}
+.price li{padding:6px 0 6px 26px;position:relative;font-size:.94rem;color:var(--muted)}
+.price li::before{content:"✓";position:absolute;left:0;color:var(--accent2);font-weight:700}
+.best{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.badge{align-self:flex-start;background:var(--accent);color:#1b1300;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.note{margin-top:22px;padding:18px 22px;border:1px dashed var(--line);border-radius:var(--radius);color:var(--muted);font-size:.93rem}
+.note b{color:var(--text)}
+
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:10px;color:var(--muted);font-size:.95rem}
+
+.form{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;max-width:620px}
+label{display:block;font-size:.9rem;margin:14px 0 6px;color:var(--muted)}
+input,select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#0c1324;color:var(--text);font-family:inherit;font-size:1rem}
+input:focus,select:focus{outline:2px solid var(--accent2);outline-offset:1px}
+.form .btn{margin-top:20px;width:100%}
+.safe{font-size:.82rem;color:var(--muted);margin-top:12px}
+
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
+.float{position:fixed;right:18px;bottom:18px;z-index:30;background:#25d366;color:#04210f;font-weight:700;padding:13px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.live{display:grid;grid-template-columns:1fr 340px;gap:44px;align-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tab{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-family:inherit;cursor:pointer;font-size:.9rem}
+.tab.on{background:var(--accent2);color:#04211c;border-color:var(--accent2);font-weight:700}
+.wins{list-style:none}
+.wins li{padding:8px 0 8px 30px;position:relative;color:var(--muted)}
+.wins li::before{content:"✓";position:absolute;left:0;color:var(--accent2);font-weight:700}
+.wins b{color:var(--text)}
+.phone{background:#fff;color:#14181f;border-radius:34px;border:8px solid #1d2740;padding:20px 16px 16px;box-shadow:0 30px 60px rgba(0,0,0,.5);min-height:540px;display:flex;flex-direction:column}
+.ph-top{font-weight:700;font-size:1.08rem}
+.ph-sub{font-size:.78rem;color:#6a7385;margin-bottom:8px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #eceff5;font-size:.9rem}
+.item small{display:block;color:#6a7385}
+.qty{display:flex;align-items:center;gap:8px;font-weight:700}
+.qty button{width:32px;height:32px;border-radius:50%;border:1px solid #cfd6e4;background:#fff;font-size:1.05rem;cursor:pointer;color:#14181f}
+.ph-foot{margin-top:auto}
+.ph-total{display:flex;justify-content:space-between;font-weight:700;margin:12px 0}
+.ph-btn{background:#25d366;color:#04210f;border:0;border-radius:12px;padding:13px;font-weight:700;font-family:inherit;font-size:.95rem;cursor:pointer;width:100%}
+.bubble{margin-top:10px;background:#dcf8c6;border-radius:12px;padding:10px 12px;font-size:.82rem;white-space:pre-line;display:none}
+.offer{max-width:680px;margin:0 auto}
+.offer .amt{font-size:2.6rem}
+.offer .amt small{display:block;margin-top:2px}
+.offer ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));column-gap:20px}
+.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;max-width:680px;margin:22px auto 0}
+.pay div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:.92rem;color:var(--muted)}
+.pay b{display:block;color:var(--text);font-size:1.05rem}
+@media(max-width:860px){.live{grid-template-columns:1fr}.phone{max-width:360px;width:100%;margin:0 auto}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:720px){nav{display:none}section{padding:56px 0}.hero{min-height:82vh}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Inkora <span>Web Studio</span></a>
+    <nav>
+      <a href="#live">Live demo</a>
+      <a href="#who">කාටද</a>
+      <a href="#how">වැඩ කරන විදිහ</a>
+      <a href="#pricing">මිල ගණන්</a>
+      <a href="#faq">ප්‍රශ්න</a>
+    </nav>
+    <a class="btn btn-main btn-sm" data-wa="Hello Inkora, මට free demo එකක් ඕන." href="#demo">Free demo</a>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="tag">ලංකාවේ businesses වලට 3D websites</span>
+    <h1>Google එකෙන් බලන කෙනා <em>WhatsApp order</em> එකක් දක්වා ගේන website එකක්</h1>
+    <p class="lead">ඔයාගේ business එකේ නමට, ඔයාගේ photos දාලා sample website එකක් අපි මුලින්ම හදලා පෙන්නනවා. කැමති නම් විතරක් ගෙවන්න.</p>
+    <div class="cta">
+      <a class="btn btn-main" href="#demo">නොමිලේ demo එකක් ඉල්ලන්න</a>
+      <a class="btn btn-ghost" href="#live">Live demo එක අත්හදා බලන්න</a>
+    </div>
+    <div class="trust">
+      <span>සම්පූර්ණ site එක <b>රු. 20,000</b></span>
+      <span><b>50%</b> advance, ඉතුරු ටික live කරන්න කලින්</span>
+      <span><b>2</b> නොමිලේ revisions</span>
+      <span>දවස් <b>14</b>ක bug fixes</span>
+    </div>
+  </div>
+</div>
+
+<section id="live" style="background:#0c1324">
+  <div class="wrap live">
+    <div>
+      <h2 class="reveal">ඔයාගේ customer දකින්නේ මේකයි</h2>
+      <p class="sub reveal">Business වර්ගයක් තෝරලා, items add කරලා, order button එක ඔබලා බලන්න. ඇත්ත site එකේදී මේ message එක කෙලින්ම ඔයාගේ WhatsApp එකට එනවා.</p>
+      <div class="tabs reveal" id="tabs"></div>
+      <ul class="wins reveal">
+        <li><b>Commission නෑ.</b> Order එක එන්නේ කෙලින්ම ඔයාගේ WhatsApp එකට.</li>
+        <li><b>Google Maps එකට link වෙනවා.</b> Listing එකේ "Website" button එකෙන් customer මෙතනට එනවා.</li>
+        <li><b>QR code එකක්.</b> Table එකට, counter එකට, bill එකට ගහන්න.</li>
+        <li><b>මිල ඔයාටම වෙනස් කරන්න පුළුවන්.</b> Google Sheet එකක ගාණ වෙනස් කළාම site එකත් වෙනස් වෙනවා.</li>
+      </ul>
+    </div>
+    <div class="phone reveal" aria-label="Sample order demo">
+      <div class="ph-top" id="phName"></div>
+      <div class="ph-sub" id="phSub"></div>
+      <div id="phItems"></div>
+      <div class="ph-foot">
+        <div class="ph-total"><span>Total</span><span id="phTotal">රු. 0</span></div>
+        <button class="ph-btn" id="phBtn" type="button">WhatsApp එකෙන් යවන්න</button>
+        <div class="bubble" id="phMsg"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="who">
+  <div class="wrap">
+    <h2 class="reveal">ඔයාගේ business එකට ගැලපෙන විදිහට</h2>
+    <p class="sub reveal">හැම site එකක්ම phone එකට හරියන්න හදනවා. Customer ට කරන්න තියෙන්නේ බලලා WhatsApp button එක ඔබන එක විතරයි.</p>
+    <div class="grid g4">
+      <div class="card reveal"><div class="ico">🍽️</div><h3>Restaurants සහ cafes</h3><p>Menu එක මිල එක්ක, table reservation, takeout order එක WhatsApp එකට.</p></div>
+      <div class="card reveal"><div class="ico">🏋️</div><h3>Gyms සහ fitness</h3><p>Membership packages, trainers, opening hours, join වෙන්න එක button එකක්.</p></div>
+      <div class="card reveal"><div class="ico">🚗</div><h3>Car wash සහ service</h3><p>Service price list, time slot එකක් book කරන්න form එකක්, location map.</p></div>
+      <div class="card reveal"><div class="ico">🛒</div><h3>Mini marts සහ shops</h3><p>Product list එකෙන් තෝරලා delivery order එක WhatsApp එකට යවන්න.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="background:#0c1324">
+  <div class="wrap">
+    <h2 class="reveal">වැඩ කරන විදිහ</h2>
+    <p class="sub reveal">සල්ලි ගෙවන්න කලින් ඔයාට ලැබෙන දේ බලාගන්න පුළුවන්.</p>
+    <div class="grid g3 steps">
+      <div class="card step reveal"><h3>නොමිලේ demo එක</h3><p>Business නම, වර්ගය, photos කීපයක් එවන්න. ඔයාගේ නමට sample site එකක් හදලා link එක WhatsApp කරනවා.</p></div>
+      <div class="card step reveal"><h3>ලියපු agreement එක</h3><p>කැමති නම් scope එක, අවසාන මිල, delivery date එක ලියලා එවනවා. එකඟ වුණාම 50% advance.</p></div>
+      <div class="card step reveal"><h3>Live කිරීම</h3><p>Revisions 2ක් නොමිලේ. ඔයා OK කිව්වම ඉතුරු 50% ගෙවලා site එක live වෙනවා. ඊට පස්සේ දවස් 14ක bug fixes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2 class="reveal" style="text-align:center">එකම package එකයි. ඔක්කොම ඇතුළත්.</h2>
+    <p class="sub reveal" style="margin-left:auto;margin-right:auto;text-align:center">Launch මිල පළවෙනි customers 10 දෙනාට විතරයි.</p>
+    <div class="card price best offer reveal">
+      <span class="badge">Launch මිල</span>
+      <h3>Premium website</h3>
+      <div class="amt">රු. 20,000 <small>එක පාරක් විතරයි</small></div>
+      <ul>
+        <li>3D hero එකක් එක්ක custom design</li>
+        <li>Menu / packages / price list</li>
+        <li>WhatsApp order හෝ booking form</li>
+        <li>Google Map, opening hours, gallery</li>
+        <li>සිංහල + English</li>
+        <li>Table / counter එකට QR code</li>
+        <li>මිල වෙනස් කරන්න Google Sheet එකක්</li>
+        <li>Revisions 2ක්, දවස් 14ක bug fixes</li>
+      </ul>
+      <a class="btn btn-main" data-wa="Hello Inkora, මට රු. 20,000 Premium website එක ගැන දැනගන්න ඕන." href="#demo">නොමිලේ demo එකෙන් පටන් ගන්න</a>
+    </div>
+    <div class="pay">
+      <div class="reveal"><b>1. Demo එක: නොමිලේ</b>කැමති නැත්නම් කිසිම ගෙවීමක් නෑ.</div>
+      <div class="reveal"><b>2. Advance: රු. 10,000</b>ලියපු agreement එකට එකඟ වුණාට පස්සේ.</div>
+      <div class="reveal"><b>3. ඉතුරු රු. 10,000</b>ඔයා site එක OK කරලා, live කරන්න කලින්.</div>
+    </div>
+    <div class="note reveal" style="max-width:680px;margin-left:auto;margin-right:auto"><b>Monthly care: රු. 2,500 (මාසෙකට, කැමති නම් විතරක්).</b> Hosting, මාසෙකට පොඩි updates 2ක්, bug fixes. Domain එක (.lk / .com) ඔයාගේ නමින්, registrar ගේ මිලටම. Login එකක් තියෙන admin panel, card payments, POS sync වෙනම මිල කරනවා.</div>
+  </div>
+</section>
+
+<section id="faq" style="background:#0c1324">
+  <div class="wrap">
+    <h2 class="reveal">නිතර අහන ප්‍රශ්න</h2>
+    <details class="reveal"><summary>Demo එකට සල්ලි ගෙවන්න ඕනද?</summary><p>නෑ. Demo එක නොමිලේ. එය order එකක් හෝ ගෙවීමක් නෙවෙයි. කැමති නම් විතරක් ඉස්සරහට යමු.</p></details>
+    <details class="reveal"><summary>අපිට Facebook page එකක් තියෙනවා. Website එකක් ඕනද?</summary><p>FB page එක තියාගන්න. Website එකෙන් වෙන්නේ Google එකෙන් හොයන කෙනෙක්ට මිල සහ විස්තර එක තැනකින් බලලා එක click එකෙන් WhatsApp කරන්න පුළුවන් වෙන එක.</p></details>
+    <details class="reveal"><summary>ගෙවන්නේ කොහොමද?</summary><p>Demo එක නොමිලේ. වැඩේ පටන් ගන්න රු. 10,000 advance, site එක live කරන්න කලින් ඉතුරු රු. 10,000. Bank transfer එකෙන්. හැම ගෙවීමකටම WhatsApp එකෙන් receipt එකක් එවනවා.</p></details>
+    <details class="reveal"><summary>කොච්චර දවස් යනවද?</summary><p>Photos සහ price list එක ලැබුණට පස්සේ සාමාන්‍යයෙන් දවස් 5-7ක්. හරියටම date එක agreement එකේ ලියනවා.</p></details>
+    <details class="reveal"><summary>මොනවද එවන්න එපා?</summary><p>Passwords, OTP codes, bank හෝ card විස්තර, customer lists කවදාවත් එවන්න එපා. අපි ඒවා ඉල්ලන්නේ නෑ.</p></details>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <h2 class="reveal">නොමිලේ demo එකක් ඉල්ලන්න</h2>
+    <p class="sub reveal">මේක පුරවලා button එක එබුවම ඔයාගේ WhatsApp එක open වෙනවා. Send කරන්නේ ඔයාමයි.</p>
+    <form class="form reveal" id="f">
+      <label for="bn">Business එකේ නම</label>
+      <input id="bn" required maxlength="80" autocomplete="organization">
+      <label for="bt">Business වර්ගය</label>
+      <select id="bt"><option>Restaurant / cafe</option><option>Gym / fitness</option><option>Car wash / service</option><option>Mini mart / shop</option><option>වෙනත්</option></select>
+      <label for="ar">නගරය</label>
+      <input id="ar" maxlength="60" autocomplete="address-level2">
+      <button class="btn btn-main" type="submit">WhatsApp එකෙන් යවන්න</button>
+      <p class="safe">මේ form එක කිසිම දෙයක් save කරන්නේ නෑ. Passwords, OTP, bank විස්තර මෙතන ලියන්න එපා.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--text)">Inkora Web Studio</b><br>WhatsApp orders සහ bookings ගන්න websites.</div>
+    <div>WhatsApp / Call: <a href="tel:+94720237972">072 023 7972</a><br>Email: <a href="mailto:hello@inkoradesk.dpdns.org">hello@inkoradesk.dpdns.org</a></div>
+  </div>
+</footer>
+
+<a class="float" data-wa="Hello Inkora, මට website එකක් ගැන කතා කරන්න ඕන." href="#demo">WhatsApp</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ============ CONFIG ============ */
+var WHATSAPP = "94720237972"; // රටේ code එකත් එක්ක, + නැතුව
+
+function wa(text){ return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text); }
+document.querySelectorAll("[data-wa]").forEach(function(a){
+  a.href = wa(a.getAttribute("data-wa")); a.target = "_blank"; a.rel = "noopener";
+});
+document.getElementById("f").addEventListener("submit", function(e){
+  e.preventDefault();
+  var msg = "Hello Inkora, මට free demo එකක් ඕන.\nBusiness: " + document.getElementById("bn").value +
+            "\nවර්ගය: " + document.getElementById("bt").value +
+            "\nනගරය: " + document.getElementById("ar").value;
+  window.open(wa(msg), "_blank", "noopener");
+});
+
+/* live demo: sample data විතරයි */
+var DEMO = {
+  rest:{tab:"Restaurant", name:"Sample Restaurant", sub:"Menu · Takeout order (sample මිල)", items:[["Chicken Kottu",1200],["Seafood Fried Rice",1450],["Iced Coffee",550]]},
+  gym:{tab:"Gym", name:"Sample Gym", sub:"Membership packages (sample මිල)", items:[["1 Month Membership",5000],["3 Months Membership",13500],["Personal Training session",2000]]},
+  car:{tab:"Car service", name:"Sample Auto Care", sub:"Services · Booking (sample මිල)", items:[["Body Wash",1500],["Interior Cleaning",3500],["Full Service",9500]]},
+  mart:{tab:"Mini mart", name:"Sample Mini Mart", sub:"Delivery order (sample මිල)", items:[["Rice 5kg",1300],["Milk Powder 400g",1150],["Eggs (10)",450]]}
+};
+(function(){
+  var cur, qty, $ = function(id){ return document.getElementById(id); };
+  function money(n){ return "රු. " + n.toLocaleString("en-US"); }
+  function total(){ return DEMO[cur].items.reduce(function(s, it, i){ return s + it[1] * qty[i]; }, 0); }
+  function draw(){
+    var d = DEMO[cur], box = $("phItems"); box.textContent = "";
+    $("phName").textContent = d.name; $("phSub").textContent = d.sub;
+    d.items.forEach(function(it, i){
+      var row = document.createElement("div"); row.className = "item";
+      var l = document.createElement("div"); l.textContent = it[0];
+      var s = document.createElement("small"); s.textContent = money(it[1]); l.appendChild(s);
+      var q = document.createElement("div"); q.className = "qty";
+      var m = document.createElement("button"); m.type = "button"; m.textContent = "−"; m.setAttribute("aria-label", "අඩු කරන්න");
+      var n = document.createElement("span"); n.textContent = qty[i];
+      var p = document.createElement("button"); p.type = "button"; p.textContent = "+"; p.setAttribute("aria-label", "එකතු කරන්න");
+      m.onclick = function(){ if (qty[i] > 0) { qty[i]--; draw(); } };
+      p.onclick = function(){ qty[i]++; draw(); };
+      q.appendChild(m); q.appendChild(n); q.appendChild(p);
+      row.appendChild(l); row.appendChild(q); box.appendChild(row);
+    });
+    $("phTotal").textContent = money(total());
+    $("phMsg").style.display = "none";
+  }
+  function pick(k){
+    cur = k; qty = DEMO[k].items.map(function(){ return 0; }); qty[0] = 1;
+    document.querySelectorAll(".tab").forEach(function(t){ t.classList.toggle("on", t.dataset.k === k); });
+    draw();
+  }
+  Object.keys(DEMO).forEach(function(k){
+    var t = document.createElement("button"); t.type = "button"; t.className = "tab"; t.dataset.k = k; t.textContent = DEMO[k].tab;
+    t.onclick = function(){ pick(k); }; $("tabs").appendChild(t);
+  });
+  $("phBtn").onclick = function(){
+    var d = DEMO[cur], lines = [];
+    d.items.forEach(function(it, i){ if (qty[i]) lines.push(qty[i] + " x " + it[0]); });
+    var box = $("phMsg");
+    box.textContent = lines.length ? "ඔයාගේ WhatsApp එකට එන message එක:\n\n" + lines.join("\n") + "\nTotal: " + money(total()) : "මුලින් item එකක් add කරන්න.";
+    box.style.display = "block";
+  };
+  pick("rest");
+})();
+
+/* scroll reveal */
+var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if ("IntersectionObserver" in window && !reduce) {
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, {threshold: .12});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+} else {
+  document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+}
+
+/* 3D hero: සැහැල්ලු scene එකක්. WebGL නැත්නම් නිකන්ම skip වෙනවා. */
+(function(){
+  if (typeof THREE === "undefined") return;
+  var canvas = document.getElementById("scene"), renderer;
+  try { renderer = new THREE.WebGLRenderer({canvas: canvas, antialias: true, alpha: true}); }
+  catch (err) { canvas.style.display = "none"; return; }
+  var small = window.innerWidth < 720;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
+  var scene = new THREE.Scene();
+  var cam = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
+  cam.position.set(0, 0, 9);
+
+  var group = new THREE.Group();
+  scene.add(group);
+  var core = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(2.2, 1),
+    new THREE.MeshStandardMaterial({color: 0x16233f, roughness: .35, metalness: .6, flatShading: true})
+  );
+  var wire = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(2.75, 1),
+    new THREE.MeshBasicMaterial({color: 0x3ee0c5, wireframe: true, transparent: true, opacity: .35})
+  );
+  var ring = new THREE.Mesh(
+    new THREE.TorusGeometry(3.7, .03, 8, 120),
+    new THREE.MeshBasicMaterial({color: 0xffb23e})
+  );
+  ring.rotation.x = 1.25;
+  group.add(core, wire, ring);
+
+  var n = small ? 350 : 800, pos = new Float32Array(n * 3);
+  for (var i = 0; i < n * 3; i++) pos[i] = (Math.random() - .5) * 26;
+  var pg = new THREE.BufferGeometry();
+  pg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  var stars = new THREE.Points(pg, new THREE.PointsMaterial({color: 0x9fb0d0, size: .05}));
+  scene.add(stars);
+
+  scene.add(new THREE.AmbientLight(0xffffff, .5));
+  var l1 = new THREE.PointLight(0xffb23e, 1.6, 40); l1.position.set(6, 5, 7); scene.add(l1);
+  var l2 = new THREE.PointLight(0x3ee0c5, 1.4, 40); l2.position.set(-7, -4, 5); scene.add(l2);
+
+  function size(){
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setSize(w, h, false);
+    cam.aspect = w / h; cam.updateProjectionMatrix();
+    group.position.x = w > 900 ? 3.4 : 0;
+    group.position.y = w > 900 ? 0 : 1.6;
+    group.scale.setScalar(w > 900 ? 1 : .62);
+  }
+  size(); window.addEventListener("resize", size);
+
+  var mx = 0, my = 0;
+  window.addEventListener("pointermove", function(e){
+    mx = (e.clientX / window.innerWidth - .5); my = (e.clientY / window.innerHeight - .5);
+  });
+
+  var visible = true;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }).observe(canvas);
+  }
+  function frame(t){
+    requestAnimationFrame(frame);
+    if (!visible || document.hidden) return;
+    var s = t * 0.001;
+    core.rotation.y = s * .25; core.rotation.x = s * .12;
+    wire.rotation.y = -s * .18; wire.rotation.z = s * .1;
+    ring.rotation.z = s * .3;
+    stars.rotation.y = s * .02;
+    group.rotation.y += (mx * .6 - group.rotation.y) * .05;
+    group.rotation.x += (my * .4 - group.rotation.x) * .05;
+    renderer.render(scene, cam);
+  }
+  if (reduce) { renderer.render(scene, cam); } else { requestAnimationFrame(frame); }
+})();
+</script>
+</body>
+</html>
