@@ -135,6 +135,7 @@ footer{border-top:1px solid var(--line);padding:42px 0;color:var(--muted);backgr
 .gal6 .c:hover img{transform:scale(1.08)}
 @media(max-width:640px){.gal6{grid-template-columns:1fr 1fr;grid-auto-rows:128px}.gal6 .c.big{grid-column:span 2;grid-row:span 2}}
 h1.big .w{display:inline-block}
+.watip{flex-basis:100%;margin-top:8px;background:#eafaef;border:1px solid #bfe8cd;border-radius:10px;padding:9px 12px;font-size:.82rem;color:#1f6b3b;line-height:1.5}
 .feat,.gal6,.cols{perspective:1300px}
 .hero,.marq,.sec,.band2,footer,.stage{position:relative;z-index:1}
 .stage{min-height:46vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:54px 20px;background:radial-gradient(60% 55% at 50% 42%,color-mix(in srgb,var(--a) 13%,transparent),transparent 72%)}@media(min-width:821px){.stage{min-height:62vh}}
@@ -247,9 +248,11 @@ function renderBoard(){
  function waMsg(l){var link=demoURL(l.slug);
   return "Hello "+l.name+" 👋\n\nThis is Inkora Web Studio. We built a FREE demo website for your business — your customers can order & book directly on WhatsApp, with no commission.\n\nSee it here:\n"+link+"\n\nUnlimited free changes. You only pay if you love it.\n\n— Inkora Web Studio";}
  function waIntro(l){return "https://wa.me/"+waNum(l)+"?text="+encodeURIComponent(waMsg(l));}
- function openWA(num,text){var enc=encodeURIComponent(text||"");var app="whatsapp://send?phone="+num+(enc?("&text="+enc):"");var web="https://wa.me/"+num+(enc?("?text="+enc):"");var left=false;function b(){left=true;}window.addEventListener("blur",b,{once:true});window.addEventListener("pagehide",b,{once:true});document.addEventListener("visibilitychange",function(){if(document.hidden)left=true;},{once:true});
-   try{window.location.href=app;}catch(e){}
-   setTimeout(function(){if(!left){window.open(web,"_blank","noopener");}},1600);}
+ function openWA(num,text,btn){var msg=text||"";var copied=false;
+   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg);copied=true;}}catch(e){}
+   if(!copied){try{var ta=document.createElement("textarea");ta.value=msg;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);copied=true;}catch(e){}}
+   try{window.location.href="whatsapp://send?phone="+num+"&text="+encodeURIComponent(msg);}catch(e){}
+   if(btn){var old=btn.parentNode.querySelector(".watip");if(old)old.remove();var h=document.createElement("div");h.className="watip";h.innerHTML=(copied?"\u2713 Message copied. ":"")+"WhatsApp ඊපීමින්... open නොවුණොත්, WhatsApp chat එකක ක්ලික් කරලා <b>Ctrl+V</b> කරන්න. &nbsp;<a href=\"https://web.whatsapp.com/send?phone="+num+"&text="+encodeURIComponent(msg)+"\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--green);font-weight:800;text-decoration:underline\">WhatsApp Web open කරන්න</a>";btn.parentNode.appendChild(h);setTimeout(function(){try{h.remove();}catch(e){}},9000);}}
  function draw(){
   list.innerHTML="";
   var shown=B.filter(function(l){if(filter==="All")return true;if(filter==="🔥 HOT")return l.tier.indexOf("HOT")>=0;return l.typeLabel===filter;});
@@ -269,7 +272,7 @@ function renderBoard(){
    var dm=el("a","demo","👁 Preview demo");dm.href="#b="+l.slug;
    var cl=el("a","call","📞 Call");cl.href="tel:"+l.phone;
    var mp=el("a",null,"🗺 Maps");mp.href=l.maps||("https://maps.google.com/maps?q="+encodeURIComponent(l.name));mp.target="_blank";mp.rel="noopener";
-   var wa=el("a","wa","🟢 WhatsApp");wa.href=waIntro(l);wa.rel="noopener";wa.onclick=function(e){e.preventDefault();openWA(waNum(l),waMsg(l));};
+   var wa=el("a","wa","🟢 WhatsApp");wa.href="#";wa.rel="noopener";wa.onclick=function(e){e.preventDefault();openWA(waNum(l),waMsg(l),wa);};
    var dn=el("button","done"+(done?" on":""),done?"✓ Done":"Mark done");
    dn.onclick=function(){if(DONE[l.slug])delete DONE[l.slug];else DONE[l.slug]=1;save();draw();};
    acts.appendChild(dm);acts.appendChild(cl);acts.appendChild(mp);acts.appendChild(wa);acts.appendChild(dn);
