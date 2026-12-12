@@ -91,8 +91,8 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;back
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-3)}
 @media(max-width:860px){.grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}}
-.card{padding:var(--sp-4);display:flex;flex-direction:column;gap:.3rem;min-height:150px;justify-content:flex-end;position:relative;overflow:hidden}
-.card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%);opacity:.7}
+.card{padding:var(--sp-4);display:flex;flex-direction:column;gap:.3rem;min-height:120px;justify-content:center;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,transparent),transparent 62%);opacity:.9}
 .card>*{position:relative}
 .card h3{font-family:var(--font-dc);font-size:1.4rem;font-weight:600}
 .card .sub{color:var(--ink-soft);font-size:var(--fs-sm)}
@@ -144,6 +144,7 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;back
 .reveal{opacity:1}
 .js-reveal .reveal{opacity:0;transform:translateY(24px)}
 .js-reveal .reveal.is-in{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+@media(max-width:640px){.section{padding:3.4rem 0}.hero{min-height:88vh}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 
 /* ---------- Board (leads list) — light, fast, no 3D ---------- */
@@ -183,7 +184,7 @@ body.board-mode .backlink{display:none}
 <header class="nav" data-nav><div class="container nav__inner">
 <a href="#top" class="brand"><span class="brand__mark">◆</span> <span data-brand>Business</span></a>
 <nav class="nav__links" data-nav-links aria-label="Primary"></nav>
-<a class="btn btn--accent btn--sm" data-wa target="_blank" rel="noopener" data-cta1>Contact</a>
+<a class="btn btn--accent btn--sm" data-wa rel="noopener" data-cta1>Contact</a>
 <button class="nav__toggle" data-nav-toggle aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
 </div><nav class="nav__mobile" data-nav-mobile></nav></header>
 <main id="top">
@@ -193,7 +194,7 @@ body.board-mode .backlink{display:none}
 <section class="section" id="proof" data-proof></section>
 <footer class="section footer" id="visit" data-footer></footer>
 </main>
-<a class="dock" data-wa target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<a class="dock" data-wa rel="noopener" aria-label="WhatsApp">💬</a>
 <script>/* config.js — the ONLY file you edit per client.
    Pick a category and fill the business block. Everything re-skins:
    mood (light/dark), palette, fonts, hero copy, showcase, widget. */
@@ -400,7 +401,7 @@ window.App=window.App||{};App.businesses=[{"slug": "chocoholics-duplication-road
       var links = C.showcase ? [["Showcase", "#showcase"], [C.interact.eyebrow || "Book", "#interact"], ["Reviews", "#proof"], ["Visit", "#visit"]] : [];
       var nl = document.querySelector("[data-nav-links]"), nm = document.querySelector("[data-nav-mobile]");
       links.forEach(function (l) { var a = el("a", null, l[0]); a.href = l[1]; nl.appendChild(a); var a2 = el("a", null, l[0]); a2.href = l[1]; nm.appendChild(a2); });
-      var mcta = el("a", "btn btn--accent", C.hero.cta1); mcta.setAttribute("data-wa", ""); mcta.target = "_blank"; mcta.rel = "noopener"; nm.appendChild(mcta);
+      var mcta = el("a", "btn btn--accent", C.hero.cta1); mcta.setAttribute("data-wa", ""); mcta.rel = "noopener"; nm.appendChild(mcta);
       document.querySelectorAll("[data-brand]").forEach(function (e) { e.textContent = B.name; });
       document.querySelectorAll("[data-cta1]").forEach(function (e) { e.textContent = C.hero.cta1; });
 
@@ -412,7 +413,7 @@ window.App=window.App||{};App.businesses=[{"slug": "chocoholics-duplication-road
       hw.appendChild(h1);
       hw.appendChild(el("p", "hero__lede reveal", C.hero.lede));
       var cta = el("div", "hero__cta reveal");
-      var c1 = el("a", "btn btn--accent btn--lg", C.hero.cta1); c1.setAttribute("data-wa", ""); c1.target = "_blank"; c1.rel = "noopener";
+      var c1 = el("a", "btn btn--accent btn--lg", C.hero.cta1); c1.setAttribute("data-wa", ""); c1.rel = "noopener";
       var c2 = el("a", "btn btn--line btn--lg", C.hero.cta2); c2.href = "#showcase";
       cta.appendChild(c1); cta.appendChild(c2); hw.appendChild(cta);
       var meta = el("div", "hero__meta reveal");
@@ -445,7 +446,7 @@ window.App=window.App||{};App.businesses=[{"slug": "chocoholics-duplication-road
       // footer
       var f = document.querySelector("[data-footer]"), fw = el("div", "container footer__grid");
       var fa = el("div", "reveal"); fa.appendChild(el("h2", "footer__brand", B.name)); fa.appendChild(el("p", "footer__line", (C.hero.eyebrow) + " · " + B.city));
-      var fcta = el("a", "btn btn--accent btn--lg", C.hero.cta1); fcta.setAttribute("data-wa", ""); fcta.target = "_blank"; fcta.rel = "noopener"; fcta.style.marginTop = "1.1rem"; fa.appendChild(fcta);
+      var fcta = el("a", "btn btn--accent btn--lg", C.hero.cta1); fcta.setAttribute("data-wa", ""); fcta.rel = "noopener"; fcta.style.marginTop = "1.1rem"; fa.appendChild(fcta);
       var fi = el("div", "footer__info reveal");
       var p1 = el("p"); p1.appendChild(el("b", null, "Call")); var pa = el("a", null, " " + B.phone); pa.href = "tel:" + B.phone.replace(/\s/g, ""); p1.appendChild(pa); fi.appendChild(p1);
       var p2 = el("p"); p2.appendChild(el("b", null, "Where")); p2.appendChild(document.createTextNode(" " + B.city + ", Sri Lanka")); fi.appendChild(p2);
@@ -470,7 +471,7 @@ window.App=window.App||{};App.businesses=[{"slug": "chocoholics-duplication-road
       var out = el("div", "out"); out.setAttribute("aria-live", "polite");
       var note = el("p", "note"); note.hidden = true;
       var submit = el("button", "btn btn--accent btn--lg btn--block"); submit.type = "submit"; submit.textContent = I.cta;
-      function waOpen(lines) { window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener"); note.hidden = false; note.textContent = "Opening WhatsApp — add your name and send."; }
+      function waOpen(lines) { window.location.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")); note.hidden = false; note.textContent = "Opening WhatsApp — add your name and send."; }
 
       if (I.kind === "basket") {
         var qty = I.items.map(function () { return 0; }); qty[0] = 1;
@@ -601,7 +602,7 @@ window.App=window.App||{};App.businesses=[{"slug": "chocoholics-duplication-road
           var dm = el("a", "act demo", "👁 Preview demo"); dm.href = "#b=" + l.slug;
           var cl = el("a", "act call", "📞 Call"); cl.href = "tel:" + l.phone.replace(/\s/g, "");
           var mp = el("a", "act", "🗺 Maps"); mp.href = l.maps || ("https://maps.google.com/maps?q=" + encodeURIComponent(l.name)); mp.target = "_blank"; mp.rel = "noopener";
-          var wa = el("a", "act wa", "🟢 WhatsApp"); wa.href = waIntro(l); wa.target = "_blank"; wa.rel = "noopener";
+          var wa = el("a", "act wa", "🟢 WhatsApp"); wa.href = waIntro(l); wa.rel = "noopener";
           var dn = el("button", "act done" + (done ? " on" : ""), done ? "✓ Done" : "Mark done");
           dn.onclick = function () { if (DONE[l.slug]) delete DONE[l.slug]; else DONE[l.slug] = 1; save(); draw(); };
           acts.appendChild(dm); acts.appendChild(cl); acts.appendChild(mp); acts.appendChild(wa); acts.appendChild(dn);
