@@ -165,7 +165,8 @@ function renderBoard(){
   '<b>3. Send demo:</b> WhatsApp button eka press karala demo link eka ewanna. “Mehe balanna, phone eken-ma menu/service balala order/book karanna puluwan.”<br>'+
   '<b>4. “FB page ekak thiyenawa” kiuwoth:</b> “FB page eka hoda, namuth eka Google eken hamba wenne naha, sira website ekak wage professional naha. Meka oyaage sorntu address ekak — 24/7 weladapola ekak.”<br>'+
   '<b>5. Price:</b> “Normal eka Rs. 50,000+ wenawa. Habai launch customers 10 denata Rs. 20,000 witharai. Rs. 10,000 advance, live wenna kalin Rs. 10,000. Care eka monthly Rs. 2,500 (optional).”<br>'+
-  '<b>6. Close:</b> “Advance eka danna da? Heta wenakota demo eke oyaage real photos daala live karala dennam.”<br>'+
+  '<b>6. Free changes:</b> “Demo eka balala, oyaata oona tharam wenaskam — colours, photos, text, prices — FREE karala dennam. Gevanne kamathi unoth witharai, risk ekak naha.”<br>'+
+  '<b>7. Close:</b> “Advance eka danna da? Heta wenakota demo eke oyaage real photos daala live karala dennam.”<br>'+
   '<hr style="border:0;border-top:1px solid var(--line);margin:10px 0">'+
   '<b>💰 Pricing guide (suggested value-based):</b><br>'+
   'Mini mart: Rs. 20,000 · Cafe/Chocolate: Rs. 25,000 · Gym: Rs. 25,000 · Salon: Rs. 25,000 · Car service: Rs. 25,000 · Restaurant: Rs. 30,000 · Gem/Jewellery: Rs. 35,000<br>'+
@@ -179,7 +180,7 @@ function renderBoard(){
  var TYPES=["All","🔥 HOT"].concat(B.map(function(x){return x.typeLabel;}).filter(function(v,i,a){return a.indexOf(v)===i;}));
  var filter="All";
  function waIntro(l){var link=demoURL(l.slug);
-  var msg="Ayubowan "+l.name+" 🙏 mama Inkora Web Studio eken. Oyaalage business ekata customers lata phone eken-ma balala WhatsApp eken order/book karanna puluwan lassana website ekak mama FREE ekata hadala pennuwa. Rating eka godak hodai ("+l.rating+"⭐). Demo eka methana balanna: "+link+"  — Inkora";
+  var msg="Ayubowan "+l.name+" 🙏 mama Inkora Web Studio eken. Oyaalage business ekata customers lata phone eken-ma balala WhatsApp eken order/book karanna puluwan lassana website ekak mama FREE ekata hadala pennuwa. Rating eka godak hodai ("+l.rating+"⭐). Demo eka methana balanna: "+link+"\n\nOyaata oona tharam wenaskam FREE karala denna puluwan — gevanne kamathi unoth witharai. — Inkora";
   return "https://wa.me/"+waNum(l)+"?text="+encodeURIComponent(msg);}
  function draw(){
   list.innerHTML="";
