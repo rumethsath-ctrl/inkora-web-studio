@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="si">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,214 +7,339 @@
 <title>Sample website demo | Inkora Web Studio</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sinhala@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sinhala@5/700.css">
+<link rel="preconnect" href="https://images.unsplash.com">
 <style>
-:root{--bg:#0a0f1c;--panel:#131d33;--line:#2a3756;--text:#eef2fb;--muted:#a7b6d4;--a:#ffb23e;--b:#3ee0c5}
+:root{--bg:#070b16;--panel:#111a30;--line:#263455;--text:#eef2fb;--muted:#9fb0d2;--a:#ffb23e;--b:#3ee0c5}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Noto Sans Sinhala","Iskoola Pota",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding-bottom:86px;overflow-x:hidden}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans Sinhala","Iskoola Pota",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;padding-bottom:84px}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-.ribbon{background:var(--a);color:#1b1300;text-align:center;font-size:.78rem;font-weight:700;padding:6px 12px}
-.bar{position:sticky;top:0;z-index:20;background:rgba(10,15,28,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.ribbon{background:var(--a);color:#1b1300;text-align:center;font-size:.76rem;font-weight:700;padding:6px 12px;position:relative;z-index:40}
+
+.bar{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(7,11,22,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .4s}
+.bar.show{transform:none}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
-.bar .nm{font-weight:700;font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
-.bar a{background:var(--a);color:#1b1300;font-weight:700;padding:9px 16px;border-radius:999px;font-size:.86rem}
-.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;isolation:isolate}
-.hero .photo{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-2}
-.hero .grad{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,15,28,.35) 0%,rgba(10,15,28,.55) 45%,rgba(10,15,28,.97) 100%)}
-#scene{position:absolute;top:0;right:0;width:55%;height:72%;z-index:-1;opacity:.95}
-@media(max-width:760px){#scene{width:100%;height:46%;opacity:.8}}
-.hero .wrap{position:relative;z-index:2;padding:0 20px 46px;width:100%}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(10,15,28,.55);backdrop-filter:blur(6px);font-size:.82rem}
-.chip.star{color:#ffd98a;border-color:rgba(255,178,62,.5)}
-h1{font-size:clamp(2.1rem,8vw,4rem);line-height:1.08;letter-spacing:-.5px;text-shadow:0 4px 30px rgba(0,0,0,.5)}
-.tagline{color:#dbe4f5;margin:12px 0 24px;font-size:1.08rem;max-width:540px}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:7px;padding:14px 24px;border-radius:999px;font-weight:700;border:1px solid rgba(255,255,255,.22);font-family:inherit;font-size:.98rem;cursor:pointer;background:rgba(255,255,255,.06);color:#fff;backdrop-filter:blur(6px)}
+.bar .nm{font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58%}
+.bar a{background:var(--a);color:#1b1300;font-weight:700;padding:9px 16px;border-radius:999px;font-size:.84rem}
+
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden}
+.hero .photo{position:absolute;inset:-12% 0;background-size:cover;background-position:center;will-change:transform;z-index:0}
+.hero .grad{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(7,11,22,.25) 0%,rgba(7,11,22,.5) 45%,rgba(7,11,22,.98) 100%)}
+#scene{position:absolute;top:0;right:0;width:58%;height:78%;z-index:2;pointer-events:none}
+@media(max-width:800px){#scene{width:112%;right:-6%;height:50%;opacity:.85}}
+.hero .wrap{position:relative;z-index:3;padding-bottom:7vh;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(7,11,22,.5);backdrop-filter:blur(6px);font-size:.82rem}
+.chip.star{color:#ffd98a;border-color:rgba(255,178,62,.55)}
+h1{font-size:clamp(2.4rem,8.5vw,4.6rem);line-height:1.04;letter-spacing:-1px;text-shadow:0 6px 40px rgba(0,0,0,.55)}
+.tagline{color:#e4ebf8;margin:14px 0 26px;font-size:1.12rem;max-width:560px}
+.btns{display:flex;flex-wrap:wrap;gap:11px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:999px;font-weight:700;border:1px solid rgba(255,255,255,.22);font-family:inherit;font-size:1rem;cursor:pointer;background:rgba(255,255,255,.07);color:#fff;backdrop-filter:blur(6px);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
 .btn.main{background:var(--a);color:#1b1300;border-color:var(--a)}
-section{padding:52px 0}
-h2{font-size:1.65rem;margin-bottom:4px}
-.sub{color:var(--muted);margin-bottom:24px}
-.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:170px 170px;gap:12px}
-.gal .cell{border-radius:16px;overflow:hidden;position:relative;background:linear-gradient(135deg,#1a2747,#243a66)}
+.scrollcue{position:absolute;left:50%;bottom:22px;z-index:3;transform:translateX(-50%);color:var(--muted);font-size:.74rem;letter-spacing:2px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+section{padding:64px 0;position:relative}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);margin-bottom:6px;letter-spacing:-.5px}
+.sub{color:var(--muted);margin-bottom:28px;max-width:560px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 16px;text-align:center}
+.stat .n{font-size:1.9rem;font-weight:700;color:var(--a);line-height:1}
+.stat .l{color:var(--muted);font-size:.82rem;margin-top:6px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+.band{position:relative;min-height:62vh;display:flex;align-items:center;overflow:hidden;border-radius:0}
+.band .photo{position:absolute;inset:-14% 0;background-size:cover;background-position:center;will-change:transform;z-index:0}
+.band .ov{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(7,11,22,.9),rgba(7,11,22,.55))}
+.band .wrap{position:relative;z-index:2}
+.band h2{font-size:clamp(1.8rem,5vw,2.8rem)}
+.band p{color:#dbe4f5;max-width:460px;margin-top:10px}
+
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:12px}
+.gal .cell{border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(135deg,#17233f,#243a66)}
 .gal .cell:first-child{grid-row:1/3}
-.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.gal .cell:hover img{transform:scale(1.07)}
-@media(max-width:620px){.gal{grid-template-columns:1fr 1fr;grid-template-rows:130px 130px}.gal .cell:first-child{grid-row:auto;grid-column:1/3}}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gal .cell:hover img{transform:scale(1.08)}
+@media(max-width:640px){.gal{grid-template-columns:1fr 1fr;grid-template-rows:140px 140px}.gal .cell:first-child{grid-row:auto;grid-column:1/3}}
+
 .cols{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:start}
-@media(max-width:760px){.cols{grid-template-columns:1fr}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
-.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;transition:transform .3s,box-shadow .3s}
+.card.tilt:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
 .item:last-child{border-bottom:0}
 .item b{font-weight:700}
 .item small{display:block;color:var(--b);font-weight:700;margin-top:2px}
 .qty{display:flex;align-items:center;gap:10px;font-weight:700}
-.qty button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#0c1324;color:#fff;font-size:1.15rem;cursor:pointer}
-.total{display:flex;justify-content:space-between;font-weight:700;font-size:1.15rem;margin:16px 0}
-.wa{width:100%;background:#25d366;color:#04210f;border:0;border-radius:14px;padding:15px;font-weight:700;font-family:inherit;font-size:1rem;cursor:pointer}
-.bubble{display:none;margin-top:12px;background:#dcf8c6;color:#10240f;border-radius:12px;padding:12px 14px;font-size:.88rem;white-space:pre-line}
-.info p{color:var(--muted);margin-bottom:14px;font-size:.95rem}
+.qty button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#0b1326;color:#fff;font-size:1.2rem;cursor:pointer;transition:background .2s}
+.qty button:hover{background:#16213c}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:1.2rem;margin:18px 0}
+.wa{width:100%;background:#25d366;color:#04210f;border:0;border-radius:15px;padding:16px;font-weight:700;font-family:inherit;font-size:1.02rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s}
+.wa:active{transform:scale(.98)}
+.hint{display:none;margin-top:11px;color:var(--muted);font-size:.84rem;text-align:center}
+.info p{color:var(--muted);margin-bottom:15px;font-size:.95rem}
 .info b{color:var(--text);display:block;margin-bottom:1px}
-.list a{display:block;padding:13px 2px;border-bottom:1px solid var(--line)}
+.list a{display:block;padding:14px 2px;border-bottom:1px solid var(--line)}
 .list a:last-child{border-bottom:0}
 .list small{color:var(--muted)}
-.pitch{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#101a33;border-top:1px solid var(--a);padding:9px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:.85rem}
+
+.pitch{position:fixed;left:0;right:0;bottom:0;z-index:35;background:#0d1730;border-top:1px solid var(--a);padding:9px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:.85rem}
 .pitch b{color:var(--a)}
-.pitch a{background:var(--a);color:#1b1300;font-weight:700;padding:9px 17px;border-radius:999px}
+.pitch a{background:var(--a);color:#1b1300;font-weight:700;padding:9px 18px;border-radius:999px}
+.rv{opacity:1}
+.gsafe .rv{opacity:0}
 </style>
 </head>
 <body>
 <div class="ribbon">SAMPLE DEMO · මේක නිල website එක නෙවෙයි · Photos සහ මිල උදාහරණ විතරයි</div>
+<div class="bar" id="bar"><div class="wrap"><div class="nm" id="barName"></div><a href="#order" id="barBtn">Order</a></div></div>
 <div id="app"></div>
 <div class="pitch"><span>මේ වගේ website එකක්: <b>රු. 20,000</b></span><a id="pitchBtn" target="_blank" rel="noopener">Inkora එකට WhatsApp කරන්න</a></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
-/* CONFIG 1: ඔයාගේ WhatsApp number (රටේ code එකත් එක්ක, + නැතුව) */
-var STUDIO_WHATSAPP = "94720237972";
+/* =========================================================
+   CONFIG 1: Inkora WhatsApp (country code + number, no +)
+   ========================================================= */
+var STUDIO_WHATSAPP="94720237972";
 
-/* CONFIG 2: BUSINESS LIST. items දැම්මොත් ඇත්ත menu එක. photo වෙනම දාන්න ඕන නෑ. */
-var B = [
- {slug:"goals-gym", name:"Goal's Gym", type:"gym", area:"Rajagiriya", phone:"076 345 4848", rating:4.9, reviews:719, cid:"9378348502172757071"},
- {slug:"land-of-kings", name:"Land of Kings Cafe & Restaurant", type:"rest", area:"Battaramulla", phone:"070 339 9599", rating:4.2, reviews:2167, cid:"8596326645931661623"},
- {slug:"arcadia", name:"Arcadia Café & Restaurant", type:"rest", area:"Battaramulla", phone:"011 257 6797", rating:4.2, reviews:2024, cid:"16086125193932623943"},
- {slug:"nelum-kole", name:"Nelum Kole", type:"rest", area:"Maharagama", phone:"011 251 8020", rating:4.3, reviews:2385, cid:"4890871421398823959"},
- {slug:"scoobys-hideaway", name:"Scooby's Hideaway", type:"rest", area:"Kandy", phone:"075 896 4619", rating:4.7, reviews:1133, cid:"7137505342325422889"},
- {slug:"marinate", name:"MARINATE", type:"rest", area:"Kandy", phone:"077 704 3670", rating:4.8, reviews:1340, cid:"1673254078483170821"},
- {slug:"kurumbunkz", name:"Kurumbunkz Kandy", type:"rest", area:"Kandy", phone:"077 189 1111", rating:4.7, reviews:943, cid:"18149237901792871446"},
- {slug:"masma-eat", name:"Masma EAT BBQ", type:"rest", area:"Nugegoda", phone:"071 688 8222", rating:4.5, reviews:502, cid:"9900694995792085249"},
- {slug:"gallestar", name:"GalleStar Family Restaurant", type:"rest", area:"Galle", phone:"077 817 7177", rating:4.4, reviews:443, cid:"17937054191526645696"},
- {slug:"get-u-fit", name:"Get U Fit Gym", type:"gym", area:"Colombo 4", phone:"011 250 3339", rating:4.6, reviews:514, cid:"16962952028014779267"},
- {slug:"premasiri", name:"Premasiri Supermarket", type:"mart", area:"Colombo 3", phone:"077 754 3735", rating:4.1, reviews:475, cid:"17110522718815081893"},
- {slug:"lake-view-rooftop", name:"Lake View Rooftop", type:"rest", area:"Maharagama", phone:"076 994 1175", rating:4.5, reviews:219, cid:"14838842827992490121"},
- {slug:"terrazza", name:"Terrazza", type:"rest", area:"Kandy", phone:"075 092 6528", rating:4.8, reviews:315, cid:"2877885193710304016"},
- {slug:"wash-me", name:"Wash Me Car Wash & Detailing", type:"car", area:"Kotte", phone:"070 342 5875", rating:4.6, reviews:155, cid:"10546838869591314034"},
- {slug:"boxfit", name:"Boxfit Lifestyle Fitness Studio", type:"gym", area:"Negombo", phone:"074 300 1800", rating:5.0, reviews:94, cid:"1384037848080024025"},
- {slug:"walk-in-superstore", name:"Walk-In Superstore", type:"mart", area:"Colombo 3", phone:"076 443 3365", rating:4.3, reviews:100, cid:"13268244125881831419"},
- {slug:"senvo-auto-care", name:"Senvo Auto Care", type:"car", area:"Kandy", phone:"075 663 2386", rating:4.9, reviews:58, cid:"3277643517615052946"},
- {slug:"fitman", name:"FitMan Fitness Centre", type:"gym", area:"Negombo", phone:"077 350 8211", rating:4.9, reviews:49, cid:"15498691074557733512"},
- {slug:"fitness-id", name:"Fitness ID", type:"gym", area:"Negombo", phone:"077 732 2010", rating:4.7, reviews:57, cid:"14766987292866506870"},
- {slug:"wash-my-car", name:"WASH MY CAR", type:"car", area:"Kandy", phone:"077 976 2869", rating:4.5, reviews:43, cid:"7076538504941570716"}
+/* =========================================================
+   CONFIG 2: BUSINESS LIST. New demo = new row.
+   wa: business WhatsApp (blank = taken from phone).
+   items: real menu (blank = sample).
+   ========================================================= */
+var B=[
+ {slug:"goals-gym",name:"Goal's Gym",type:"gym",area:"Rajagiriya",phone:"076 345 4848",wa:"",rating:4.9,reviews:719,cid:"9378348502172757071"},
+ {slug:"land-of-kings",name:"Land of Kings Cafe & Restaurant",type:"rest",area:"Battaramulla",phone:"070 339 9599",wa:"",rating:4.2,reviews:2167,cid:"8596326645931661623"},
+ {slug:"arcadia",name:"Arcadia Café & Restaurant",type:"rest",area:"Battaramulla",phone:"011 257 6797",wa:"",rating:4.2,reviews:2024,cid:"16086125193932623943"},
+ {slug:"nelum-kole",name:"Nelum Kole",type:"rest",area:"Maharagama",phone:"011 251 8020",wa:"",rating:4.3,reviews:2385,cid:"4890871421398823959"},
+ {slug:"scoobys-hideaway",name:"Scooby's Hideaway",type:"rest",area:"Kandy",phone:"075 896 4619",wa:"",rating:4.7,reviews:1133,cid:"7137505342325422889"},
+ {slug:"marinate",name:"MARINATE",type:"rest",area:"Kandy",phone:"077 704 3670",wa:"",rating:4.8,reviews:1340,cid:"1673254078483170821"},
+ {slug:"kurumbunkz",name:"Kurumbunkz Kandy",type:"rest",area:"Kandy",phone:"077 189 1111",wa:"",rating:4.7,reviews:943,cid:"18149237901792871446"},
+ {slug:"masma-eat",name:"Masma EAT BBQ",type:"rest",area:"Nugegoda",phone:"071 688 8222",wa:"",rating:4.5,reviews:502,cid:"9900694995792085249"},
+ {slug:"gallestar",name:"GalleStar Family Restaurant",type:"rest",area:"Galle",phone:"077 817 7177",wa:"",rating:4.4,reviews:443,cid:"17937054191526645696"},
+ {slug:"get-u-fit",name:"Get U Fit Gym",type:"gym",area:"Colombo 4",phone:"011 250 3339",wa:"",rating:4.6,reviews:514,cid:"16962952028014779267"},
+ {slug:"premasiri",name:"Premasiri Supermarket",type:"mart",area:"Colombo 3",phone:"077 754 3735",wa:"",rating:4.1,reviews:475,cid:"17110522718815081893"},
+ {slug:"lake-view-rooftop",name:"Lake View Rooftop",type:"rest",area:"Maharagama",phone:"076 994 1175",wa:"",rating:4.5,reviews:219,cid:"14838842827992490121"},
+ {slug:"terrazza",name:"Terrazza",type:"rest",area:"Kandy",phone:"075 092 6528",wa:"",rating:4.8,reviews:315,cid:"2877885193710304016"},
+ {slug:"wash-me",name:"Wash Me Car Wash & Detailing",type:"car",area:"Kotte",phone:"070 342 5875",wa:"",rating:4.6,reviews:155,cid:"10546838869591314034"},
+ {slug:"boxfit",name:"Boxfit Lifestyle Fitness Studio",type:"gym",area:"Negombo",phone:"074 300 1800",wa:"",rating:5.0,reviews:94,cid:"1384037848080024025"},
+ {slug:"walk-in-superstore",name:"Walk-In Superstore",type:"mart",area:"Colombo 3",phone:"076 443 3365",wa:"",rating:4.3,reviews:100,cid:"13268244125881831419"},
+ {slug:"senvo-auto-care",name:"Senvo Auto Care",type:"car",area:"Kandy",phone:"075 663 2386",wa:"",rating:4.9,reviews:58,cid:"3277643517615052946"},
+ {slug:"fitman",name:"FitMan Fitness Centre",type:"gym",area:"Negombo",phone:"077 350 8211",wa:"",rating:4.9,reviews:49,cid:"15498691074557733512"},
+ {slug:"fitness-id",name:"Fitness ID",type:"gym",area:"Negombo",phone:"077 732 2010",wa:"",rating:4.7,reviews:57,cid:"14766987292866506870"},
+ {slug:"wash-my-car",name:"WASH MY CAR",type:"car",area:"Kandy",phone:"077 976 2869",wa:"",rating:4.5,reviews:43,cid:"7076538504941570716"},
+ {slug:"soul-beach-colombo",name:"Soul Beach Colombo",type:"rest",area:"Dehiwala",phone:"070 450 0500",wa:"",rating:4.8,reviews:6278,cid:"4423536388653638876"},
+ {slug:"fab-ceylon-kurunegala",name:"Fab Ceylon Kurunegala",type:"rest",area:"Kurunegala",phone:"076 922 1222",wa:"",rating:4.6,reviews:3422,cid:"6675902559948853168"},
+ {slug:"boho-negombo",name:"BOHO Negombo",type:"rest",area:"Negombo",phone:"076 378 5873",wa:"",rating:4.7,reviews:2923,cid:"17569394222570543090"},
+ {slug:"zen-cafe",name:"Zen Cafe",type:"rest",area:"Negombo",phone:"077 078 1114",wa:"",rating:4.9,reviews:2819,cid:"10085847279532412651"},
+ {slug:"jude-restaurant",name:"Jude Restaurant",type:"rest",area:"Negombo",phone:"077 714 5823",wa:"",rating:4.8,reviews:2632,cid:"17995175352547400337"},
+ {slug:"lords-restaurant-complex",name:"Lords Restaurant Complex",type:"rest",area:"Negombo",phone:"077 285 3190",wa:"",rating:4.7,reviews:2587,cid:"11651959945487770773"},
+ {slug:"arachchi-restaurant-anuradha",name:"Arachchi Restaurant Anuradhapura",type:"rest",area:"Anuradhapura",phone:"025 226 2444",wa:"",rating:4.3,reviews:2535,cid:"9688191181283354605"},
+ {slug:"aasife-biriyani-kurunegala",name:"Aasife Biriyani - Kurunegala",type:"rest",area:"Kurunegala",phone:"070 562 6262",wa:"",rating:4.7,reviews:2130,cid:"10520786321560959947"},
+ {slug:"bro-restaurant",name:"Bro Restaurant",type:"rest",area:"Anuradhapura",phone:"077 349 4750",wa:"",rating:4.6,reviews:2086,cid:"13028813390857230386"},
+ {slug:"the-deck",name:"THE DECK",type:"rest",area:"Dehiwala",phone:"077 706 0701",wa:"",rating:4.7,reviews:2060,cid:"16145173257367275976"},
+ {slug:"cargills-food-city-kandy",name:"Cargills Food City - Kandy",type:"mart",area:"Kandy",phone:"081 222 2101",wa:"",rating:4.2,reviews:1612,cid:"8093824853141144936"},
+ {slug:"the-grand-gastrobar",name:"The Grand Gastrobar",type:"rest",area:"Negombo",phone:"031 222 7300",wa:"",rating:4.6,reviews:1436,cid:"12448657089760555270"},
+ {slug:"sorriso-restaurant",name:"Sorriso Restaurant",type:"rest",area:"Anuradhapura",phone:"077 724 5683",wa:"",rating:4.8,reviews:1405,cid:"11442238234445892518"},
+ {slug:"mr-crab-negombo",name:"Mr. Crab Negombo 🦀",type:"rest",area:"Negombo",phone:"071 721 3434",wa:"",rating:4.5,reviews:1167,cid:"2954758611749944226"},
+ {slug:"the-tusk",name:"The TUSK",type:"rest",area:"Negombo",phone:"077 550 7091",wa:"",rating:4.8,reviews:1089,cid:"10143884172161244316"},
+ {slug:"little-paradise-restaurant-a",name:"Little Paradise Restaurant Anuradhapura",type:"rest",area:"Anuradhapura",phone:"025 223 5132",wa:"",rating:4.8,reviews:1040,cid:"15234847831805739216"},
+ {slug:"governor-s-restaurant",name:"Governor's Restaurant",type:"rest",area:"Dehiwala",phone:"011 271 1711",wa:"",rating:4.3,reviews:947,cid:"12684662165854776705"},
+ {slug:"palhena-village-restaurant",name:"Palhena Village Restaurant",type:"rest",area:"Anuradhapura",phone:"025 205 2437",wa:"",rating:4.5,reviews:926,cid:"7211438380815730529"},
+ {slug:"salt-restaurant",name:"Salt Restaurant",type:"rest",area:"Negombo",phone:"031 493 9467",wa:"",rating:4.7,reviews:767,cid:"7004453628296646190"},
+ {slug:"yaaga-backyard-dining",name:"YAAGA - BACKYARD DINING",type:"rest",area:"Negombo",phone:"077 778 6131",wa:"",rating:4.8,reviews:739,cid:"6450564157405121749"},
+ {slug:"revolucion-fitness-studios",name:"Revolucion Fitness Studios",type:"gym",area:"Kandy",phone:"081 222 3355",wa:"",rating:4.9,reviews:660,cid:"15681673059071750990"},
+ {slug:"revolucion-leisure-hub",name:"Revolucion Leisure Hub",type:"gym",area:"Nugegoda",phone:"011 273 2332",wa:"",rating:4.9,reviews:624,cid:"483607468996766177"},
+ {slug:"al-maas-grand-restaurant",name:"Al-Maas Grand Restaurant",type:"rest",area:"Dehiwala",phone:"071 705 7070",wa:"",rating:4.7,reviews:554,cid:"12071280414430424748"},
+ {slug:"carmax-seeduwa-automobile-se",name:"Carmax - Seeduwa - Automobile Services & Repair",type:"car",area:"Negombo",phone:"077 290 8000",wa:"",rating:4.9,reviews:535,cid:"3744669105668907968"},
+ {slug:"carmax-automobile-services-r",name:"Carmax Automobile Services & Repairs (Negombo)",type:"car",area:"Negombo",phone:"070 190 8000",wa:"",rating:4.8,reviews:529,cid:"13597672991238446221"},
+ {slug:"mahajana-super-kandy",name:"Mahajana Super Kandy",type:"mart",area:"Kandy",phone:"081 205 2021",wa:"",rating:4.3,reviews:512,cid:"14181389321419141927"},
+ {slug:"kings-town-restaurant",name:"Kings Town Restaurant",type:"rest",area:"Anuradhapura",phone:"077 777 8037",wa:"",rating:4.8,reviews:350,cid:"10082572838668546819"},
+ {slug:"cloud-9-cafe",name:"Cloud 9 Cafe",type:"rest",area:"Kurunegala",phone:"076 999 0990",wa:"",rating:4.5,reviews:339,cid:"16369312704928484755"},
+ {slug:"saruketha-by-oak-ray",name:"Saruketha By Oak Ray",type:"rest",area:"Kurunegala",phone:"074 104 1040",wa:"",rating:4.3,reviews:333,cid:"17156981699184048719"},
+ {slug:"double-barrel-restaurant-kur",name:"Double Barrel Restaurant Kurunegala BYOB",type:"rest",area:"Kurunegala",phone:"011 712 3766",wa:"",rating:4.9,reviews:309,cid:"2370107940555979583"},
+ {slug:"charcoal-smoke-house-halal",name:"Charcoal Smoke House (Halal)",type:"rest",area:"Kurunegala",phone:"077 763 6898",wa:"",rating:4.5,reviews:272,cid:"5965441141431800972"},
+ {slug:"laugfs-carcare-negombo",name:"LAUGFS CarCare Negombo",type:"car",area:"Negombo",phone:"077 555 5209",wa:"",rating:4.2,reviews:272,cid:"3003191117794261437"}
 ];
 
-/* CONFIG 3: වර්ගය අනුව පාට, වචන, sample items, photos */
-var U="https://images.unsplash.com/", OPT="?auto=format&fit=crop&q=70&w=";
+/* =========================================================
+   CONFIG 3: by type — colour, words, items, photos, band
+   ========================================================= */
+var U="https://images.unsplash.com/",OPT="?auto=format&fit=crop&q=72&w=";
 function img(id,w){return U+id+OPT+w;}
 var T={
- rest:{c1:0xffb23e,c2:0xff6b4a,accent:"#ffb23e",tag:"Menu එක බලලා, order එක WhatsApp එකෙන් දාන්න.",h:"Menu",cta:"Order එක WhatsApp කරන්න",word:"Order",
-   hero:"photo-1517248135467-4c7edcad34c4", gal:["photo-1504674900247-0877df9cc836","photo-1414235077428-338989a2e8c0","photo-1540189549336-e6e99c3679fe"],
+ rest:{c1:0xffb23e,c2:0xff6b4a,accent:"#ffb23e",tag:"Browse the menu and order on WhatsApp — no app, no commission.",h:"Menu",btn:"Menu",cta:"Order on WhatsApp",word:"Order",bandH:"From craving to kitchen in seconds",bandP:"Your customers tap, pick, and the order lands straight on your WhatsApp.",
+   hero:"photo-1517248135467-4c7edcad34c4",band:"photo-1414235077428-338989a2e8c0",gal:["photo-1504674900247-0877df9cc836","photo-1540189549336-e6e99c3679fe","photo-1555939594-58d7cb561ad1"],
    items:[["Chicken Kottu",1200],["Seafood Fried Rice",1450],["Devilled Chicken",1350],["Iced Coffee",550]]},
- gym:{c1:0x3ee0c5,c2:0x4a8bff,accent:"#3ee0c5",tag:"Package එකක් තෝරලා අදම join වෙන්න.",h:"Membership packages",cta:"Join request එක WhatsApp කරන්න",word:"Join request",
-   hero:"photo-1534438327276-14e5300c3a48", gal:["photo-1571019613454-1cb2f99b2d8b","photo-1534368420009-621bfab424a8","photo-1517836357463-d25dfeac3438"],
+ gym:{c1:0x3ee0c5,c2:0x4a8bff,accent:"#3ee0c5",tag:"Pick a package and join today — straight from your phone.",h:"Membership packages",btn:"Packages",cta:"Send join request on WhatsApp",word:"Join request",bandH:"Turn visitors into members",bandP:"Packages, trainers and hours in one tap — the join request reaches your WhatsApp instantly.",
+   hero:"photo-1534438327276-14e5300c3a48",band:"photo-1517836357463-d25dfeac3438",gal:["photo-1571019613454-1cb2f99b2d8b","photo-1534368420009-621bfab424a8","photo-1540497077202-7c8a3999166f"],
    items:[["1 Month Membership",5000],["3 Months Membership",13500],["12 Months Membership",45000],["Personal Training session",2000]]},
- car:{c1:0x4a8bff,c2:0x3ee0c5,accent:"#4a8bff",tag:"Service එක තෝරලා time slot එකක් book කරන්න.",h:"Services",cta:"Booking එක WhatsApp කරන්න",word:"Booking",
-   hero:"photo-1552519507-da3b142c6e3d", gal:["photo-1486006920555-c77dcf18193c","photo-1503376780353-7e6692767b70","photo-1607860108855-64acf2078ed9"],
+ car:{c1:0x4a8bff,c2:0x3ee0c5,accent:"#4a8bff",tag:"Choose a service and book a time slot in seconds.",h:"Services",btn:"Services",cta:"Book on WhatsApp",word:"Booking",bandH:"A booking before they drive off",bandP:"Service list and prices up front — bookings arrive on your WhatsApp, ready to confirm.",
+   hero:"photo-1552519507-da3b142c6e3d",band:"photo-1503376780353-7e6692767b70",gal:["photo-1486006920555-c77dcf18193c","photo-1607860108855-64acf2078ed9","photo-1549317661-bd32c8ce0db2"],
    items:[["Body Wash",1500],["Interior Cleaning",3500],["Cut & Polish",12000],["Full Service",9500]]},
- mart:{c1:0x8be04a,c2:0xffb23e,accent:"#8be04a",tag:"බඩු ටික තෝරලා delivery order එක WhatsApp කරන්න.",h:"Order online",cta:"Order එක WhatsApp කරන්න",word:"Order",
-   hero:"photo-1542838132-92c53300491e", gal:["photo-1556767576-5ec41e3239ea","photo-1578916171728-46686eac8d58","photo-1583258292688-d0213dc5a3a8"],
+ mart:{c1:0x8be04a,c2:0xffb23e,accent:"#8be04a",tag:"Pick your items and order delivery on WhatsApp.",h:"Order online",btn:"Order",cta:"Order on WhatsApp",word:"Order",bandH:"Your shop, open on every phone",bandP:"Customers build a basket and the delivery order drops straight on your WhatsApp.",
+   hero:"photo-1542838132-92c53300491e",band:"photo-1578916171728-46686eac8d58",gal:["photo-1556767576-5ec41e3239ea","photo-1583258292688-d0213dc5a3a8","photo-1550989460-0adf9ea622e2"],
    items:[["Rice 5kg",1300],["Milk Powder 400g",1150],["Eggs (10)",450],["Bread",220]]}
 };
 
-/* ================= පහළ වෙනස් කරන්න ඕන නෑ ================= */
+/* ================= engine (no need to edit) ================= */
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
-function money(n){return "රු. "+n.toLocaleString("en-US");}
+function money(n){return "Rs. "+n.toLocaleString("en-US");}
+function waNumber(b){return (b.wa||b.phone||"").replace(/\D/g,"").replace(/^0/,"94");}
 function safeImg(src){var im=new Image();im.loading="lazy";im.src=src;im.onerror=function(){im.remove();};return im;}
 var app=document.getElementById("app");
-var slug=new URLSearchParams(location.search).get("b");
-var biz=B.filter(function(x){return x.slug===slug;})[0];
-document.getElementById("pitchBtn").href="https://wa.me/"+STUDIO_WHATSAPP+"?text="+encodeURIComponent("Hello Inkora, මම "+(biz?biz.name+" demo එක":"demo එක")+" බැලුවා. මට විස්තර දැනගන්න ඕන.");
+var biz=B.filter(function(x){return x.slug===new URLSearchParams(location.search).get("b");})[0];
+document.getElementById("pitchBtn").href="https://wa.me/"+STUDIO_WHATSAPP+"?text="+encodeURIComponent("Hello Inkora, I viewed the "+(biz?biz.name+" demo":"demo")+". I'd like more details.");
 
 if(!biz){
- var w=el("div","wrap");w.style.paddingTop="40px";
+ var w=el("div","wrap");w.style.paddingTop="80px";
  w.appendChild(el("h2",null,"Demo links ("+B.length+")"));
- w.appendChild(el("p","sub","නමක් ඔබලා open කරලා, address bar එකේ link එක copy කරන්න."));
+ w.appendChild(el("p","sub","Tap a name to open it, then copy the link from the address bar."));
  var l=el("div","card list");
  B.forEach(function(x){var a=el("a");a.href="?b="+x.slug;a.textContent=x.name+" ";a.appendChild(el("small",null,"· "+x.area+" · ?b="+x.slug));l.appendChild(a);});
  w.appendChild(l);app.appendChild(w);
 }else{
  var t=T[biz.type],items=biz.items||t.items,qty=items.map(function(){return 0;});qty[0]=1;
+ var wanum=waNumber(biz);
  document.title=biz.name+" | Sample demo";
  document.documentElement.style.setProperty("--a",t.accent);
+ document.getElementById("barName").textContent=biz.name;
+ document.getElementById("barBtn").textContent=t.btn;
 
- var bar=el("div","bar"),bw=el("div","wrap");
- bw.appendChild(el("div","nm",biz.name));
- var ba=el("a",null,t.h+" / Order");ba.href="#order";bw.appendChild(ba);bar.appendChild(bw);app.appendChild(bar);
-
+ /* HERO */
  var hero=el("div","hero");
- var ph=el("div","photo");ph.style.backgroundImage="url('"+img(t.hero,1400)+"'), linear-gradient(135deg,#17233f,#0a0f1c)";hero.appendChild(ph);
+ var ph=el("div","photo");ph.id="heroPhoto";ph.style.backgroundImage="url('"+img(t.hero,1500)+"'), linear-gradient(135deg,#17233f,#070b16)";hero.appendChild(ph);
  hero.appendChild(el("div","grad"));
  var cv=el("canvas");cv.id="scene";hero.appendChild(cv);
  var hw=el("div","wrap");
- var chips=el("div","chips");
+ var chips=el("div","chips rv");
  chips.appendChild(el("span","chip","📍 "+biz.area));
- chips.appendChild(el("span","chip star","★ "+biz.rating.toFixed(1)+" · reviews "+biz.reviews.toLocaleString("en-US")));
+ chips.appendChild(el("span","chip star","★ "+biz.rating.toFixed(1)+" · "+biz.reviews.toLocaleString("en-US")+" reviews"));
  hw.appendChild(chips);
- hw.appendChild(el("h1",null,biz.name));
- hw.appendChild(el("p","tagline",t.tag));
- var bt=el("div","btns");
- var b1=el("a","btn main",t.h+" බලන්න");b1.href="#order";
+ var h1=el("h1","rv",biz.name);hw.appendChild(h1);
+ hw.appendChild(el("p","tagline rv",t.tag));
+ var bt=el("div","btns rv");
+ var b1=el("a","btn main",t.btn);b1.href="#order";
  var b2=el("a","btn","📞 "+biz.phone);b2.href="tel:"+biz.phone.replace(/\s/g,"");
  var b3=el("a","btn","🗺️ Google Maps");b3.href="https://maps.google.com/maps?cid="+biz.cid;b3.target="_blank";b3.rel="noopener";
- bt.appendChild(b1);bt.appendChild(b2);bt.appendChild(b3);hw.appendChild(bt);hero.appendChild(hw);app.appendChild(hero);
+ bt.appendChild(b1);bt.appendChild(b2);bt.appendChild(b3);hw.appendChild(bt);hero.appendChild(hw);
+ hero.appendChild(el("div","scrollcue","SCROLL ↓"));app.appendChild(hero);
 
+ /* STATS */
+ var ss=el("section"),swrap=el("div","wrap"),st=el("div","stats");
+ var stats=[[biz.rating.toFixed(1),"Google rating",biz.rating,1],[biz.reviews,"Reviews",biz.reviews,0],["7","Days open",7,0],["1","Tap to order",1,0]];
+ stats.forEach(function(s){var d=el("div","stat rv"),n=el("div","n","0");n.dataset.to=s[2];n.dataset.dec=s[3];d.appendChild(n);d.appendChild(el("div","l",s[1]));st.appendChild(d);});
+ swrap.appendChild(st);ss.appendChild(swrap);app.appendChild(ss);
+
+ /* BAND (parallax) */
+ var band=el("div","band");
+ var bph=el("div","photo");bph.id="bandPhoto";bph.style.backgroundImage="url('"+img(t.band,1500)+"')";band.appendChild(bph);
+ band.appendChild(el("div","ov"));
+ var bwrap=el("div","wrap");bwrap.appendChild(el("h2","rv",t.bandH));bwrap.appendChild(el("p","rv",t.bandP));band.appendChild(bwrap);app.appendChild(band);
+
+ /* GALLERY */
  var gs=el("section"),gw=el("div","wrap");
- gw.appendChild(el("h2",null,"Gallery"));
- gw.appendChild(el("p","sub","ඇත්ත site එකේදී ඔයාලගේම photos මෙතනට එනවා."));
+ gw.appendChild(el("h2","rv","Gallery"));
+ gw.appendChild(el("p","sub rv","Your own photos will appear here in the live site."));
  var gal=el("div","gal");
- [t.gal[0],t.gal[1],t.gal[2],t.hero].forEach(function(id){var c=el("div","cell");c.appendChild(safeImg(img(id,700)));gal.appendChild(c);});
+ [t.gal[0],t.gal[1],t.gal[2],t.hero].forEach(function(id){var c=el("div","cell rv");c.appendChild(safeImg(img(id,760)));gal.appendChild(c);});
  gw.appendChild(gal);gs.appendChild(gw);app.appendChild(gs);
 
+ /* ORDER */
  var sec=el("section");sec.id="order";var sw=el("div","wrap");
- sw.appendChild(el("h2",null,t.h));
- sw.appendChild(el("p","sub","තෝරන්න, ගාණ බලන්න, එක button එකකින් යවන්න."));
- var cols=el("div","cols"),card=el("div","card"),box=el("div");
+ sw.appendChild(el("h2","rv",t.h));
+ sw.appendChild(el("p","sub rv","Pick items, see the total, send in one tap."));
+ var cols=el("div","cols"),card=el("div","card tilt rv"),box=el("div");
  var tot=el("div","total"),totL=el("span",null,"Total"),totV=el("span");tot.appendChild(totL);tot.appendChild(totV);
- var wa=el("button","wa",t.cta);wa.type="button";var msg=el("div","bubble");
+ var wa=el("button","wa");wa.type="button";wa.appendChild(document.createTextNode("🟢 "+t.cta));
+ var hint=el("div","hint");
  function total(){return items.reduce(function(s,it,i){return s+it[1]*qty[i];},0);}
  function draw(){
   box.textContent="";
   items.forEach(function(it,i){
    var r=el("div","item"),n=el("div");n.appendChild(el("b",null,it[0]));n.appendChild(el("small",null,money(it[1])));
    var q=el("div","qty"),m=el("button",null,"−"),c=el("span",null,qty[i]),p=el("button",null,"+");
-   m.type=p.type="button";m.setAttribute("aria-label","අඩු");p.setAttribute("aria-label","එකතු");
+   m.type=p.type="button";m.setAttribute("aria-label","less");p.setAttribute("aria-label","more");
    m.onclick=function(){if(qty[i]>0){qty[i]--;draw();}};p.onclick=function(){qty[i]++;draw();};
    q.appendChild(m);q.appendChild(c);q.appendChild(p);r.appendChild(n);r.appendChild(q);box.appendChild(r);
   });
-  totV.textContent=money(total());msg.style.display="none";
+  totV.textContent=money(total());hint.style.display="none";
  }
  wa.onclick=function(){
   var lines=[];items.forEach(function(it,i){if(qty[i])lines.push(qty[i]+" x "+it[0]);});
-  msg.textContent=lines.length?"ඇත්ත site එකේදී මේ message එක කෙලින්ම "+biz.name+" එකේ WhatsApp එකට එනවා:\n\n"+t.word+":\n"+lines.join("\n")+"\nTotal: "+money(total()):"මුලින් item එකක් තෝරන්න.";
-  msg.style.display="block";
+  if(!lines.length){hint.textContent="Pick at least one item first.";hint.style.display="block";return;}
+  var text=t.word+" from your website:\n\n"+lines.join("\n")+"\nTotal: "+money(total())+"\n\nName:\nPhone:";
+  window.open("https://wa.me/"+wanum+"?text="+encodeURIComponent(text),"_blank","noopener");
+  hint.textContent="Opening WhatsApp to "+biz.name+" ("+biz.phone+")…";hint.style.display="block";
  };
- card.appendChild(box);card.appendChild(tot);card.appendChild(wa);card.appendChild(msg);
- var info=el("div","card info");
- [["📍 Location",biz.area+" · Maps button එකෙන් directions"],["📞 Call",biz.phone],["🕒 Opening hours","ඔයාලගේ වෙලාවල් මෙතන පෙන්නනවා"],["⭐ Google rating",biz.rating.toFixed(1)+" ("+biz.reviews.toLocaleString("en-US")+" reviews)"]]
+ card.appendChild(box);card.appendChild(tot);card.appendChild(wa);card.appendChild(hint);
+ var info=el("div","card rv info");
+ [["📍 Location",biz.area+" · tap Maps for directions"],["📞 Call",biz.phone],["🕒 Hours","Your opening hours shown here"],["⭐ Rating",biz.rating.toFixed(1)+" ("+biz.reviews.toLocaleString("en-US")+" Google reviews)"]]
   .forEach(function(r){var p=el("p");p.appendChild(el("b",null,r[0]));p.appendChild(document.createTextNode(r[1]));info.appendChild(p);});
  cols.appendChild(card);cols.appendChild(info);sw.appendChild(cols);sec.appendChild(sw);app.appendChild(sec);
  draw();
 
+ /* ---------- 3D hero ---------- */
  (function(){
   if(typeof THREE==="undefined")return;
   var R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){return;}
-  var small=innerWidth<760;R.setPixelRatio(Math.min(devicePixelRatio||1,small?1.5:2));
+  var small=innerWidth<800;R.setPixelRatio(Math.min(devicePixelRatio||1,small?1.5:2));
   var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(50,1,.1,100);C.position.z=8;
   var G=new THREE.Group();S.add(G);
-  var geo=biz.type==="gym"?new THREE.OctahedronGeometry(2.1,0):biz.type==="car"?new THREE.TorusGeometry(1.7,.62,16,48)
+  var geo=biz.type==="gym"?new THREE.OctahedronGeometry(2.1,0):biz.type==="car"?new THREE.TorusGeometry(1.65,.62,18,60)
          :biz.type==="mart"?new THREE.DodecahedronGeometry(2.1,0):new THREE.IcosahedronGeometry(2.1,0);
-  var core=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x33528f,roughness:.25,metalness:.75,flatShading:true}));
-  var wire=new THREE.Mesh(new THREE.IcosahedronGeometry(2.9,1),new THREE.MeshBasicMaterial({color:t.c1,wireframe:true,transparent:true,opacity:.3}));
+  var core=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x2e4a86,roughness:.18,metalness:.85,flatShading:true}));
+  var wire=new THREE.Mesh(new THREE.IcosahedronGeometry(2.95,1),new THREE.MeshBasicMaterial({color:t.c1,wireframe:true,transparent:true,opacity:.32}));
   G.add(core,wire);
-  S.add(new THREE.AmbientLight(0xffffff,.55));
-  var l1=new THREE.PointLight(t.c1,2,40);l1.position.set(6,5,7);S.add(l1);
-  var l2=new THREE.PointLight(t.c2,1.7,40);l2.position.set(-7,-4,5);S.add(l2);
-  function size(){var w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();G.scale.setScalar(small?.78:1);}
+  var n=small?260:600,pos=new Float32Array(n*3);for(var i=0;i<n*3;i++)pos[i]=(Math.random()-.5)*30;
+  var pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
+  var pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xbcd0f0,size:.045,transparent:true,opacity:.7}));S.add(pts);
+  S.add(new THREE.AmbientLight(0xffffff,.5));
+  var l1=new THREE.PointLight(t.c1,2.3,50);l1.position.set(6,5,7);S.add(l1);
+  var l2=new THREE.PointLight(t.c2,1.9,50);l2.position.set(-7,-4,5);S.add(l2);
+  function size(){var w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();G.scale.setScalar(small?.8:1);}
   size();addEventListener("resize",size);
+  var mx=0,my=0;addEventListener("pointermove",function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
   var vis=true;if("IntersectionObserver" in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;}).observe(cv);
   var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   (function f(ms){if(!still)requestAnimationFrame(f);if(!vis||document.hidden)return;var s=(ms||0)*.001;
-   core.rotation.y=s*.32;core.rotation.x=s*.16;wire.rotation.y=-s*.14;wire.rotation.z=s*.1;R.render(S,C);})(0);
+   core.rotation.y=s*.34;core.rotation.x=s*.17;wire.rotation.y=-s*.14;wire.rotation.z=s*.1;pts.rotation.y=s*.03;
+   G.rotation.y+=((mx*.5)-G.rotation.y)*.05;G.rotation.x+=((my*.35)-G.rotation.x)*.05;R.render(S,C);})(0);
+ })();
+
+ /* ---------- motion (GSAP) ---------- */
+ (function(){
+  var bar=document.getElementById("bar");
+  if(typeof gsap==="undefined"){window.addEventListener("scroll",function(){bar.classList.toggle("show",scrollY>400);});return;}
+  document.body.classList.add("gsafe");
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.set(".rv",{y:34,autoAlpha:0});
+  /* hero in */
+  gsap.timeline({delay:.15}).to(".hero .chips",{y:0,autoAlpha:1,duration:.6}).to(".hero h1",{y:0,autoAlpha:1,duration:.7},"-=.4").to(".hero .tagline",{y:0,autoAlpha:1,duration:.6},"-=.45").to(".hero .btns",{y:0,autoAlpha:1,duration:.6},"-=.4");
+  /* reveal on scroll */
+  gsap.utils.toArray(".rv").forEach(function(elm){
+   if(elm.closest(".hero"))return;
+   gsap.to(elm,{y:0,autoAlpha:1,duration:.7,ease:"power2.out",scrollTrigger:{trigger:elm,start:"top 86%"}});
+  });
+  /* gallery stagger */
+  gsap.to(".gal .cell",{y:0,autoAlpha:1,duration:.6,stagger:.09,ease:"power2.out",scrollTrigger:{trigger:".gal",start:"top 82%"}});
+  /* parallax */
+  gsap.to("#heroPhoto",{yPercent:16,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+  gsap.to("#bandPhoto",{yPercent:18,ease:"none",scrollTrigger:{trigger:".band",start:"top bottom",end:"bottom top",scrub:true}});
+  /* count up */
+  gsap.utils.toArray(".stat .n").forEach(function(n){
+   var to=parseFloat(n.dataset.to),dec=parseInt(n.dataset.dec),o={v:0};
+   gsap.to(o,{v:to,duration:1.3,ease:"power1.out",scrollTrigger:{trigger:n,start:"top 90%"},onUpdate:function(){n.textContent=dec?o.v.toFixed(1):Math.round(o.v).toLocaleString("en-US");}});
+  });
+  /* sticky bar */
+  ScrollTrigger.create({start:"top -400",onToggle:function(s){bar.classList.toggle("show",s.isActive);}});
  })();
 }
 </script>
