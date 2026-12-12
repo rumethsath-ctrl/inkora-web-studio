@@ -244,9 +244,12 @@ function renderBoard(){
  app.appendChild(root);
  var TYPES=["All","🔥 HOT"].concat(B.map(function(x){return x.typeLabel;}).filter(function(v,i,a){return a.indexOf(v)===i;}));
  var filter="All";
- function waIntro(l){var link=demoURL(l.slug);
-  var msg="Hello "+l.name+" 👋\n\nThis is Inkora Web Studio. We built a FREE demo website for your business — your customers can order & book directly on WhatsApp, with no commission.\n\nSee it here:\n"+link+"\n\nUnlimited free changes. You only pay if you love it.\n\n— Inkora Web Studio";
-  return "https://wa.me/"+waNum(l)+"?text="+encodeURIComponent(msg);}
+ function waMsg(l){var link=demoURL(l.slug);
+  return "Hello "+l.name+" 👋\n\nThis is Inkora Web Studio. We built a FREE demo website for your business — your customers can order & book directly on WhatsApp, with no commission.\n\nSee it here:\n"+link+"\n\nUnlimited free changes. You only pay if you love it.\n\n— Inkora Web Studio";}
+ function waIntro(l){return "https://wa.me/"+waNum(l)+"?text="+encodeURIComponent(waMsg(l));}
+ function openWA(num,text){var enc=encodeURIComponent(text||"");var app="whatsapp://send?phone="+num+(enc?("&text="+enc):"");var web="https://wa.me/"+num+(enc?("?text="+enc):"");var left=false;function b(){left=true;}window.addEventListener("blur",b,{once:true});
+   try{var ifr=document.createElement("iframe");ifr.style.display="none";ifr.src=app;document.body.appendChild(ifr);setTimeout(function(){try{document.body.removeChild(ifr);}catch(e){}},2500);}catch(e){}
+   setTimeout(function(){window.removeEventListener("blur",b);if(!left){window.open(web,"_blank","noopener");}},1400);}
  function draw(){
   list.innerHTML="";
   var shown=B.filter(function(l){if(filter==="All")return true;if(filter==="🔥 HOT")return l.tier.indexOf("HOT")>=0;return l.typeLabel===filter;});
@@ -266,7 +269,7 @@ function renderBoard(){
    var dm=el("a","demo","👁 Preview demo");dm.href="#b="+l.slug;
    var cl=el("a","call","📞 Call");cl.href="tel:"+l.phone;
    var mp=el("a",null,"🗺 Maps");mp.href=l.maps||("https://maps.google.com/maps?q="+encodeURIComponent(l.name));mp.target="_blank";mp.rel="noopener";
-   var wa=el("a","wa","🟢 WhatsApp");wa.href=waIntro(l);wa.target="_blank";wa.rel="noopener";
+   var wa=el("a","wa","🟢 WhatsApp");wa.href=waIntro(l);wa.rel="noopener";wa.onclick=function(e){e.preventDefault();openWA(waNum(l),waMsg(l));};
    var dn=el("button","done"+(done?" on":""),done?"✓ Done":"Mark done");
    dn.onclick=function(){if(DONE[l.slug])delete DONE[l.slug];else DONE[l.slug]=1;save();draw();};
    acts.appendChild(dm);acts.appendChild(cl);acts.appendChild(mp);acts.appendChild(wa);acts.appendChild(dn);
