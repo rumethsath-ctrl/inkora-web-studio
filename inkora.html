@@ -215,7 +215,11 @@ function renderBoard(){
 function renderDemo(biz){
  var t=T[biz.type]||T.rest,items=t.items,qty=items.map(function(){return 0;});qty[0]=1;
  var wn=waNum(biz);
- var pool=[t.hero,t.band].concat(t.gal).concat(items.map(function(it){return it[2];})).filter(function(v,i,a){return a.indexOf(v)===i;});
+ var IMG=function(v,w){return (/^https?:|^img\/|^\.\/|\.(jpg|jpeg|png|webp|gif)(\?|$)/i.test(v))?v:img(v,w);};
+ var P=(biz.imgs&&biz.imgs.length)?biz.imgs:null;
+ var HERO=P?P[0]:t.hero,BAND=P?(P[1]||P[0]):t.band,GAL=P?P:t.gal;
+ var itemImg=function(ix){return P?P[ix%P.length]:items[ix][2];};
+ var pool=[HERO,BAND].concat(GAL).concat(items.map(function(it,ix){return itemImg(ix);})).filter(function(v,i,a){return a.indexOf(v)===i;});
  var prog=el("div");prog.id="prog";app.appendChild(prog);
  document.title=biz.name+" | Sample demo";
  document.documentElement.style.setProperty("--a",t.accent);document.documentElement.style.setProperty("--a2",t.a2);
@@ -226,7 +230,7 @@ function renderDemo(biz){
   if(k==="chime"){[523.25,659.25,783.99].forEach(function(f,i){var o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f;o.connect(g);g.connect(AC.destination);var s=now+i*.09;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.09,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.45);o.start(s);o.stop(s+.5);});}
   else{var o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.frequency.setValueAtTime(k==="minus"?520:430,now);o.frequency.exponentialRampToValueAtTime(k==="minus"?330:680,now+.08);o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.08,now+.015);g.gain.exponentialRampToValueAtTime(.0001,now+.16);o.start(now);o.stop(now+.18);}}catch(e){}}
 
- var hero=el("div","hero");var ph=el("div","ph");ph.id="heroPh";ph.style.backgroundImage="url('"+img(t.hero,1700)+"'), linear-gradient(135deg,#ffe8cf,#fbf6ee)";hero.appendChild(ph);
+ var hero=el("div","hero");var ph=el("div","ph");ph.id="heroPh";ph.style.backgroundImage="url('"+IMG(HERO,1700)+"'), linear-gradient(135deg,#ffe8cf,#fbf6ee)";hero.appendChild(ph);
  hero.appendChild(el("div","shade"));var cv=el("canvas");cv.id="scene";hero.appendChild(cv);
  var hw=el("div","wrap");var card=el("div","hcard");var hc=el("div","hchips");
  hc.appendChild(el("span","chip","📍 "+biz.area));hc.appendChild(el("span","chip st","★ "+(biz.rating).toFixed(1)+" · "+(biz.reviews).toLocaleString("en-US")+" reviews"));
@@ -242,7 +246,7 @@ function renderDemo(biz){
  var sst=el("div","sec"),sw=el("div","wrap"),grid=el("div","story"),lft=el("div");
  lft.appendChild(el("div","eyebrow rv","Our story"));lft.appendChild(el("h2","rv","More than a "+(biz.type==="rest"?"meal":biz.type==="gym"?"workout":biz.type==="car"?"wash":biz.type==="salon"?"visit":biz.type==="gem"?"purchase":biz.type==="cafe"?"treat":"shop")));
  lft.appendChild(el("p","big rv",t.story));
- var pic=el("div","pic rv");var pph=el("div","ph");pph.id="storyPh";pph.style.backgroundImage="url('"+img(t.band,1200)+"')";pic.appendChild(pph);
+ var pic=el("div","pic rv");var pph=el("div","ph");pph.id="storyPh";pph.style.backgroundImage="url('"+IMG(BAND,1200)+"')";pic.appendChild(pph);
  grid.appendChild(lft);grid.appendChild(pic);sw.appendChild(grid);sst.appendChild(sw);app.appendChild(sst);
 
  var sts=el("div","sec"),stw=el("div","wrap"),st=el("div","stats");
@@ -250,12 +254,12 @@ function renderDemo(biz){
  stw.appendChild(st);sts.appendChild(stw);app.appendChild(sts);
 
  var fs=el("div","sec"),fw=el("div","wrap");fw.appendChild(el("div","eyebrow rv","Featured"));fw.appendChild(el("h2","rv",t.h));fw.appendChild(el("p","lead2 rv","A few of our favourites — swipe through."));fs.appendChild(fw);
- var feat=el("div","feat");items.forEach(function(it){var d=el("div","dish");d.appendChild(safe(img(it[2],700)));var cap=el("div","cap");cap.appendChild(document.createTextNode(it[0]));cap.appendChild(el("small",null,money(it[1])));d.appendChild(cap);feat.appendChild(d);});fs.appendChild(feat);app.appendChild(fs);
+ var feat=el("div","feat");items.forEach(function(it,ix){var d=el("div","dish");d.appendChild(safe(IMG(itemImg(ix),700)));var cap=el("div","cap");cap.appendChild(document.createTextNode(it[0]));cap.appendChild(el("small",null,money(it[1])));d.appendChild(cap);feat.appendChild(d);});fs.appendChild(feat);app.appendChild(fs);
 
  var gs=el("div","sec"),gw=el("div","wrap");gw.appendChild(el("div","eyebrow rv","Gallery"));gw.appendChild(el("h2","rv","Take a look"));gw.appendChild(el("p","lead2 rv","A glimpse of what we do."));
- var gal=el("div","gal6");pool.slice(0,6).forEach(function(id,i){var c=el("div","c rv tiltwrap"+(i===0?" big":""));c.appendChild(safe(img(id,820)));gal.appendChild(c);});gw.appendChild(gal);gs.appendChild(gw);app.appendChild(gs);
+ var gal=el("div","gal6");pool.slice(0,6).forEach(function(id,i){var c=el("div","c rv tiltwrap"+(i===0?" big":""));c.appendChild(safe(IMG(id,820)));gal.appendChild(c);});gw.appendChild(gal);gs.appendChild(gw);app.appendChild(gs);
  var BL={rest:"From our kitchen to your table",cafe:"A little corner of sweetness",gym:"Your strongest self starts here",car:"Driven back to showroom shine",mart:"Everything you need, delivered",gem:"Crafted to last a lifetime",salon:"Walk in. Glow out.",fashion:"Find your next favourite"};
- var bandImg=pool[2]||t.band;var b2=el("div","band2");var b2ph=el("div","ph");b2ph.id="band2Ph";b2ph.style.backgroundImage="url('"+img(bandImg,1600)+"')";b2.appendChild(b2ph);b2.appendChild(el("div","ov"));b2.appendChild(el("h2",null,BL[biz.type]||"Made with care, served with a smile"));app.appendChild(b2);
+ var bandImg=pool[2]||t.band;var b2=el("div","band2");var b2ph=el("div","ph");b2ph.id="band2Ph";b2ph.style.backgroundImage="url('"+IMG(bandImg,1600)+"')";b2.appendChild(b2ph);b2.appendChild(el("div","ov"));b2.appendChild(el("h2",null,BL[biz.type]||"Made with care, served with a smile"));app.appendChild(b2);
 
  var os=el("div","sec");os.id="order";var ow=el("div","wrap");ow.appendChild(el("div","eyebrow rv",t.word));ow.appendChild(el("h2","rv",t.h));ow.appendChild(el("p","lead2 rv","Pick, see the total, send in one tap — it lands on WhatsApp."));
  var cols=el("div","cols"),ocard=el("div","card rv"),box=el("div");
