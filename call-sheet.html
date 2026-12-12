@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Inkora Call Sheet</title>
+<style>
+:root{--bg:#0a0f1c;--panel:#131d33;--line:#2a3756;--text:#eef2fb;--muted:#9fb0d2;--a:#ffb23e;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding-bottom:30px}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+header{background:#0d1730;border-bottom:1px solid var(--line);padding:14px 0;position:sticky;top:0;z-index:5}
+h1{font-size:1.15rem}
+.muted{color:var(--muted);font-size:.85rem}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+summary{cursor:pointer;font-weight:700;color:var(--a)}
+details p,details li{color:var(--muted);font-size:.9rem;margin-top:8px}
+details ol{margin-left:18px}
+.search{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:#0c1324;color:var(--text);font-size:1rem;margin:10px 0}
+.count{font-size:.85rem;color:var(--muted);margin-bottom:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.card.done{opacity:.45}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.nm{font-weight:700;font-size:1.02rem}
+.meta{color:var(--muted);font-size:.82rem;margin-top:2px}
+.badge{background:#1a2747;border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:.75rem;color:#ffd98a;white-space:nowrap}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.btn{flex:1;min-width:120px;text-align:center;padding:11px;border-radius:10px;font-weight:700;font-size:.9rem;border:1px solid var(--line);color:var(--text);text-decoration:none;cursor:pointer;background:transparent}
+.btn.call{border-color:#4a8bff;color:#bcd3ff}
+.btn.demo{border-color:var(--line);color:var(--muted)}
+.btn.send{background:var(--wa);color:#04210f;border:0;flex-basis:100%}
+.done-row{display:flex;align-items:center;gap:7px;margin-top:9px;font-size:.82rem;color:var(--muted)}
+.done-row input{width:17px;height:17px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>☎ Inkora Call Sheet</h1><div class="muted" id="hcount"></div></div></header>
+<div class="wrap">
+<details><summary>How to talk — cold call script</summary>
+<ol>
+<li><b>Greet &amp; ask for the owner/manager.</b> "Hello, this is Rumeth from Inkora Web Studio. Could I speak to the owner or manager?"</li>
+<li><b>Hook.</b> "I made a free sample website for your business — may I send it to you on WhatsApp to have a look? No charge."</li>
+<li><b>Value.</b> "On Google you have a great rating but no website. With this, customers see your menu and order on WhatsApp in one tap."</li>
+<li><b>Get the WhatsApp number</b> and tap <b>Send demo</b> below — it opens WhatsApp with the message ready. Press send.</li>
+<li><b>If interested:</b> Rs. 20,000 one-time (Rs. 10,000 to start, Rs. 10,000 before going live). 5–7 days. 2 free revisions.</li>
+</ol>
+<p>Tip: tap <b>Call</b> to dial, <b>Demo</b> to preview their site, <b>Send demo</b> to WhatsApp it. Tick "Done" after each — it is remembered on this phone.</p>
+</details>
+<input class="search" id="q" placeholder="Search business or area…" oninput="render()">
+<div class="count" id="cnt"></div>
+<div id="list"></div>
+</div>
+<script>
+var BASE="https://rumethsath-ctrl.github.io/inkora-web-studio/demo.html?b=";
+var B=[{"slug": "soul-beach-colombo", "name": "Soul Beach Colombo", "type": "rest", "area": "Dehiwala", "phone": "070 450 0500", "wa": "94704500500", "rating": 4.8, "reviews": 6278}, {"slug": "fab-ceylon-kurunegala", "name": "Fab Ceylon Kurunegala", "type": "rest", "area": "Kurunegala", "phone": "076 922 1222", "wa": "94769221222", "rating": 4.6, "reviews": 3422}, {"slug": "boho-negombo", "name": "BOHO Negombo", "type": "rest", "area": "Negombo", "phone": "076 378 5873", "wa": "94763785873", "rating": 4.7, "reviews": 2923}, {"slug": "zen-cafe", "name": "Zen Cafe", "type": "rest", "area": "Negombo", "phone": "077 078 1114", "wa": "94770781114", "rating": 4.9, "reviews": 2819}, {"slug": "jude-restaurant", "name": "Jude Restaurant", "type": "rest", "area": "Negombo", "phone": "077 714 5823", "wa": "94777145823", "rating": 4.8, "reviews": 2632}, {"slug": "lords-restaurant-complex", "name": "Lords Restaurant Complex", "type": "rest", "area": "Negombo", "phone": "077 285 3190", "wa": "94772853190", "rating": 4.7, "reviews": 2587}, {"slug": "arachchi-restaurant-anuradha", "name": "Arachchi Restaurant Anuradhapura", "type": "rest", "area": "Anuradhapura", "phone": "025 226 2444", "wa": "94252262444", "rating": 4.3, "reviews": 2535}, {"slug": "nelum-kole", "name": "Nelum Kole", "type": "rest", "area": "Maharagama", "phone": "011 251 8020", "wa": "94112518020", "rating": 4.3, "reviews": 2385}, {"slug": "land-of-kings", "name": "Land of Kings Cafe & Restaurant", "type": "rest", "area": "Battaramulla", "phone": "070 339 9599", "wa": "94703399599", "rating": 4.2, "reviews": 2167}, {"slug": "aasife-biriyani-kurunegala", "name": "Aasife Biriyani - Kurunegala", "type": "rest", "area": "Kurunegala", "phone": "070 562 6262", "wa": "94705626262", "rating": 4.7, "reviews": 2130}, {"slug": "bro-restaurant", "name": "Bro Restaurant", "type": "rest", "area": "Anuradhapura", "phone": "077 349 4750", "wa": "94773494750", "rating": 4.6, "reviews": 2086}, {"slug": "the-deck", "name": "THE DECK", "type": "rest", "area": "Dehiwala", "phone": "077 706 0701", "wa": "94777060701", "rating": 4.7, "reviews": 2060}, {"slug": "arcadia", "name": "Arcadia Café & Restaurant", "type": "rest", "area": "Battaramulla", "phone": "011 257 6797", "wa": "94112576797", "rating": 4.2, "reviews": 2024}, {"slug": "cargills-food-city-kandy", "name": "Cargills Food City - Kandy", "type": "mart", "area": "Kandy", "phone": "081 222 2101", "wa": "94812222101", "rating": 4.2, "reviews": 1612}, {"slug": "the-grand-gastrobar", "name": "The Grand Gastrobar", "type": "rest", "area": "Negombo", "phone": "031 222 7300", "wa": "94312227300", "rating": 4.6, "reviews": 1436}, {"slug": "sorriso-restaurant", "name": "Sorriso Restaurant", "type": "rest", "area": "Anuradhapura", "phone": "077 724 5683", "wa": "94777245683", "rating": 4.8, "reviews": 1405}, {"slug": "marinate", "name": "MARINATE", "type": "rest", "area": "Kandy", "phone": "077 704 3670", "wa": "94777043670", "rating": 4.8, "reviews": 1340}, {"slug": "mr-crab-negombo", "name": "Mr. Crab Negombo 🦀", "type": "rest", "area": "Negombo", "phone": "071 721 3434", "wa": "94717213434", "rating": 4.5, "reviews": 1167}, {"slug": "scoobys-hideaway", "name": "Scooby's Hideaway", "type": "rest", "area": "Kandy", "phone": "075 896 4619", "wa": "94758964619", "rating": 4.7, "reviews": 1133}, {"slug": "the-tusk", "name": "The TUSK", "type": "rest", "area": "Negombo", "phone": "077 550 7091", "wa": "94775507091", "rating": 4.8, "reviews": 1089}, {"slug": "little-paradise-restaurant-a", "name": "Little Paradise Restaurant Anuradhapura", "type": "rest", "area": "Anuradhapura", "phone": "025 223 5132", "wa": "94252235132", "rating": 4.8, "reviews": 1040}, {"slug": "governor-s-restaurant", "name": "Governor's Restaurant", "type": "rest", "area": "Dehiwala", "phone": "011 271 1711", "wa": "94112711711", "rating": 4.3, "reviews": 947}, {"slug": "kurumbunkz", "name": "Kurumbunkz Kandy", "type": "rest", "area": "Kandy", "phone": "077 189 1111", "wa": "94771891111", "rating": 4.7, "reviews": 943}, {"slug": "palhena-village-restaurant", "name": "Palhena Village Restaurant", "type": "rest", "area": "Anuradhapura", "phone": "025 205 2437", "wa": "94252052437", "rating": 4.5, "reviews": 926}, {"slug": "salt-restaurant", "name": "Salt Restaurant", "type": "rest", "area": "Negombo", "phone": "031 493 9467", "wa": "94314939467", "rating": 4.7, "reviews": 767}, {"slug": "yaaga-backyard-dining", "name": "YAAGA - BACKYARD DINING", "type": "rest", "area": "Negombo", "phone": "077 778 6131", "wa": "94777786131", "rating": 4.8, "reviews": 739}, {"slug": "goals-gym", "name": "Goal's Gym", "type": "gym", "area": "Rajagiriya", "phone": "076 345 4848", "wa": "94763454848", "rating": 4.9, "reviews": 719}, {"slug": "revolucion-fitness-studios", "name": "Revolucion Fitness Studios", "type": "gym", "area": "Kandy", "phone": "081 222 3355", "wa": "94812223355", "rating": 4.9, "reviews": 660}, {"slug": "revolucion-leisure-hub", "name": "Revolucion Leisure Hub", "type": "gym", "area": "Nugegoda", "phone": "011 273 2332", "wa": "94112732332", "rating": 4.9, "reviews": 624}, {"slug": "al-maas-grand-restaurant", "name": "Al-Maas Grand Restaurant", "type": "rest", "area": "Dehiwala", "phone": "071 705 7070", "wa": "94717057070", "rating": 4.7, "reviews": 554}, {"slug": "carmax-seeduwa-automobile-se", "name": "Carmax - Seeduwa - Automobile Services & Repair", "type": "car", "area": "Negombo", "phone": "077 290 8000", "wa": "94772908000", "rating": 4.9, "reviews": 535}, {"slug": "carmax-automobile-services-r", "name": "Carmax Automobile Services & Repairs (Negombo)", "type": "car", "area": "Negombo", "phone": "070 190 8000", "wa": "94701908000", "rating": 4.8, "reviews": 529}, {"slug": "get-u-fit", "name": "Get U Fit Gym", "type": "gym", "area": "Colombo 4", "phone": "011 250 3339", "wa": "94112503339", "rating": 4.6, "reviews": 514}, {"slug": "mahajana-super-kandy", "name": "Mahajana Super Kandy", "type": "mart", "area": "Kandy", "phone": "081 205 2021", "wa": "94812052021", "rating": 4.3, "reviews": 512}, {"slug": "masma-eat", "name": "Masma EAT BBQ", "type": "rest", "area": "Nugegoda", "phone": "071 688 8222", "wa": "94716888222", "rating": 4.5, "reviews": 502}, {"slug": "premasiri", "name": "Premasiri Supermarket", "type": "mart", "area": "Colombo 3", "phone": "077 754 3735", "wa": "94777543735", "rating": 4.1, "reviews": 475}, {"slug": "gallestar", "name": "GalleStar Family Restaurant", "type": "rest", "area": "Galle", "phone": "077 817 7177", "wa": "94778177177", "rating": 4.4, "reviews": 443}, {"slug": "kings-town-restaurant", "name": "Kings Town Restaurant", "type": "rest", "area": "Anuradhapura", "phone": "077 777 8037", "wa": "94777778037", "rating": 4.8, "reviews": 350}, {"slug": "cloud-9-cafe", "name": "Cloud 9 Cafe", "type": "rest", "area": "Kurunegala", "phone": "076 999 0990", "wa": "94769990990", "rating": 4.5, "reviews": 339}, {"slug": "saruketha-by-oak-ray", "name": "Saruketha By Oak Ray", "type": "rest", "area": "Kurunegala", "phone": "074 104 1040", "wa": "94741041040", "rating": 4.3, "reviews": 333}, {"slug": "terrazza", "name": "Terrazza", "type": "rest", "area": "Kandy", "phone": "075 092 6528", "wa": "94750926528", "rating": 4.8, "reviews": 315}, {"slug": "double-barrel-restaurant-kur", "name": "Double Barrel Restaurant Kurunegala BYOB", "type": "rest", "area": "Kurunegala", "phone": "011 712 3766", "wa": "94117123766", "rating": 4.9, "reviews": 309}, {"slug": "charcoal-smoke-house-halal", "name": "Charcoal Smoke House (Halal)", "type": "rest", "area": "Kurunegala", "phone": "077 763 6898", "wa": "94777636898", "rating": 4.5, "reviews": 272}, {"slug": "laugfs-carcare-negombo", "name": "LAUGFS CarCare Negombo", "type": "car", "area": "Negombo", "phone": "077 555 5209", "wa": "94775555209", "rating": 4.2, "reviews": 272}, {"slug": "lake-view-rooftop", "name": "Lake View Rooftop", "type": "rest", "area": "Maharagama", "phone": "076 994 1175", "wa": "94769941175", "rating": 4.5, "reviews": 219}, {"slug": "wash-me", "name": "Wash Me Car Wash & Detailing", "type": "car", "area": "Kotte", "phone": "070 342 5875", "wa": "94703425875", "rating": 4.6, "reviews": 155}, {"slug": "walk-in-superstore", "name": "Walk-In Superstore", "type": "mart", "area": "Colombo 3", "phone": "076 443 3365", "wa": "94764433365", "rating": 4.3, "reviews": 100}, {"slug": "boxfit", "name": "Boxfit Lifestyle Fitness Studio", "type": "gym", "area": "Negombo", "phone": "074 300 1800", "wa": "94743001800", "rating": 5.0, "reviews": 94}, {"slug": "senvo-auto-care", "name": "Senvo Auto Care", "type": "car", "area": "Kandy", "phone": "075 663 2386", "wa": "94756632386", "rating": 4.9, "reviews": 58}, {"slug": "fitness-id", "name": "Fitness ID", "type": "gym", "area": "Negombo", "phone": "077 732 2010", "wa": "94777322010", "rating": 4.7, "reviews": 57}, {"slug": "fitman", "name": "FitMan Fitness Centre", "type": "gym", "area": "Negombo", "phone": "077 350 8211", "wa": "94773508211", "rating": 4.9, "reviews": 49}, {"slug": "wash-my-car", "name": "WASH MY CAR", "type": "car", "area": "Kandy", "phone": "077 976 2869", "wa": "94779762869", "rating": 4.5, "reviews": 43}];
+var done=JSON.parse(localStorage.getItem("inkora_done")||"{}");
+function msg(b){var link=BASE+b.slug;return "Hi "+b.name+" 👋 I\u2019m Rumeth from Inkora Web Studio. I built a FREE sample website for your business — have a look: "+link+" \nCustomers can see your menu and order on WhatsApp in one tap. If you like it we can talk — no charge to look.";}
+function render(){
+ var q=document.getElementById("q").value.toLowerCase();
+ var list=document.getElementById("list");list.innerHTML="";
+ var shown=0, finished=0;
+ B.forEach(function(b){
+  if(done[b.slug])finished++;
+  if(q && (b.name.toLowerCase().indexOf(q)<0 && b.area.toLowerCase().indexOf(q)<0))return;
+  shown++;
+  var link=BASE+b.slug;
+  var c=document.createElement("div");c.className="card"+(done[b.slug]?" done":"");
+  c.innerHTML=
+   '<div class="top"><div><div class="nm"></div><div class="meta"></div></div><span class="badge"></span></div>'+
+   '<div class="btns">'+
+     '<a class="btn call">📞 Call</a>'+
+     '<a class="btn demo" target="_blank" rel="noopener">👁 Demo</a>'+
+     '<a class="btn send" target="_blank" rel="noopener">🟢 Send demo on WhatsApp</a>'+
+   '</div>'+
+   '<label class="done-row"><input type="checkbox"> Done</label>';
+  c.querySelector(".nm").textContent=b.name;
+  c.querySelector(".meta").textContent="📍 "+b.area+"  ·  "+b.phone+"  ·  "+b.type;
+  c.querySelector(".badge").textContent="★ "+b.rating.toFixed(1)+" · "+b.reviews.toLocaleString("en-US");
+  c.querySelector(".call").href="tel:"+b.phone.replace(/\s/g,"");
+  c.querySelector(".demo").href=link;
+  c.querySelector(".send").href="https://wa.me/"+b.wa+"?text="+encodeURIComponent(msg(b));
+  var cb=c.querySelector("input");cb.checked=!!done[b.slug];
+  cb.onchange=function(){if(cb.checked)done[b.slug]=1;else delete done[b.slug];localStorage.setItem("inkora_done",JSON.stringify(done));render();};
+  list.appendChild(c);
+ });
+ document.getElementById("cnt").textContent=shown+" shown";
+ document.getElementById("hcount").textContent=B.length+" businesses · "+finished+" done";
+}
+render();
+</script>
+</body>
+</html>
