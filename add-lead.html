@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Inkora — Add a Lead</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fbf6ee;--panel:#fff;--line:#e9dfce;--text:#20160a;--muted:#7a6a53;--a:#ff7a1a;--a2:#ffd27a;--green:#1faa52}
+body{font-family:Poppins,system-ui,sans-serif;background:radial-gradient(120% 70% at 20% 0%,#fff,#fbf6ee 60%);color:var(--text);line-height:1.55;min-height:100vh;padding:22px 16px 60px}
+.wrap{max-width:620px;margin:0 auto}
+.top{text-align:center;margin-bottom:22px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem}
+.brand .mk{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--a2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;box-shadow:0 10px 24px rgba(255,122,26,.3)}
+.top p{color:var(--muted);font-size:.92rem;margin-top:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 50px rgba(60,40,10,.08)}
+label{display:block;font-weight:700;font-size:.86rem;margin:14px 0 6px}
+label .opt{color:var(--muted);font-weight:500;font-size:.78rem}
+input,select,textarea{width:100%;font-family:inherit;font-size:1rem;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--text);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px rgba(255,122,26,.14)}
+textarea{min-height:92px;resize:vertical;line-height:1.6}
+.hint{color:var(--muted);font-size:.78rem;margin-top:5px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+.btn{width:100%;margin-top:20px;background:linear-gradient(135deg,var(--a),#ff9442);color:#fff;border:0;border-radius:14px;padding:15px;font-weight:800;font-size:1.05rem;font-family:inherit;cursor:pointer;box-shadow:0 14px 30px rgba(255,122,26,.3);transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.out{margin-top:22px;display:none}
+.out.show{display:block;animation:pop .3s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.outhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.outhead h3{font-size:1rem}
+.copy{background:var(--green);color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:800;font-size:.86rem;font-family:inherit;cursor:pointer}
+.copy.done{background:#148a41}
+pre{background:#1a140d;color:#e8f6ec;border-radius:14px;padding:16px;overflow:auto;font-size:.8rem;line-height:1.55;font-family:ui-monospace,Menlo,Consolas,monospace;max-height:340px}
+.links{margin-top:14px;font-size:.86rem;color:var(--muted);line-height:1.8}
+.links a{color:var(--a);font-weight:700;word-break:break-all}
+.steps{margin-top:16px;background:#fff7ee;border:1px solid var(--a2);border-radius:14px;padding:14px 16px;font-size:.84rem;line-height:1.7}
+.steps b{color:var(--a)}
+.err{color:#d23b2a;font-size:.82rem;margin-top:8px;display:none}
+</style></head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <div class="brand"><span class="mk">◆</span> Inkora — Add a Lead</div>
+  <p>Fill the form → get a clean JSON entry to paste into your leads data file. No coding, no formatting mistakes.</p>
+ </div>
+
+ <div class="card">
+  <label>Business / Person Name</label>
+  <input id="name" placeholder="e.g., Nelum Kole Restaurant" autocomplete="off">
+
+  <div class="row">
+   <div>
+    <label>Niche / Type</label>
+    <select id="type">
+     <option value="cafe">Cafe / Dessert / Bakery</option>
+     <option value="rest">Restaurant / Dining</option>
+     <option value="gym">Gym / Fitness</option>
+     <option value="salon">Salon / Beauty / Spa</option>
+     <option value="mart">Supermarket / Mart / Grocery</option>
+     <option value="car">Auto / Car wash / Service</option>
+     <option value="gem">Gem / Jewellery</option>
+     <option value="fashion">Fashion / Clothing</option>
+     <option value="portfolio">Personal / Portfolio</option>
+    </select>
+   </div>
+   <div>
+    <label>Area / Location</label>
+    <input id="area" placeholder="e.g., Colombo 03, Kandy" autocomplete="off">
+   </div>
+  </div>
+
+  <div class="row">
+   <div>
+    <label>Phone / WhatsApp number</label>
+    <input id="phone" placeholder="e.g., 0771234567" inputmode="tel" autocomplete="off">
+    <div class="hint">Sri Lankan number. 0 → 94 auto-converted for WhatsApp.</div>
+   </div>
+   <div>
+    <label>Google rating <span class="opt">(optional)</span></label>
+    <input id="rating" placeholder="e.g., 4.7" inputmode="decimal" autocomplete="off">
+   </div>
+  </div>
+
+  <label>Logo / Image URL <span class="opt">(optional)</span></label>
+  <input id="logo" placeholder="https://... (their logo image link)" autocomplete="off">
+
+  <label>Facebook / Social page link <span class="opt">(optional)</span></label>
+  <input id="fb" placeholder="https://facebook.com/theirpage" autocomplete="off">
+  <div class="hint">If given, we try to auto-load their real logo from the Facebook page.</div>
+
+  <label>Key offerings &amp; LKR prices <span class="opt">(one per line)</span></label>
+  <textarea id="items" placeholder="Chicken Kottu - 1200&#10;Seafood Fried Rice - 1450&#10;Iced Coffee - 550&#10;&#10;(For enquiry-only items, write just the name with no price)"></textarea>
+  <div class="hint">Format: <b>Name - Price</b> (e.g., "Haircut &amp; Style - 1500"). Leave empty to use nice category samples.</div>
+
+  <button class="btn" onclick="gen()">Generate JSON ↓</button>
+  <div class="err" id="err"></div>
+ </div>
+
+ <div class="out" id="out">
+  <div class="card">
+   <div class="outhead">
+    <h3>✅ Your lead JSON</h3>
+    <button class="copy" id="copyBtn" onclick="copyJSON()">📋 Copy JSON</button>
+   </div>
+   <pre id="json"></pre>
+   <div class="links" id="links"></div>
+   <div class="steps">
+    <b>Next:</b> 1) Copy the JSON above. &nbsp; 2) Open <b>board_demo.json</b>, paste it as a new item inside the <b>[ … ]</b> list (add a comma before it). &nbsp; 3) Re-run the generator (or send it to Claude) → your new premium site is live at the demo link above.
+   </div>
+  </div>
+ </div>
+</div>
+
+<script>
+function slugify(s){return (s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60)||"new-lead";}
+function waNum(p){return (p||"").replace(/\D/g,"").replace(/^0/,"94");}
+function typeLabel(t){return {cafe:"Cafe/Chocolate",rest:"Restaurant",gym:"Gym",salon:"Salon/Spa",mart:"Mini mart",car:"Car service",gem:"Gem/Jewellery",fashion:"Fashion",portfolio:"Personal/Portfolio"}[t]||"Business";}
+function engineType(t){return t==="portfolio"?"gem":t;} // portfolio -> elegant theme until a dedicated one exists
+function val(id){return document.getElementById(id).value.trim();}
+
+function parseItems(txt){
+ var out=[];(txt||"").split(/\n/).forEach(function(line){
+  line=line.trim();if(!line)return;
+  var m=line.match(/^(.*?)[\s]*[-–:]\s*(?:rs\.?\s*)?([\d,]+)\s*$/i);
+  if(m){out.push([m[1].trim(),parseInt(m[2].replace(/,/g,""),10)||0,""]);}
+  else{out.push([line,0,""]);}
+ });
+ return out;
+}
+
+var lastJSON="";
+function gen(){
+ var err=document.getElementById("err");err.style.display="none";
+ var name=val("name"),type=val("type"),area=val("area"),phone=val("phone");
+ if(!name){err.textContent="Please enter the business / person name.";err.style.display="block";return;}
+ if(!area){err.textContent="Please enter the area / location.";err.style.display="block";return;}
+ var slug=slugify(name);
+ var wa=waNum(phone)||"94770000000";
+ var ratingRaw=val("rating");var rating=ratingRaw?Math.max(0,Math.min(5,parseFloat(ratingRaw)||4.8)):4.8;
+ var obj={
+  slug:slug,
+  name:name,
+  type:engineType(type),
+  area:area,
+  phone:phone||"",
+  wa:phone||"",
+  rating:rating,
+  reviews:0,
+  cid:"",
+  tier:"⭐ WARM",
+  typeLabel:typeLabel(type),
+  website:false,
+  phone_disp:phone||"Add number",
+  maps:"https://maps.google.com/maps?q="+encodeURIComponent(name+" "+area)
+ };
+ var logo=val("logo");if(logo)obj.logo=logo;
+ var fb=val("fb");if(fb)obj.fb=fb;
+ var items=parseItems(val("items"));if(items.length)obj.items=items;
+
+ lastJSON=JSON.stringify(obj,null,2);
+ document.getElementById("json").textContent=lastJSON;
+
+ var demo="https://rumethsath-ctrl.github.io/inkora-web-studio/#b="+slug;
+ var waMsg="Hello "+name+" 👋\n\nThis is Inkora Web Studio. We built a FREE demo website for your business — your customers can order & book directly on WhatsApp, with no commission.\n\nSee it here:\n"+demo+"\n\nUnlimited free changes. You only pay if you love it.\n\n— Inkora Web Studio";
+ var waLink="https://wa.me/"+wa+"?text="+encodeURIComponent(waMsg);
+ document.getElementById("links").innerHTML=
+   "🔗 Demo link (after you add & publish): <a href='"+demo+"' target='_blank' rel='noopener'>"+demo+"</a><br>"+
+   "🟢 WhatsApp inquiry helper: <a href='"+waLink+"' target='_blank' rel='noopener'>Send pre-filled message</a>";
+
+ var out=document.getElementById("out");out.classList.add("show");
+ out.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function copyJSON(){
+ var b=document.getElementById("copyBtn");
+ function done(){b.textContent="✓ Copied!";b.classList.add("done");setTimeout(function(){b.textContent="📋 Copy JSON";b.classList.remove("done");},2200);}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastJSON).then(done,fallback);}
+ else fallback();
+ function fallback(){var ta=document.createElement("textarea");ta.value=lastJSON;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){}document.body.removeChild(ta);}
+}
+</script>
+</body></html>

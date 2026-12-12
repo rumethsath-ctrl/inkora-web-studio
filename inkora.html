@@ -288,7 +288,7 @@ function renderBoard(){
 function loadLibs(cb){if(window.__libs){cb();return;}var u=["https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js","https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js","https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js","https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"];var i=0;(function n(){if(i>=u.length){window.__libs=1;cb();return;}var sc=document.createElement("script");sc.src=u[i++];sc.onload=n;sc.onerror=n;document.head.appendChild(sc);})();}
 /* ================= DEMO ================= */
 function renderDemo(biz){
- var t=T[biz.type]||T.rest,items=t.items,qty=items.map(function(){return 0;});qty[0]=1;
+ var t=T[biz.type]||T.rest,items=(biz.items&&biz.items.length)?biz.items:t.items,qty=items.map(function(){return 0;});qty[0]=1;
  var wn=waNum(biz);
  var IMG=function(v,w){return (/^https?:|^img\/|^\.\/|\.(jpg|jpeg|png|webp|gif)(\?|$)/i.test(v))?v:img(v,w);};
  var P=(biz.imgs&&biz.imgs.length)?biz.imgs:null;
