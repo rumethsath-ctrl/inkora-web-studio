@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Inkora Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fontlink" rel="stylesheet" href="">
+<style>/* ============================================================
+   Inkora Showcase System — one codebase, every category.
+   Theme switches via [data-mood]; --accent set from config by JS.
+   ============================================================ */
+:root{
+  --accent:#10b981; --accent2:#34d399;
+  --font-dc:"Space Grotesk",system-ui,sans-serif; --font:"Inter",system-ui,-apple-system,sans-serif;
+  --fs-xs:.76rem;--fs-sm:.9rem;--fs-md:1.12rem;
+  --fs-h2:clamp(1.9rem,4.6vw,3.1rem); --fs-hero:clamp(2.8rem,8vw,6rem);
+  --sp-3:1.2rem;--sp-4:1.8rem;--sp-5:2.6rem;--sp-6:4rem;--sp-7:6.5rem;
+  --r-md:18px;--r-lg:26px;--r-pill:999px; --ease:cubic-bezier(.22,.61,.36,1);
+  --container:1180px;--nav-h:74px;
+}
+/* LIGHT */
+[data-mood="light"]{
+  --bg:#eceff2; --ink:#121820; --ink-soft:#4b545d; --muted:#7c8894;
+  --glass:rgba(255,255,255,.58); --glass-brd:rgba(255,255,255,.75); --line:rgba(18,24,32,.1);
+  --accent-ink:#06281e; --sh:0 18px 50px rgba(18,28,40,.12);
+  --wash:radial-gradient(40% 40% at 20% 18%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 70%),radial-gradient(45% 45% at 85% 25%,rgba(99,130,220,.14),transparent 70%);
+  --over:linear-gradient(180deg,rgba(236,239,242,.1),rgba(236,239,242,.4));
+}
+/* DARK */
+[data-mood="dark"]{
+  --bg:#0d0f12; --ink:#ece6da; --ink-soft:#a7a093; --muted:#6f6b60;
+  --glass:rgba(255,255,255,.05); --glass-brd:rgba(255,255,255,.1); --line:rgba(255,255,255,.1);
+  --accent-ink:#1a1206; --sh:0 24px 60px rgba(0,0,0,.5);
+  --wash:radial-gradient(45% 45% at 78% 15%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 70%),radial-gradient(50% 50% at 15% 60%,rgba(120,70,30,.14),transparent 72%);
+  --over:radial-gradient(120% 90% at 50% 40%,transparent 50%,rgba(0,0,0,.5) 100%);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none} canvas{display:block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--sp-4)}
+.display{font-family:var(--font-dc);font-weight:600;letter-spacing:-.01em;line-height:1.02}
+.accent{color:var(--accent)}
+.section{position:relative;z-index:2;padding:var(--sp-7) 0}
+.eyebrow{font-family:var(--font-dc);font-size:var(--fs-xs);letter-spacing:.3em;text-transform:uppercase;color:var(--accent);font-weight:600}
+
+.bg{position:fixed;inset:0;z-index:0;background:var(--bg);overflow:hidden}
+.bg__wash{position:absolute;inset:-20%;background:var(--wash)}
+.bg__canvas{position:absolute;inset:0;width:100%;height:100%}
+.bg__over{position:absolute;inset:0;background:var(--over)}
+body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:var(--over);opacity:.5}
+
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--glass-brd);border-radius:var(--r-lg);box-shadow:var(--sh)}
+
+.btn{--py:.9rem;--px:1.5rem;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:var(--py) var(--px);font-family:var(--font-dc);font-weight:600;font-size:var(--fs-sm);cursor:pointer;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--glass);color:var(--ink);transition:transform .16s var(--ease),box-shadow .25s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.btn--sm{--py:.6rem;--px:1.1rem} .btn--lg{--py:1.05rem;--px:1.9rem;font-size:var(--fs-md)} .btn--block{width:100%}
+.btn--accent{background:linear-gradient(135deg,var(--accent),var(--accent2));border:0;color:var(--accent-ink)}
+.btn--line{background:transparent}
+
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:.4s var(--ease)}
+.nav__inner{display:flex;align-items:center;gap:var(--sp-4);height:var(--nav-h)}
+.nav.is-scrolled{background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-dc);font-weight:700;font-size:1.3rem;margin-right:auto}
+.brand__mark{color:var(--accent)}
+.nav__links{display:flex;gap:var(--sp-5);font-size:var(--fs-sm);color:var(--ink-soft)}
+.nav__links a:hover{color:var(--ink)}
+.nav__toggle{display:none;flex-direction:column;gap:5px;width:42px;height:42px;align-items:center;justify-content:center;background:var(--glass);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.nav__toggle span{width:18px;height:2px;background:var(--ink);transition:.3s var(--ease)}
+.nav.is-open .nav__toggle span:nth-child(1){transform:translateY(3.5px) rotate(45deg)}
+.nav.is-open .nav__toggle span:nth-child(2){transform:translateY(-3.5px) rotate(-45deg)}
+.nav__mobile{display:none;flex-direction:column;gap:.6rem;padding:var(--sp-3) var(--sp-4) var(--sp-4);background:color-mix(in srgb,var(--bg) 95%,transparent);border-bottom:1px solid var(--line)}
+.nav__mobile a:not(.btn){padding:.6rem .2rem;border-bottom:1px solid var(--line)}
+.nav.is-open .nav__mobile{display:flex}
+@media(max-width:860px){.nav__links{display:none}.nav__toggle{display:flex}.nav .btn--sm{display:none}}
+
+.hero{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;padding-top:calc(var(--nav-h) + var(--sp-5))}
+.hero__eyebrow{margin-bottom:var(--sp-4)}
+.hero__title{font-size:var(--fs-hero)} .hero__title .line{display:block;overflow:hidden}
+.hero__lede{max-width:48ch;font-size:var(--fs-md);color:var(--ink-soft);margin:var(--sp-4) 0 var(--sp-5)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero__meta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:var(--sp-4);color:var(--muted);font-size:var(--fs-sm)}
+.scrollcue{position:absolute;left:50%;bottom:var(--sp-3);transform:translateX(-50%);font-family:var(--font-dc);font-size:var(--fs-xs);letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+.scrollcue::after{content:"";display:block;width:1px;height:24px;margin:7px auto 0;background:linear-gradient(var(--accent),transparent)}
+
+.shead{max-width:640px;margin-bottom:var(--sp-6)}
+.shead .display{font-size:var(--fs-h2);margin:.5rem 0}
+.shead__lede{color:var(--ink-soft);font-size:var(--fs-md)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-3)}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{padding:var(--sp-4);display:flex;flex-direction:column;gap:.3rem;min-height:150px;justify-content:flex-end;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%);opacity:.7}
+.card>*{position:relative}
+.card h3{font-family:var(--font-dc);font-size:1.4rem;font-weight:600}
+.card .sub{color:var(--ink-soft);font-size:var(--fs-sm)}
+.card .price{color:var(--accent);font-family:var(--font-dc);font-size:1.2rem;font-weight:600;margin-top:.2rem}
+
+/* interact / widget */
+.interact{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--sp-6);align-items:start}
+@media(max-width:860px){.interact{grid-template-columns:1fr}}
+.interact__meta{display:flex;flex-wrap:wrap;gap:var(--sp-4);margin-top:var(--sp-4);color:var(--ink-soft);font-size:var(--fs-sm)}
+.builder{padding:var(--sp-5)}
+.builder fieldset{border:0;margin-bottom:var(--sp-4)}
+.builder legend{font-family:var(--font-dc);font-size:var(--fs-xs);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.pick input{position:absolute;opacity:0;width:0;height:0}
+.pick span{display:inline-block;padding:.6rem 1.05rem;border:1px solid var(--line);border-radius:var(--r-pill);font-size:var(--fs-sm);font-weight:600;cursor:pointer;color:var(--ink-soft);transition:.2s var(--ease)}
+.pick input:checked + span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.pick input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+.item:last-of-type{border-bottom:0}
+.item b{font-weight:600} .item .ip{color:var(--accent);font-size:var(--fs-sm);font-weight:600}
+.qty{display:flex;align-items:center;gap:.7rem;font-weight:700}
+.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);font-size:1.1rem;cursor:pointer}
+.slider{width:100%;margin:.6rem 0}
+.sliderval{font-family:var(--font-dc);color:var(--accent);font-weight:600}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:1.1rem 0}
+.total b{font-family:var(--font-dc);font-size:1.6rem}
+.field{display:block;margin-bottom:var(--sp-4)}
+.field span{display:block;font-family:var(--font-dc);font-size:var(--fs-xs);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.5rem}
+.field input{width:100%;padding:.85rem 1rem;border:1px solid var(--line);border-radius:var(--r-md);font-family:inherit;font-size:var(--fs-sm);background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--ink)}
+.out{background:color-mix(in srgb,var(--accent) 10%,transparent);border:1px dashed color-mix(in srgb,var(--accent) 40%,transparent);border-radius:var(--r-md);padding:var(--sp-3);font-size:var(--fs-sm);color:var(--ink-soft);margin-bottom:var(--sp-3)}
+.out b{color:var(--ink)}
+.note{margin-top:.7rem;text-align:center;font-size:var(--fs-sm);color:var(--ink-soft)}
+
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-3)}
+@media(max-width:860px){.reviews{grid-template-columns:1fr}}
+.review{padding:var(--sp-4)} .review .stars{color:var(--accent)} .review p{margin:.7rem 0;color:var(--ink)} .review cite{color:var(--muted);font-style:normal;font-weight:600;font-size:var(--fs-sm)}
+
+.footer__grid{display:grid;grid-template-columns:1.2fr .8fr;gap:var(--sp-5)}
+@media(max-width:720px){.footer__grid{grid-template-columns:1fr}}
+.footer__brand{font-family:var(--font-dc);font-size:var(--fs-h2)}
+.footer__line{color:var(--ink-soft);margin-top:.3rem}
+.footer__info p{padding:.5rem 0;border-bottom:1px solid var(--line)} .footer__info b{font-family:var(--font-dc);min-width:72px;display:inline-block;color:var(--accent)}
+.footer__map{color:var(--accent);font-weight:600}
+.footer__fine{text-align:center;color:var(--muted);font-size:var(--fs-xs);margin-top:var(--sp-5)}
+
+.dock{position:fixed;right:18px;bottom:18px;z-index:45;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 14px 34px color-mix(in srgb,var(--accent) 40%,transparent);animation:pulse 2.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 14px 34px color-mix(in srgb,var(--accent) 40%,transparent)}50%{box-shadow:0 14px 34px color-mix(in srgb,var(--accent) 40%,transparent),0 0 0 12px color-mix(in srgb,var(--accent) 8%,transparent)}}
+
+.reveal{opacity:1}
+.js-reveal .reveal{opacity:0;transform:translateY(24px)}
+.js-reveal .reveal.is-in{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* ---------- Board (leads list) — light, fast, no 3D ---------- */
+body.board-mode{background:#faf6ee;color:#241a0b}
+body.board-mode .bg,body.board-mode .nav,body.board-mode #top,body.board-mode .dock{display:none}
+.board{min-height:100vh}
+.board .wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.board__top{position:sticky;top:0;z-index:5;background:#faf6ee;border-bottom:1px solid #efe5d4;padding:16px 0}
+.board__top h1{font-size:1.4rem}
+.board__sub{color:#7a6a53;font-size:.9rem;margin-top:3px}
+.board__counts{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.board .pill{background:#fff;border:1px solid #efe5d4;border-radius:999px;padding:6px 13px;font-size:.82rem;font-weight:700;color:#241a0b}.board .pill b{color:#e23b2e}
+.guide{margin-top:12px;background:#fff;border:1px solid #efe5d4;border-radius:14px;padding:4px 14px}
+.guide summary{cursor:pointer;font-weight:800;padding:10px 0;color:#c2410c}
+.guide__b{font-size:.9rem;line-height:1.7;padding:6px 0 14px;color:#3b2f1e}
+.guide__b hr{border:0;border-top:1px solid #efe5d4;margin:10px 0}
+.board__filters{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px}
+.board__filters button{white-space:nowrap;border:1px solid #efe5d4;background:#fff;border-radius:999px;padding:8px 14px;font-size:.84rem;font-weight:700;cursor:pointer;color:#241a0b}
+.board__filters button.on{background:#241a0b;color:#fff;border-color:#241a0b}
+.board__list{padding-bottom:40px}
+.lead{background:#fff;border:1px solid #efe5d4;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 6px 18px rgba(60,40,10,.05)}
+.lead.done{opacity:.5}
+.lead__hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.badge{font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.badge.hot{background:#fdecea;color:#e23b2e}.badge.warm{background:#fff2dd;color:#b4740a}.badge.cold{background:#eee;color:#777}
+.lead__nm{font-size:1.08rem;font-weight:700}.lead__meta{color:#7a6a53;font-size:.86rem;margin:3px 0}.stars{color:#eaa100;font-weight:700}
+.web{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:6px;margin-top:4px}.web.no{background:#e9f8ee;color:#1f8a46}.web.yes{background:#eef1f6;color:#5a6b85}
+.lead__acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.lead__acts .act{flex:1;min-width:110px;text-align:center;border-radius:11px;padding:11px;font-weight:700;font-size:.88rem;font-family:inherit;cursor:pointer;border:1px solid #efe5d4;background:#fff;color:#241a0b;text-decoration:none}
+.act.demo{background:#e07a1a;color:#fff;border-color:#e07a1a}.act.call{background:#241a0b;color:#fff;border-color:#241a0b}.act.wa{background:#1faa52;color:#fff;border-color:#1faa52}.act.done.on{background:#eafaef;color:#1f8a46;border-color:#bfe8cd}
+
+.backlink{position:fixed;left:14px;top:14px;z-index:60;background:color-mix(in srgb,var(--bg) 82%,transparent);border:1px solid var(--line);color:var(--ink);padding:8px 14px;border-radius:999px;font-weight:700;font-size:.84rem;text-decoration:none}
+body.board-mode .backlink{display:none}
+</style></head>
+<body>
+<div class="bg" aria-hidden="true"><div class="bg__wash"></div><canvas class="bg__canvas" data-scene></canvas><div class="bg__over"></div></div>
+<header class="nav" data-nav><div class="container nav__inner">
+<a href="#top" class="brand"><span class="brand__mark">◆</span> <span data-brand>Business</span></a>
+<nav class="nav__links" data-nav-links aria-label="Primary"></nav>
+<a class="btn btn--accent btn--sm" data-wa target="_blank" rel="noopener" data-cta1>Contact</a>
+<button class="nav__toggle" data-nav-toggle aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+</div><nav class="nav__mobile" data-nav-mobile></nav></header>
+<main id="top">
+<section class="hero" id="hero" data-hero></section>
+<section class="section" id="showcase" data-showcase></section>
+<section class="section" id="interact" data-interact></section>
+<section class="section" id="proof" data-proof></section>
+<footer class="section footer" id="visit" data-footer></footer>
+</main>
+<a class="dock" data-wa target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<script>/* config.js — the ONLY file you edit per client.
+   Pick a category and fill the business block. Everything re-skins:
+   mood (light/dark), palette, fonts, hero copy, showcase, widget. */
+(function () {
+  "use strict";
+  window.App = window.App || {};
+
+  /* ---------------- ACTIVE CLIENT ---------------- */
+  App.business = {
+    name:     "Alpha Zone Fitness Center",
+    category: "gym-fitness",      // must match a key in App.categories below
+    city:     "Colombo",
+    whatsapp: "94717304539",
+    phone:    "071 730 4539",
+    rating:   "4.8",
+    reviews:  "180",
+    mapsQuery:"Alpha Zone Fitness Center Colombo"
+  };
+
+  /* ---------------- CATEGORY PRESETS ----------------
+     mood: "light" | "dark". fonts: Google Font family names + one href.
+     widget kinds: "basket" | "booking" | "estimator". */
+  App.categories = {
+
+    "cafe-restaurant": {
+      mood: "dark", accent: "#d6a44e", accent2: "#eccb86",
+      fontDisplay: "Cormorant Garamond", fontBody: "Inter",
+      fontHref: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap",
+      hero: { eyebrow: "Line-caught · Over fire", title: ["Caught today.", "Served tonight."], lede: "A changing catch cooked simply over open flame. No freezers, no shortcuts — book a table or order on WhatsApp.", cta1: "Reserve on WhatsApp", cta2: "See the menu" },
+      showcase: { eyebrow: "The menu", title: "Tonight’s favourites", lede: "The list changes with the season.", cards: [
+        { title: "Seafood rice", sub: "Prawn, cuttlefish, saffron", price: "Rs. 2,400" },
+        { title: "Butter garlic crab", sub: "Whole lagoon crab", price: "Rs. 3,800" },
+        { title: "Grilled catch", sub: "Over coal, lime butter", price: "MP" },
+        { title: "Tuna tartare", sub: "Lime, chilli, sesame", price: "Rs. 1,450" },
+        { title: "Tiger prawns", sub: "Charred, garlic & herb", price: "Rs. 2,900" },
+        { title: "Sunset spritz", sub: "Citrus, soda, bitters", price: "Rs. 950" } ] },
+      interact: { kind: "booking", eyebrow: "Reserve", title: "Book your table", lede: "Three taps — your request lands on our WhatsApp.", cta: "Send reservation on WhatsApp", groups: [
+        { name: "party", legend: "Party size", options: ["2", "4", "6", "8+"] },
+        { name: "day", legend: "When", options: ["Tonight", "Tomorrow", "This weekend"] },
+        { name: "time", legend: "Time", options: ["6:30pm", "7:30pm", "8:30pm", "9:30pm"] } ] },
+      proof: { eyebrow: "Guests", title: "A table worth keeping", reviews: [
+        { text: "Freshest seafood in town, and the room feels special.", who: "Imesh" },
+        { text: "Booked on WhatsApp, got a window table. We’ll be back.", who: "Dinithi" },
+        { text: "Proper fire-cooked fish. Service made the night.", who: "Farhan" } ] }
+    },
+
+    "gym-fitness": {
+      mood: "light", accent: "#10b981", accent2: "#34d399",
+      fontDisplay: "Space Grotesk", fontBody: "Inter",
+      fontHref: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap",
+      hero: { eyebrow: "Coached · Results-first", title: ["Train with", "intent."], lede: "Coached strength & conditioning for real people. Modern kit, a plan that fits your week — start on WhatsApp.", cta1: "Start on WhatsApp", cta2: "See programs" },
+      showcase: { eyebrow: "Programs", title: "A path, not a punishment", lede: "Phases that build on each other.", cards: [
+        { title: "Foundation", sub: "Form & base · 3×/week", price: "Wk 1–4" },
+        { title: "Build", sub: "Strength & structure", price: "Wk 5–12" },
+        { title: "Peak", sub: "Chase a real goal", price: "Wk 13–20" },
+        { title: "Sustain", sub: "Keep what you built", price: "Ongoing" },
+        { title: "1:1 Coaching", sub: "Personal training", price: "On request" },
+        { title: "Open gym", sub: "Full racks, no queue", price: "Member" } ] },
+      interact: { kind: "booking", eyebrow: "Build a plan", title: "Tell us the goal", lede: "We’ll send a starting plan and a trial session to WhatsApp.", cta: "Send my plan on WhatsApp", groups: [
+        { name: "goal", legend: "Your goal", options: ["Lose fat", "Build muscle", "Get fit", "Train for event"] },
+        { name: "days", legend: "Days a week", options: ["2", "3", "4", "5+"] },
+        { name: "time", legend: "When", options: ["Early morning", "Daytime", "Evening"] } ] },
+      proof: { eyebrow: "Members", title: "Built for results", reviews: [
+        { text: "Lost 11kg in four months and I actually know what I’m doing now.", who: "Tharindu" },
+        { text: "Clean, never crowded, coaches know your name and numbers.", who: "Ishara" },
+        { text: "Came back after years off — they scaled everything to me.", who: "Rizan" } ] }
+    },
+
+    "salon-beauty": {
+      mood: "light", accent: "#db2777", accent2: "#f472b6",
+      fontDisplay: "Cormorant Garamond", fontBody: "Inter",
+      fontHref: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap",
+      hero: { eyebrow: "Hair · Skin · Bridal", title: ["Look good,", "feel better."], lede: "Skilled stylists and a calm space. Book your slot on WhatsApp in three taps.", cta1: "Book on WhatsApp", cta2: "See services" },
+      showcase: { eyebrow: "Services", title: "The treatments", lede: "Priced honestly, done beautifully.", cards: [
+        { title: "Cut & style", sub: "Wash, cut, finish", price: "Rs. 1,500" },
+        { title: "Colour", sub: "Global or highlights", price: "Rs. 4,500" },
+        { title: "Facial", sub: "Deep-clean & glow", price: "Rs. 3,500" },
+        { title: "Bridal package", sub: "Full day, trial incl.", price: "Rs. 25,000" },
+        { title: "Manicure", sub: "Shape, buff, polish", price: "Rs. 1,200" },
+        { title: "Head spa", sub: "Scalp & relaxation", price: "Rs. 2,800" } ] },
+      interact: { kind: "booking", eyebrow: "Book", title: "Reserve a slot", lede: "Pick a service and time — we confirm on WhatsApp.", cta: "Book on WhatsApp", groups: [
+        { name: "service", legend: "Service", options: ["Cut & style", "Colour", "Facial", "Bridal"] },
+        { name: "day", legend: "When", options: ["Today", "Tomorrow", "This week"] },
+        { name: "time", legend: "Time", options: ["Morning", "Afternoon", "Evening"] } ] },
+      proof: { eyebrow: "Clients", title: "Loved locally", reviews: [
+        { text: "Best colour I’ve had in Colombo. Gentle, careful, no pressure.", who: "Nethmi" },
+        { text: "Did my bridal — flawless. Booked the whole thing on WhatsApp.", who: "Sachi" },
+        { text: "Relaxing space, skilled hands. My regular now.", who: "Dilani" } ] }
+    },
+
+    "auto-care": {
+      mood: "dark", accent: "#38bdf8", accent2: "#7dd3fc",
+      fontDisplay: "Space Grotesk", fontBody: "Inter",
+      fontHref: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap",
+      hero: { eyebrow: "Detailing · Service · Care", title: ["Back to", "showroom shine."], lede: "From a quick wash to a full detail — pick your services and book on WhatsApp.", cta1: "Book on WhatsApp", cta2: "See services" },
+      showcase: { eyebrow: "Services", title: "What we do", lede: "Done right, every time.", cards: [
+        { title: "Body wash", sub: "Exterior, dried & shined", price: "Rs. 1,500" },
+        { title: "Interior detail", sub: "Vacuum, wipe, condition", price: "Rs. 3,500" },
+        { title: "Cut & polish", sub: "Paint correction", price: "Rs. 12,000" },
+        { title: "Full detail", sub: "In & out, premium", price: "Rs. 9,500" },
+        { title: "Engine clean", sub: "Degrease & dress", price: "Rs. 2,500" },
+        { title: "Ceramic coat", sub: "Long-term protection", price: "On request" } ] },
+      interact: { kind: "basket", eyebrow: "Book a service", title: "Pick your services", lede: "Add services, see the total, send to WhatsApp.", cta: "Book on WhatsApp", word: "Booking", items: [
+        ["Body wash", 1500], ["Interior detail", 3500], ["Cut & polish", 12000], ["Full detail", 9500], ["Engine clean", 2500] ] },
+      proof: { eyebrow: "Owners", title: "Trusted with their cars", reviews: [
+        { text: "Car looked brand new. Booked two services on WhatsApp, easy.", who: "Suresh" },
+        { text: "Proper detail, fair price, on time. Highly recommend.", who: "Nadeesh" },
+        { text: "Interior came up spotless. My go-to now.", who: "Chamath" } ] }
+    },
+
+    "construction-realestate": {
+      mood: "dark", accent: "#f59e0b", accent2: "#fcd34d",
+      fontDisplay: "Space Grotesk", fontBody: "Inter",
+      fontHref: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap",
+      hero: { eyebrow: "Design · Build · Deliver", title: ["Built to", "last."], lede: "Residential and commercial builds, finished to spec and on time. Get a ballpark estimate on WhatsApp.", cta1: "Get a quote on WhatsApp", cta2: "See our work" },
+      showcase: { eyebrow: "Capabilities", title: "What we deliver", lede: "End to end, under one roof.", cards: [
+        { title: "New builds", sub: "Homes & villas", price: "" },
+        { title: "Renovations", sub: "Extensions & remodels", price: "" },
+        { title: "Commercial", sub: "Offices & retail", price: "" },
+        { title: "Interiors", sub: "Fit-out & finishing", price: "" },
+        { title: "Project mgmt", sub: "Timeline & budget", price: "" },
+        { title: "Design", sub: "Architecture & 3D", price: "" } ] },
+      interact: { kind: "estimator", eyebrow: "Estimate", title: "Ballpark your build", lede: "Slide the area and pick a finish — we send a ballpark on WhatsApp.", cta: "Get my estimate on WhatsApp", slider: { label: "Built-up area", min: 500, max: 6000, step: 100, unit: "sq ft", rate: 4500 }, groups: [
+        { name: "finish", legend: "Finish level", options: [{ label: "Standard", mult: 1 }, { label: "Premium", mult: 1.4 }, { label: "Luxury", mult: 1.9 }] } ] },
+      proof: { eyebrow: "Clients", title: "Delivered as promised", reviews: [
+        { text: "On spec, on time, no surprises. The quote on WhatsApp got us started fast.", who: "Rohan" },
+        { text: "Great communication throughout the build. Quality finish.", who: "Ayesha" },
+        { text: "Handled design and build — made it painless.", who: "Kamal" } ] }
+    },
+
+    "supermarket-grocery": {
+      mood: "light", accent: "#16a34a", accent2: "#4ade80",
+      fontDisplay: "Space Grotesk", fontBody: "Inter",
+      fontHref: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap",
+      hero: { eyebrow: "Fresh · Daily · Delivered", title: ["Your shop,", "on every phone."], lede: "Build a basket and the delivery order drops on our WhatsApp. Fresh stock, every day.", cta1: "Order on WhatsApp", cta2: "See the aisles" },
+      showcase: { eyebrow: "Aisles", title: "Everything you need", lede: "Stocked daily.", cards: [
+        { title: "Fresh produce", sub: "Fruit & veg", price: "" },
+        { title: "Rice & grains", sub: "By the kg", price: "" },
+        { title: "Dairy & eggs", sub: "Chilled fresh", price: "" },
+        { title: "Household", sub: "Cleaning & care", price: "" },
+        { title: "Snacks", sub: "Treats & drinks", price: "" },
+        { title: "Bakery", sub: "Fresh bread daily", price: "" } ] },
+      interact: { kind: "basket", eyebrow: "Order delivery", title: "Build your basket", lede: "Add items, see the total, send to WhatsApp.", cta: "Order on WhatsApp", word: "Order", items: [
+        ["Rice 5kg", 1300], ["Milk powder 400g", 1150], ["Eggs (10)", 450], ["Bread", 220], ["Vegetable pack", 900] ] },
+      proof: { eyebrow: "Shoppers", title: "The neighbourhood trusts us", reviews: [
+        { text: "WhatsApp order in the morning, delivered by lunch. So easy.", who: "Malsha" },
+        { text: "Always fresh, fair prices, friendly delivery.", who: "Pradeep" },
+        { text: "My weekly shop without leaving home.", who: "Thilini" } ] }
+    },
+
+    "gem-jewellery": {
+      mood:"dark", accent:"#caa24e", accent2:"#eccb86",
+      fontDisplay:"Cormorant Garamond", fontBody:"Inter",
+      fontHref:"https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap",
+      hero:{ eyebrow:"Certified · Hand-set · Bespoke", title:["Ceylon gemstones,","hand-set to last."], lede:"Certified sapphires, rubies and bespoke gold jewellery, crafted by hand. Share your idea — we guide you, stone to setting, on WhatsApp.", cta1:"Enquire on WhatsApp", cta2:"View collection" },
+      showcase:{ eyebrow:"Collection", title:"Stones with a story", lede:"Each piece begins with a certified Ceylon stone.", cards:[
+        {title:"Blue sapphire", sub:"Ceylon certified", price:""},{title:"Ruby", sub:"Hand-set", price:""},
+        {title:"Yellow sapphire", sub:"Astrological", price:""},{title:"Bespoke gold", sub:"Made to order", price:""},
+        {title:"Diamond settings", sub:"Rings & pendants", price:""},{title:"Restoration", sub:"Remake heirlooms", price:""} ] },
+      interact:{ kind:"booking", eyebrow:"Enquire", title:"Design your piece", lede:"Pick a stone and metal — a tidy summary goes to our WhatsApp.", cta:"Send enquiry on WhatsApp", groups:[
+        {name:"stone", legend:"Stone", options:["Blue sapphire","Ruby","Yellow sapphire","Not sure yet"]},
+        {name:"metal", legend:"Metal", options:["Yellow gold","White gold","Rose gold","Platinum"]},
+        {name:"piece", legend:"Piece", options:["Ring","Pendant","Earrings","Bespoke"]} ] },
+      proof:{ eyebrow:"Clients", title:"Trusted for generations", reviews:[
+        {text:"Honest advice and a beautiful result — no pressure at all.", who:"Nuwan"},
+        {text:"Remade my mother’s ring. The craftsmanship is exceptional.", who:"Shalini"},
+        {text:"Certified stones, fair pricing, did the enquiry on WhatsApp.", who:"Amal"} ] }
+    },
+
+    "fashion-retail": {
+      mood:"light", accent:"#c026a3", accent2:"#f472b6",
+      fontDisplay:"Space Grotesk", fontBody:"Inter",
+      fontHref:"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap",
+      hero:{ eyebrow:"New in · Everyday · Made to wear", title:["Style that","fits your life."], lede:"Fresh arrivals, honest quality, sizes that actually fit. Reserve your size on WhatsApp.", cta1:"Reserve on WhatsApp", cta2:"Shop the looks" },
+      showcase:{ eyebrow:"The edit", title:"Shop the looks", lede:"Handpicked, restocked weekly.", cards:[
+        {title:"Casual dresses", sub:"Everyday elegance", price:"from Rs. 4,500"},{title:"Men’s shirts", sub:"Smart & casual", price:"from Rs. 2,800"},
+        {title:"Denim", sub:"Fits that work", price:"from Rs. 3,900"},{title:"Occasion wear", sub:"Stand out", price:"from Rs. 8,500"},
+        {title:"Accessories", sub:"Finish the look", price:"from Rs. 1,500"},{title:"New arrivals", sub:"Just dropped", price:""} ] },
+      interact:{ kind:"booking", eyebrow:"Reserve", title:"Hold your size", lede:"Pick a category and size — we hold it and confirm on WhatsApp.", cta:"Reserve on WhatsApp", groups:[
+        {name:"cat", legend:"Looking for", options:["Dresses","Shirts","Denim","Accessories"]},
+        {name:"size", legend:"Size", options:["XS","S","M","L","XL"]},
+        {name:"when", legend:"Pick up", options:["Today","This week","Just browsing"]} ] },
+      proof:{ eyebrow:"Customers", title:"Loved by locals", reviews:[
+        {text:"Great quality and the fit is spot on. Reserved on WhatsApp, so easy.", who:"Dilani"},
+        {text:"Fresh styles every week. My go-to now.", who:"Sachi"},
+        {text:"Friendly staff, honest prices. Highly recommend.", who:"Nethmi"} ] }
+    }
+
+  };
+})();
+
+window.App=window.App||{};App.businesses=[{"slug": "chocoholics-duplication-road", "name": "Chocoholics - Duplication Road", "city": "Colombo", "whatsapp": "94117483580", "phone": "+94 117 483 580", "rating": "4.7", "reviews": "1082", "category": "cafe-restaurant", "mapsQuery": "Chocoholics - Duplication Road Colombo", "tier": "🔥 HOT", "typeLabel": "Chocolate/Cafe", "website": false, "maps": "https://maps.google.com/maps?cid=4359532835868687216"}, {"slug": "hyve-dessert-bar", "name": "Hyve Dessert Bar", "city": "Colombo", "whatsapp": "94774545960", "phone": "+94 77 454 5960", "rating": "4.5", "reviews": "440", "category": "cafe-restaurant", "mapsQuery": "Hyve Dessert Bar Colombo", "tier": "🔥 HOT", "typeLabel": "Chocolate/Cafe", "website": false, "maps": "https://maps.google.com/maps?cid=16497868186508662423"}, {"slug": "elpodio", "name": "elPodio", "city": "Kotte", "whatsapp": "94777545666", "phone": "+94 77 754 5666", "rating": "4.6", "reviews": "263", "category": "cafe-restaurant", "mapsQuery": "elPodio Kotte", "tier": "🔥 HOT", "typeLabel": "Restaurant", "website": false, "maps": "https://maps.google.com/maps?cid=5748030391813594401"}, {"slug": "maxburn-fitness-center", "name": "Maxburn Fitness Center", "city": "Kandy", "whatsapp": "94759225800", "phone": "+94 75 922 5800", "rating": "4.9", "reviews": "242", "category": "gym-fitness", "mapsQuery": "Maxburn Fitness Center Kandy", "tier": "🔥 HOT", "typeLabel": "Gym", "website": false, "maps": "https://maps.google.com/maps?cid=11198606309799149788"}, {"slug": "lifestyle-fitness-studio-kandy", "name": "LifeStyle Fitness Studio - Kandy", "city": "Kandy", "whatsapp": "94777258479", "phone": "+94 77 725 8479", "rating": "4.8", "reviews": "185", "category": "gym-fitness", "mapsQuery": "LifeStyle Fitness Studio - Kandy Kandy", "tier": "🔥 HOT", "typeLabel": "Gym", "website": false, "maps": "https://maps.google.com/maps?cid=15809670800616513822"}, {"slug": "alpha-zone-fitness-center", "name": "Alpha Zone Fitness Center", "city": "Colombo", "whatsapp": "94717304539", "phone": "+94 71 730 4539", "rating": "4.8", "reviews": "180", "category": "gym-fitness", "mapsQuery": "Alpha Zone Fitness Center Colombo", "tier": "🔥 HOT", "typeLabel": "Gym", "website": false, "maps": "https://maps.google.com/maps?cid=3504679674291758177"}, {"slug": "maalu-by-fresh-harvest-pvt-ltd", "name": "Maalu By Fresh Harvest (Pvt) Ltd", "city": "Colombo", "whatsapp": "94767744744", "phone": "+94 76 774 4744", "rating": "4.8", "reviews": "139", "category": "cafe-restaurant", "mapsQuery": "Maalu By Fresh Harvest (Pvt) Ltd Colombo", "tier": "🔥 HOT", "typeLabel": "Restaurant", "website": false, "maps": "https://maps.google.com/maps?cid=8575816043862611882"}, {"slug": "salon-colombia-pvt-ltd-kohuwala", "name": "Salon Colombia Pvt Ltd - Kohuwala", "city": "Nugegoda", "whatsapp": "94740099725", "phone": "+94 74 009 9725", "rating": "4.8", "reviews": "104", "category": "salon-beauty", "mapsQuery": "Salon Colombia Pvt Ltd - Kohuwala Nugegoda", "tier": "🔥 HOT", "typeLabel": "Salon/Spa", "website": false, "maps": "https://maps.google.com/maps?cid=402870127480696079"}, {"slug": "la-chocolata", "name": "La Chocolata", "city": "Colombo", "whatsapp": "94777878896", "phone": "+94 77 787 8896", "rating": "4.9", "reviews": "94", "category": "cafe-restaurant", "mapsQuery": "La Chocolata Colombo", "tier": "🔥 HOT", "typeLabel": "Chocolate/Cafe", "website": false, "maps": "https://maps.google.com/maps?cid=18005834988476227249"}, {"slug": "gamini-gem-jewellery-pvt-ltd", "name": "Gamini Gem & Jewellery (Pvt) Ltd", "city": "Colombo", "whatsapp": "94112573039", "phone": "+94 112 573 039", "rating": "4.5", "reviews": "83", "category": "gem-jewellery", "mapsQuery": "Gamini Gem & Jewellery (Pvt) Ltd Colombo", "tier": "🔥 HOT", "typeLabel": "Gem/Jewellery", "website": false, "maps": "https://maps.google.com/maps?cid=14519330553486833357"}, {"slug": "nature-s-way-beauty-salon", "name": "Nature's way Beauty salon", "city": "Nugegoda", "whatsapp": "94773377566", "phone": "+94 77 337 7566", "rating": "4.7", "reviews": "73", "category": "salon-beauty", "mapsQuery": "Nature's way Beauty salon Nugegoda", "tier": "🔥 HOT", "typeLabel": "Salon/Spa", "website": false, "maps": "https://maps.google.com/maps?cid=10226747984850416548"}, {"slug": "zeus-gymnasium-rehabilitation", "name": "Zeus Gymnasium & Rehabilitation", "city": "Nugegoda", "whatsapp": "94771071867", "phone": "+94 77 107 1867", "rating": "4.5", "reviews": "70", "category": "gym-fitness", "mapsQuery": "Zeus Gymnasium & Rehabilitation Nugegoda", "tier": "🔥 HOT", "typeLabel": "Gym", "website": false, "maps": "https://maps.google.com/maps?cid=9321305385475797413"}, {"slug": "ndurance", "name": "NDURANCE", "city": "Nugegoda", "whatsapp": "94778933887", "phone": "+94 77 893 3887", "rating": "5.0", "reviews": "63", "category": "gym-fitness", "mapsQuery": "NDURANCE Nugegoda", "tier": "🔥 HOT", "typeLabel": "Gym", "website": false, "maps": "https://maps.google.com/maps?cid=9343652160826842064"}, {"slug": "legion-fitness-lk", "name": "LEGION FITNESS LK", "city": "Nugegoda", "whatsapp": "94771534466", "phone": "+94 77 153 4466", "rating": "5.0", "reviews": "46", "category": "gym-fitness", "mapsQuery": "LEGION FITNESS LK Nugegoda", "tier": "🔥 HOT", "typeLabel": "Gym", "website": false, "maps": "https://maps.google.com/maps?cid=3993520453628477744"}, {"slug": "bimaro-super-mart", "name": "Bimaro Super Mart", "city": "Dehiwala", "whatsapp": "94719344026", "phone": "+94 71 934 4026", "rating": "4.5", "reviews": "42", "category": "supermarket-grocery", "mapsQuery": "Bimaro Super Mart Dehiwala", "tier": "🔥 HOT", "typeLabel": "Mini mart", "website": false, "maps": "https://maps.google.com/maps?cid=6029879926143012212"}, {"slug": "zeus-fitness-center-nugegoda", "name": "Zeus Fitness Center - Nugegoda", "city": "Nugegoda", "whatsapp": "94723251678", "phone": "+94 72 325 1678", "rating": "4.9", "reviews": "27", "category": "gym-fitness", "mapsQuery": "Zeus Fitness Center - Nugegoda Nugegoda", "tier": "🔥 HOT", "typeLabel": "Gym", "website": false, "maps": "https://maps.google.com/maps?cid=8615815713655099510"}, {"slug": "lanka-gem-exchange-bureau", "name": "Lanka Gem Exchange Bureau", "city": "Colombo", "whatsapp": "94773515183", "phone": "+94 77 351 5183", "rating": "4.4", "reviews": "534", "category": "gem-jewellery", "mapsQuery": "Lanka Gem Exchange Bureau Colombo", "tier": "🔥 HOT", "typeLabel": "Gem/Jewellery", "website": false, "maps": "https://maps.google.com/maps?cid=427233475273019252"}, {"slug": "lucky-stores", "name": "Lucky Stores", "city": "Dehiwala", "whatsapp": "94112724208", "phone": "+94 112 724 208", "rating": "4.2", "reviews": "420", "category": "supermarket-grocery", "mapsQuery": "Lucky Stores Dehiwala", "tier": "🔥 HOT", "typeLabel": "Mini mart", "website": false, "maps": "https://maps.google.com/maps?cid=8070560586202517851"}, {"slug": "crystal-super-market-dehiwala", "name": "Crystal Super Market - Dehiwala", "city": "Dehiwala", "whatsapp": "94114301613", "phone": "+94 114 301 613", "rating": "4.1", "reviews": "385", "category": "supermarket-grocery", "mapsQuery": "Crystal Super Market - Dehiwala Dehiwala", "tier": "🔥 HOT", "typeLabel": "Mini mart", "website": false, "maps": "https://maps.google.com/maps?cid=14883093768954385522"}, {"slug": "automic-car-spa-car-wash-in-kotikawatta-", "name": "Automic Car Spa (Car Wash in Kotikawatta / Vehicle Service Station in Kotikawatta)", "city": "Sri Lanka", "whatsapp": "94112419195", "phone": "+94 112 419 195", "rating": "4.2", "reviews": "198", "category": "auto-care", "mapsQuery": "Automic Car Spa (Car Wash in Kotikawatta / Vehicle Service Station in Kotikawatta) Sri Lanka", "tier": "🔥 HOT", "typeLabel": "Car service", "website": false, "maps": "https://maps.google.com/maps?cid=1306945168289035880"}, {"slug": "caf-chocolate", "name": "Café Chocolate", "city": "Wellewatte", "whatsapp": "94719969798", "phone": "+94 71 996 9798", "rating": "4.4", "reviews": "65", "category": "cafe-restaurant", "mapsQuery": "Café Chocolate Wellewatte", "tier": "🔥 HOT", "typeLabel": "Chocolate/Cafe", "website": false, "maps": "https://maps.google.com/maps?cid=2289158570415529022"}, {"slug": "alpine-car-wash", "name": "Alpine Car Wash", "city": "Colombo", "whatsapp": "94112500055", "phone": "+94 112 500 055", "rating": "3.6", "reviews": "152", "category": "auto-care", "mapsQuery": "Alpine Car Wash Colombo", "tier": "🔥 HOT", "typeLabel": "Car service", "website": false, "maps": "https://maps.google.com/maps?cid=18390674233998876127"}, {"slug": "auto-shine-car-wash", "name": "Auto Shine Car Wash", "city": "Colombo", "whatsapp": "94777738744", "phone": "+94 77 773 8744", "rating": "3.8", "reviews": "135", "category": "auto-care", "mapsQuery": "Auto Shine Car Wash Colombo", "tier": "🔥 HOT", "typeLabel": "Car service", "website": false, "maps": "https://maps.google.com/maps?cid=14589490351375576714"}, {"slug": "salon-zero", "name": "Salon Zero", "city": "Nugegoda", "whatsapp": "94713144544", "phone": "+94 71 314 4544", "rating": "4.7", "reviews": "1812", "category": "salon-beauty", "mapsQuery": "Salon Zero Nugegoda", "tier": "⭐ WARM", "typeLabel": "Salon/Spa", "website": true, "maps": "https://maps.google.com/maps?cid=5228761810997608146"}, {"slug": "chocoholics-havelock-road", "name": "Chocoholics - Havelock Road", "city": "Colombo", "whatsapp": "94114332261", "phone": "+94 114 332 261", "rating": "4.5", "reviews": "1572", "category": "cafe-restaurant", "mapsQuery": "Chocoholics - Havelock Road Colombo", "tier": "⭐ WARM", "typeLabel": "Chocolate/Cafe", "website": true, "maps": "https://maps.google.com/maps?cid=9336930606248444200"}, {"slug": "lakjaya-gems-jewellery", "name": "Lakjaya Gems & Jewellery", "city": "Colombo", "whatsapp": "94777444221", "phone": "+94 77 744 4221", "rating": "4.9", "reviews": "714", "category": "gem-jewellery", "mapsQuery": "Lakjaya Gems & Jewellery Colombo", "tier": "⭐ WARM", "typeLabel": "Gem/Jewellery", "website": true, "maps": "https://maps.google.com/maps?cid=7328459937079498826"}, {"slug": "revolucion-fitness-studios", "name": "Revolucion Fitness Studios", "city": "Kandy", "whatsapp": "94812223355", "phone": "+94 812 223 355", "rating": "4.9", "reviews": "660", "category": "gym-fitness", "mapsQuery": "Revolucion Fitness Studios Kandy", "tier": "⭐ WARM", "typeLabel": "Gym", "website": true, "maps": "https://maps.google.com/maps?cid=15681673059071750990"}, {"slug": "the-nook-cakery-cafe", "name": "The Nook Cakery & Cafe", "city": "Colombo", "whatsapp": "94776639360", "phone": "+94 77 663 9360", "rating": "4.5", "reviews": "416", "category": "cafe-restaurant", "mapsQuery": "The Nook Cakery & Cafe Colombo", "tier": "⭐ WARM", "typeLabel": "Chocolate/Cafe", "website": true, "maps": "https://maps.google.com/maps?cid=10795901670735220779"}, {"slug": "auto-glance-pvt-ltd", "name": "Auto Glance (PVT) Ltd. -", "city": "Colombo", "whatsapp": "94114320369", "phone": "+94 114 320 369", "rating": "4.6", "reviews": "307", "category": "auto-care", "mapsQuery": "Auto Glance (PVT) Ltd. - Colombo", "tier": "⭐ WARM", "typeLabel": "Car service", "website": true, "maps": "https://maps.google.com/maps?cid=12686228869044837780"}, {"slug": "raquel-s-nugegoda", "name": "Raquel's Nugegoda", "city": "Nugegoda", "whatsapp": "94777933985", "phone": "+94 77 793 3985", "rating": "4.8", "reviews": "293", "category": "salon-beauty", "mapsQuery": "Raquel's Nugegoda Nugegoda", "tier": "⭐ WARM", "typeLabel": "Salon/Spa", "website": true, "maps": "https://maps.google.com/maps?cid=10468131207525134137"}, {"slug": "salon-boss-pvt-ltd-nugegoda", "name": "Salon Boss (Pvt)Ltd. Nugegoda", "city": "Nugegoda", "whatsapp": "94717816925", "phone": "+94 71 781 6925", "rating": "4.7", "reviews": "252", "category": "salon-beauty", "mapsQuery": "Salon Boss (Pvt)Ltd. Nugegoda Nugegoda", "tier": "⭐ WARM", "typeLabel": "Salon/Spa", "website": true, "maps": "https://maps.google.com/maps?cid=3184084471893640366"}, {"slug": "pran-fitness-nugegoda", "name": "PRAN FITNESS - Nugegoda", "city": "Nugegoda", "whatsapp": "94117149148", "phone": "+94 117 149 148", "rating": "4.5", "reviews": "210", "category": "gym-fitness", "mapsQuery": "PRAN FITNESS - Nugegoda Nugegoda", "tier": "⭐ WARM", "typeLabel": "Gym", "website": true, "maps": "https://maps.google.com/maps?cid=11033660338747865350"}, {"slug": "queens-beauticians-salon-international-a", "name": "Queens Beauticians Salon & International Academy Pvt Ltd", "city": "Nugegoda", "whatsapp": "94777480853", "phone": "+94 77 748 0853", "rating": "4.7", "reviews": "178", "category": "salon-beauty", "mapsQuery": "Queens Beauticians Salon & International Academy Pvt Ltd Nugegoda", "tier": "⭐ WARM", "typeLabel": "Salon/Spa", "website": true, "maps": "https://maps.google.com/maps?cid=14810569344278473869"}, {"slug": "pro-auto-detailers", "name": "Pro Auto Detailers", "city": "Colombo", "whatsapp": "94775459624", "phone": "+94 77 545 9624", "rating": "4.7", "reviews": "173", "category": "auto-care", "mapsQuery": "Pro Auto Detailers Colombo", "tier": "⭐ WARM", "typeLabel": "Car service", "website": true, "maps": "https://maps.google.com/maps?cid=7926781827367096849"}, {"slug": "mezo", "name": "Mezo", "city": "Kotte", "whatsapp": "94742442363", "phone": "+94 74 244 2363", "rating": "4.6", "reviews": "172", "category": "cafe-restaurant", "mapsQuery": "Mezo Kotte", "tier": "⭐ WARM", "typeLabel": "Restaurant", "website": true, "maps": "https://maps.google.com/maps?cid=6483268280497738366"}, {"slug": "traditional-gem-mine", "name": "Traditional Gem Mine", "city": "Colombo", "whatsapp": "94112375196", "phone": "+94 112 375 196", "rating": "4.5", "reviews": "158", "category": "gem-jewellery", "mapsQuery": "Traditional Gem Mine Colombo", "tier": "⭐ WARM", "typeLabel": "Gem/Jewellery", "website": true, "maps": "https://maps.google.com/maps?cid=12569476868209335692"}, {"slug": "prestige-gems-ceylon-sapphires", "name": "Prestige Gems - Ceylon Sapphires", "city": "", "whatsapp": "94772268143", "phone": "+94 77 226 8143", "rating": "5.0", "reviews": "148", "category": "gem-jewellery", "mapsQuery": "Prestige Gems - Ceylon Sapphires ", "tier": "⭐ WARM", "typeLabel": "Gem/Jewellery", "website": true, "maps": "https://maps.google.com/maps?cid=9636568587327970063"}, {"slug": "sena-gems", "name": "Sena Gems", "city": "Colombo", "whatsapp": "94112599740", "phone": "+94 112 599 740", "rating": "4.5", "reviews": "79", "category": "gem-jewellery", "mapsQuery": "Sena Gems Colombo", "tier": "⭐ WARM", "typeLabel": "Gem/Jewellery", "website": true, "maps": "https://maps.google.com/maps?cid=12998119017830192321"}, {"slug": "aura-skin", "name": "AURA SKIN", "city": "Nugegoda", "whatsapp": "94777379784", "phone": "+94 77 737 9784", "rating": "4.9", "reviews": "69", "category": "salon-beauty", "mapsQuery": "AURA SKIN Nugegoda", "tier": "⭐ WARM", "typeLabel": "Salon/Spa", "website": true, "maps": "https://maps.google.com/maps?cid=5351780771742665312"}, {"slug": "wijaya-gems", "name": "Wijaya Gems", "city": "Colombo", "whatsapp": "94715300268", "phone": "+94 71 530 0268", "rating": "4.5", "reviews": "63", "category": "gem-jewellery", "mapsQuery": "Wijaya Gems Colombo", "tier": "⭐ WARM", "typeLabel": "Gem/Jewellery", "website": true, "maps": "https://maps.google.com/maps?cid=13863400727879637523"}, {"slug": "fitmax", "name": "FitMax", "city": "Kandy", "whatsapp": "94773591160", "phone": "+94 77 359 1160", "rating": "5.0", "reviews": "32", "category": "gym-fitness", "mapsQuery": "FitMax Kandy", "tier": "⭐ WARM", "typeLabel": "Gym", "website": true, "maps": "https://maps.google.com/maps?cid=5840895053619726053"}, {"slug": "beast-nation-fitness", "name": "Beast Nation Fitness", "city": "Nugegoda", "whatsapp": "94743674252", "phone": "+94 74 367 4252", "rating": "5.0", "reviews": "31", "category": "gym-fitness", "mapsQuery": "Beast Nation Fitness Nugegoda", "tier": "⭐ WARM", "typeLabel": "Gym", "website": true, "maps": "https://maps.google.com/maps?cid=8688437992048116338"}, {"slug": "mini-mart", "name": "Mini Mart", "city": "Matara", "whatsapp": "94711804572", "phone": "+94 71 180 4572", "rating": "4.8", "reviews": "22", "category": "supermarket-grocery", "mapsQuery": "Mini Mart Matara", "tier": "⭐ WARM", "typeLabel": "Mini mart", "website": true, "maps": "https://maps.google.com/maps?cid=7402928511670937149"}, {"slug": "club-orange-wellness-fitness", "name": "Club Orange Wellness & Fitness", "city": "Kandy", "whatsapp": "94771777915", "phone": "+94 77 177 7915", "rating": "5.0", "reviews": "19", "category": "gym-fitness", "mapsQuery": "Club Orange Wellness & Fitness Kandy", "tier": "⭐ WARM", "typeLabel": "Gym", "website": true, "maps": "https://maps.google.com/maps?cid=14933145726607088517"}, {"slug": "big-plate-rajagiriya", "name": "Big Plate Rajagiriya", "city": "Kotte", "whatsapp": "94777449222", "phone": "+94 77 744 9222", "rating": "4.8", "reviews": "9766", "category": "cafe-restaurant", "mapsQuery": "Big Plate Rajagiriya Kotte", "tier": "○ Cold", "typeLabel": "Restaurant", "website": true, "maps": "https://maps.google.com/maps?cid=18369416784935388477"}, {"slug": "shandong-the-chinese-kitchen", "name": "Shandong The Chinese Kitchen", "city": "Kotte", "whatsapp": "94117882882", "phone": "+94 117 882 882", "rating": "4.3", "reviews": "1516", "category": "cafe-restaurant", "mapsQuery": "Shandong The Chinese Kitchen Kotte", "tier": "○ Cold", "typeLabel": "Restaurant", "website": true, "maps": "https://maps.google.com/maps?cid=3465094495474012821"}, {"slug": "mkb-supermarket-dehiwala", "name": "MKB Supermarket - Dehiwala", "city": "Dehiwala", "whatsapp": "94743941403", "phone": "+94 74 394 1403", "rating": "4.4", "reviews": "1401", "category": "supermarket-grocery", "mapsQuery": "MKB Supermarket - Dehiwala Dehiwala", "tier": "○ Cold", "typeLabel": "Mini mart", "website": true, "maps": "https://maps.google.com/maps?cid=672772930015808644"}, {"slug": "navalanka-super-city", "name": "Navalanka Super City", "city": "Dehiwala", "whatsapp": "94777005959", "phone": "+94 77 700 5959", "rating": "4.2", "reviews": "1281", "category": "supermarket-grocery", "mapsQuery": "Navalanka Super City Dehiwala", "tier": "○ Cold", "typeLabel": "Mini mart", "website": true, "maps": "https://maps.google.com/maps?cid=15245333096873190049"}, {"slug": "mag-city-colombo", "name": "Mag City Colombo", "city": "Colombo", "whatsapp": "94114734020", "phone": "+94 114 734 020", "rating": "4.0", "reviews": "664", "category": "auto-care", "mapsQuery": "Mag City Colombo Colombo", "tier": "○ Cold", "typeLabel": "Car service", "website": true, "maps": "https://maps.google.com/maps?cid=14702727735442278870"}, {"slug": "gerard-mendis-chocolatier", "name": "Gerard Mendis Chocolatier", "city": "Colombo", "whatsapp": "94117006955", "phone": "+94 117 006 955", "rating": "4.1", "reviews": "601", "category": "cafe-restaurant", "mapsQuery": "Gerard Mendis Chocolatier Colombo", "tier": "○ Cold", "typeLabel": "Chocolate/Cafe", "website": true, "maps": "https://maps.google.com/maps?cid=3362888708696193554"}, {"slug": "spa-ceylon-nugegoda-boutique-spa", "name": "Spa Ceylon Nugegoda Boutique & Spa", "city": "Nugegoda", "whatsapp": "94112099185", "phone": "+94 112 099 185", "rating": "4.3", "reviews": "412", "category": "salon-beauty", "mapsQuery": "Spa Ceylon Nugegoda Boutique & Spa Nugegoda", "tier": "○ Cold", "typeLabel": "Salon/Spa", "website": true, "maps": "https://maps.google.com/maps?cid=5578231967805942439"}, {"slug": "the-car-wash-motors-pvt-ltd-tcw", "name": "THE CAR WASH MOTORS PVT (LTD)- tcw", "city": "Dehiwala", "whatsapp": "94112716160", "phone": "+94 112 716 160", "rating": "4.1", "reviews": "271", "category": "auto-care", "mapsQuery": "THE CAR WASH MOTORS PVT (LTD)- tcw Dehiwala", "tier": "○ Cold", "typeLabel": "Car service", "website": true, "maps": "https://maps.google.com/maps?cid=16378547628637948105"}, {"slug": "finagle-mini-mart-dehiwala", "name": "Finagle Mini Mart-Dehiwala", "city": "Dehiwala", "whatsapp": "94771711710", "phone": "+94 77 171 1710", "rating": "4.9", "reviews": "13", "category": "supermarket-grocery", "mapsQuery": "Finagle Mini Mart-Dehiwala Dehiwala", "tier": "○ Cold", "typeLabel": "Mini mart", "website": true, "maps": "https://maps.google.com/maps?cid=3859774593440046789"}, {"slug": "chinese-dragon-cafe-rajagiriya", "name": "Chinese Dragon Cafe - Rajagiriya", "city": "Rajagiriya", "whatsapp": "94117808080", "phone": "+94 117 808 080", "rating": "4.3", "reviews": "3215", "category": "cafe-restaurant", "mapsQuery": "Chinese Dragon Cafe - Rajagiriya Rajagiriya", "tier": "○ Cold", "typeLabel": "Restaurant", "website": true, "maps": "https://maps.google.com/maps?cid=15537727914096813532"}, {"slug": "butter-boutique", "name": "Butter Boutique", "city": "Colombo", "whatsapp": "94112690028", "phone": "+94 112 690 028", "rating": "4.4", "reviews": "2032", "category": "cafe-restaurant", "mapsQuery": "Butter Boutique Colombo", "tier": "○ Cold", "typeLabel": "Chocolate/Cafe", "website": true, "maps": "https://maps.google.com/maps?cid=15775841168487505264"}, {"slug": "auto-miraj-premier", "name": "Auto Miraj Premier", "city": "Colombo", "whatsapp": "94115669999", "phone": "+94 115 669 999", "rating": "3.8", "reviews": "296", "category": "auto-care", "mapsQuery": "Auto Miraj Premier Colombo", "tier": "○ Cold", "typeLabel": "Car service", "website": true, "maps": "https://maps.google.com/maps?cid=17706637754128423379"}, {"slug": "power-world-gyms-nugegoda", "name": "Power World Gyms - Nugegoda", "city": "Nugegoda", "whatsapp": "94114219110", "phone": "+94 114 219 110", "rating": "3.9", "reviews": "89", "category": "gym-fitness", "mapsQuery": "Power World Gyms - Nugegoda Nugegoda", "tier": "○ Cold", "typeLabel": "Gym", "website": true, "maps": "https://maps.google.com/maps?cid=15277887803303310399"}, {"slug": "subee-clothing", "name": "Subee Clothing", "city": "Maharagama", "whatsapp": "94776164796", "phone": "+94 77 616 4796", "rating": "4.2", "reviews": "11", "category": "fashion-retail", "mapsQuery": "Subee Clothing Maharagama", "tier": "⭐ WARM", "typeLabel": "Fashion/Clothing", "website": true, "maps": "https://maps.google.com/maps?cid=15884022424679783799"}];
+/* render.js — builds every section from App.business + the category preset. */
+(function () {
+  "use strict";
+  window.App = window.App || {};
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+
+  App.Render = {
+    cat: function () { return (App.categories || {})[App.business.category] || {}; },
+    build: function () {
+      var B = App.business, C = this.cat();
+      // nav links + brand
+      var links = C.showcase ? [["Showcase", "#showcase"], [C.interact.eyebrow || "Book", "#interact"], ["Reviews", "#proof"], ["Visit", "#visit"]] : [];
+      var nl = document.querySelector("[data-nav-links]"), nm = document.querySelector("[data-nav-mobile]");
+      links.forEach(function (l) { var a = el("a", null, l[0]); a.href = l[1]; nl.appendChild(a); var a2 = el("a", null, l[0]); a2.href = l[1]; nm.appendChild(a2); });
+      var mcta = el("a", "btn btn--accent", C.hero.cta1); mcta.setAttribute("data-wa", ""); mcta.target = "_blank"; mcta.rel = "noopener"; nm.appendChild(mcta);
+      document.querySelectorAll("[data-brand]").forEach(function (e) { e.textContent = B.name; });
+      document.querySelectorAll("[data-cta1]").forEach(function (e) { e.textContent = C.hero.cta1; });
+
+      // hero
+      var h = document.querySelector("[data-hero]"), hw = el("div", "container");
+      hw.appendChild(el("p", "eyebrow hero__eyebrow reveal", C.hero.eyebrow));
+      var h1 = el("h1", "display hero__title");
+      C.hero.title.forEach(function (ln, i) { var s = el("span", "line" + (i === C.hero.title.length - 1 ? " accent" : "")); s.textContent = ln; h1.appendChild(s); });
+      hw.appendChild(h1);
+      hw.appendChild(el("p", "hero__lede reveal", C.hero.lede));
+      var cta = el("div", "hero__cta reveal");
+      var c1 = el("a", "btn btn--accent btn--lg", C.hero.cta1); c1.setAttribute("data-wa", ""); c1.target = "_blank"; c1.rel = "noopener";
+      var c2 = el("a", "btn btn--line btn--lg", C.hero.cta2); c2.href = "#showcase";
+      cta.appendChild(c1); cta.appendChild(c2); hw.appendChild(cta);
+      var meta = el("div", "hero__meta reveal");
+      meta.appendChild(el("span", null, "★ " + B.rating + " · " + B.reviews + " reviews")); meta.appendChild(el("span", null, "·")); meta.appendChild(el("span", null, B.city));
+      hw.appendChild(meta); h.appendChild(hw);
+      var cue = el("a", "scrollcue", "Scroll"); cue.href = "#showcase"; h.appendChild(cue);
+
+      // showcase
+      var s = document.querySelector("[data-showcase]"), sw = el("div", "container");
+      var sh = el("div", "shead reveal"); sh.appendChild(el("p", "eyebrow", C.showcase.eyebrow)); sh.appendChild(el("h2", "display", C.showcase.title)); sh.appendChild(el("p", "shead__lede", C.showcase.lede)); sw.appendChild(sh);
+      var grid = el("div", "grid");
+      C.showcase.cards.forEach(function (card) { var cc = el("article", "glass card reveal"); cc.appendChild(el("h3", null, card.title)); cc.appendChild(el("div", "sub", card.sub)); if (card.price) cc.appendChild(el("div", "price", card.price)); grid.appendChild(cc); });
+      sw.appendChild(grid); s.appendChild(sw);
+
+      // interact (widget)
+      var it = document.querySelector("[data-interact]"), iw = el("div", "container interact");
+      var intro = el("div", "reveal"); intro.appendChild(el("p", "eyebrow", C.interact.eyebrow)); intro.appendChild(el("h2", "display", C.interact.title)); intro.appendChild(el("p", "shead__lede", C.interact.lede));
+      var im = el("div", "interact__meta"); im.appendChild(el("span", null, "📍 " + B.city)); im.appendChild(el("span", null, "🕒 Open daily")); intro.appendChild(im);
+      iw.appendChild(intro);
+      var host = el("form", "glass builder reveal"); host.setAttribute("data-builder", ""); iw.appendChild(host); it.appendChild(iw);
+      if (App.Widget) App.Widget.build(host, C.interact, B);
+
+      // proof
+      var pr = document.querySelector("[data-proof]"), pw = el("div", "container");
+      var ph = el("div", "shead reveal"); ph.appendChild(el("p", "eyebrow", C.proof.eyebrow)); ph.appendChild(el("h2", "display", C.proof.title)); pw.appendChild(ph);
+      var rv = el("div", "reviews");
+      C.proof.reviews.forEach(function (r) { var b = el("blockquote", "glass review reveal"); b.appendChild(el("div", "stars", "★★★★★")); b.appendChild(el("p", null, "“" + r.text + "”")); b.appendChild(el("cite", null, "— " + r.who)); rv.appendChild(b); });
+      pw.appendChild(rv); pr.appendChild(pw);
+
+      // footer
+      var f = document.querySelector("[data-footer]"), fw = el("div", "container footer__grid");
+      var fa = el("div", "reveal"); fa.appendChild(el("h2", "footer__brand", B.name)); fa.appendChild(el("p", "footer__line", (C.hero.eyebrow) + " · " + B.city));
+      var fcta = el("a", "btn btn--accent btn--lg", C.hero.cta1); fcta.setAttribute("data-wa", ""); fcta.target = "_blank"; fcta.rel = "noopener"; fcta.style.marginTop = "1.1rem"; fa.appendChild(fcta);
+      var fi = el("div", "footer__info reveal");
+      var p1 = el("p"); p1.appendChild(el("b", null, "Call")); var pa = el("a", null, " " + B.phone); pa.href = "tel:" + B.phone.replace(/\s/g, ""); p1.appendChild(pa); fi.appendChild(p1);
+      var p2 = el("p"); p2.appendChild(el("b", null, "Where")); p2.appendChild(document.createTextNode(" " + B.city + ", Sri Lanka")); fi.appendChild(p2);
+      var p3 = el("p"); var map = el("a", "footer__map", "Open in Google Maps →"); map.href = "https://maps.google.com/maps?q=" + encodeURIComponent(B.mapsQuery || B.name); map.target = "_blank"; map.rel = "noopener"; p3.appendChild(map); fi.appendChild(p3);
+      fw.appendChild(fa); fw.appendChild(fi); f.appendChild(fw);
+      f.appendChild(el("p", "footer__fine", "Demo by Inkora Web Studio"));
+    }
+  };
+})();
+
+/* widget.js — builds the right conversion widget for the category.
+   kinds: "basket" (items + total), "booking" (chip groups), "estimator" (slider + options). */
+(function () {
+  "use strict";
+  window.App = window.App || {};
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function money(n) { return "Rs. " + Math.round(n).toLocaleString("en-US"); }
+
+  App.Widget = {
+    build: function (form, I, B) {
+      var WA = B.whatsapp;
+      var out = el("div", "out"); out.setAttribute("aria-live", "polite");
+      var note = el("p", "note"); note.hidden = true;
+      var submit = el("button", "btn btn--accent btn--lg btn--block"); submit.type = "submit"; submit.textContent = I.cta;
+      function waOpen(lines) { window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener"); note.hidden = false; note.textContent = "Opening WhatsApp — add your name and send."; }
+
+      if (I.kind === "basket") {
+        var qty = I.items.map(function () { return 0; }); qty[0] = 1;
+        var box = el("div"); var tot = el("div", "total"); var totv = el("span"); tot.appendChild(el("span", null, "Total")); tot.appendChild(totv);
+        function total() { return I.items.reduce(function (s, it, i) { return s + it[1] * qty[i]; }, 0); }
+        function draw() { box.textContent = ""; I.items.forEach(function (it, i) {
+          var r = el("div", "item"); var n = el("div"); n.appendChild(el("b", null, it[0])); n.appendChild(el("div", "ip", money(it[1])));
+          var q = el("div", "qty"); var m = el("button", null, "−"), c = el("span", null, qty[i]), p = el("button", null, "+"); m.type = p.type = "button";
+          m.onclick = function () { if (qty[i] > 0) { qty[i]--; draw(); } }; p.onclick = function () { qty[i]++; draw(); };
+          q.appendChild(m); q.appendChild(c); q.appendChild(p); r.appendChild(n); r.appendChild(q); box.appendChild(r);
+        }); totv.textContent = money(total()); }
+        draw();
+        form.appendChild(box); form.appendChild(tot);
+        form.appendChild(out); form.appendChild(submit); form.appendChild(note);
+        function sum() { var L = []; I.items.forEach(function (it, i) { if (qty[i]) L.push(qty[i] + " × " + it[0]); }); out.innerHTML = "<b>" + (I.word || "Order") + ":</b> " + (L.join(", ") || "nothing yet") + " · " + money(total()); }
+        form.addEventListener("click", sum); sum();
+        form.addEventListener("submit", function (e) { e.preventDefault(); var L = []; I.items.forEach(function (it, i) { if (qty[i]) L.push(qty[i] + " x " + it[0]); });
+          if (!L.length) { note.hidden = false; note.textContent = "Pick at least one first."; return; }
+          waOpen([(I.word || "Order") + " from your website:", "", L.join("\n"), "Total: " + money(total()), "", "Name:", "Phone:"]); });
+
+      } else if (I.kind === "estimator") {
+        var sl = I.slider; var wrap = el("fieldset"); wrap.appendChild(el("legend", null, sl.label));
+        var input = document.createElement("input"); input.type = "range"; input.className = "slider"; input.min = sl.min; input.max = sl.max; input.step = sl.step; input.value = Math.round((sl.min + sl.max) / 2);
+        var val = el("div"); val.innerHTML = '<span class="sliderval"></span>';
+        wrap.appendChild(input); wrap.appendChild(val); form.appendChild(wrap);
+        var groups = buildGroups(form, I.groups);
+        form.appendChild(out); form.appendChild(submit); form.appendChild(note);
+        function mult() { var m = 1; (I.groups || []).forEach(function (g) { var v = form.querySelector('input[name="' + g.name + '"]:checked'); if (v) m *= parseFloat(v.getAttribute("data-mult") || 1); }); return m; }
+        function calc() { var area = +input.value; var est = area * sl.rate * mult(); val.querySelector(".sliderval").textContent = area.toLocaleString("en-US") + " " + sl.unit; out.innerHTML = "<b>Ballpark:</b> ~" + money(est) + " for " + area.toLocaleString("en-US") + " " + sl.unit; return est; }
+        input.addEventListener("input", calc); form.addEventListener("change", calc); calc();
+        form.addEventListener("submit", function (e) { e.preventDefault(); var est = calc(); var g = []; (I.groups || []).forEach(function (gr) { var v = form.querySelector('input[name="' + gr.name + '"]:checked'); g.push(gr.legend + ": " + (v ? v.value : "")); });
+          waOpen(["Estimate request:", "", sl.label + ": " + input.value + " " + sl.unit].concat(g).concat(["Ballpark: ~" + money(est), "", "Name:", "Phone:"])); });
+
+      } else { /* booking */
+        buildGroups(form, I.groups);
+        var fld = el("label", "field"); fld.appendChild(el("span", null, "Note (optional)")); var ti = document.createElement("input"); ti.type = "text"; ti.name = "note"; ti.autocomplete = "off"; fld.appendChild(ti); form.appendChild(fld);
+        form.appendChild(out); form.appendChild(submit); form.appendChild(note);
+        function v(n) { var e = form.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : ""; }
+        function sum() { var parts = (I.groups || []).map(function (g) { return v(g.name); }).filter(Boolean); out.innerHTML = "<b>Your request:</b> " + parts.join(" · "); }
+        form.addEventListener("change", sum); sum();
+        form.addEventListener("submit", function (e) { e.preventDefault(); var lines = ["Request:", ""]; (I.groups || []).forEach(function (g) { lines.push("• " + g.legend + ": " + v(g.name)); }); var nt = form.querySelector('input[name="note"]'); lines.push("• Note: " + ((nt && nt.value.trim()) || "—")); lines.push("", "Name:"); waOpen(lines); });
+      }
+
+      function buildGroups(form, groups) {
+        (groups || []).forEach(function (g) {
+          var fs = el("fieldset"); fs.appendChild(el("legend", null, g.legend)); var chips = el("div", "chips");
+          g.options.forEach(function (opt, i) {
+            var label = (typeof opt === "object") ? opt.label : opt; var mlt = (typeof opt === "object") ? opt.mult : null;
+            var lab = el("label", "pick"); var inp = document.createElement("input"); inp.type = "radio"; inp.name = g.name; inp.value = label; if (mlt != null) inp.setAttribute("data-mult", mlt); if (i === 0) inp.checked = true;
+            lab.appendChild(inp); lab.appendChild(el("span", null, label)); chips.appendChild(lab);
+          });
+          fs.appendChild(chips); form.appendChild(fs);
+        });
+      }
+    }
+  };
+})();
+
+/* nav.js */
+(function(){"use strict";window.App=window.App||{};
+ App.Nav={init:function(){var nav=document.querySelector("[data-nav]");if(!nav)return;var t=nav.querySelector("[data-nav-toggle]");
+  var s=function(){nav.classList.toggle("is-scrolled",window.scrollY>20);};s();addEventListener("scroll",s,{passive:true});
+  if(t){t.addEventListener("click",function(){var o=nav.classList.toggle("is-open");t.setAttribute("aria-expanded",o?"true":"false");});
+   nav.querySelectorAll("[data-nav-mobile] a").forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("is-open");});});}
+ }};})();
+
+/* board.js — fast, light leads board (no heavy libs). Cold-call script +
+   per-lead Call / Maps / WhatsApp (sends the premium demo link) / Done tracker. */
+(function () {
+  "use strict";
+  window.App = window.App || {};
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  var STUDIO = "94720237972"; // Inkora
+  var PRICE = { "cafe-restaurant": 30000, "gym-fitness": 25000, "salon-beauty": 25000, "auto-care": 25000, "gem-jewellery": 35000, "supermarket-grocery": 20000, "fashion-retail": 25000, "construction-realestate": 45000 };
+
+  App.Board = {
+    render: function () {
+      document.title = "Inkora — Leads Board";
+      var B = App.businesses || [];
+      var DONE = JSON.parse(localStorage.getItem("inkora_done") || "{}");
+      function save() { localStorage.setItem("inkora_done", JSON.stringify(DONE)); }
+      var mount = el("div", "board"); document.body.appendChild(mount);
+      var top = el("div", "board__top"), tw = el("div", "wrap");
+      tw.appendChild(el("h1", null, "Inkora — Leads Board"));
+      tw.appendChild(el("p", "board__sub", "Highest chance-to-buy first · Preview demo, Call, or WhatsApp · tick when done"));
+      var counts = el("div", "board__counts"); tw.appendChild(counts);
+      var guide = document.createElement("details"); guide.className = "guide";
+      guide.innerHTML = '<summary>📞 Cold-call script + pricing guide</summary>'
+        + '<div class="guide__b">'
+        + '<b>1. Open:</b> “ආයුබෝවන්, [කඩේ නම]da? Mama Inkora Web Studio eken [ඔබ නම]. 1 min kathakaramuda?”<br>'
+        + '<b>2. Hook:</b> “Google rating eka godak hodai. Website ekak nathuwa online search karanakota hamba wenne naha. Mama oyaalage business ekatama lassana website ekak FREE ekata hadala thiyenawa — balanawada?”<br>'
+        + '<b>3. Send demo:</b> WhatsApp button eka press karala demo link eka ewanna.<br>'
+        + '<b>4. “FB page thiyenawa”:</b> “FB eka hoda, habai Google eken hamba wenne naha, website ekak wage professional naha. Meka oyaalage 24/7 kade.”<br>'
+        + '<b>5. Price:</b> “Normal eka Rs.50,000+. Launch customers 10 denata Rs.20,000 — Rs.10,000 advance, live wenna kalin Rs.10,000.”<br>'
+        + '<b>6. Free changes:</b> “Oona tharam wenaskam FREE karala dennam, gevanne kamathi unoth witharai — risk ekak naha.”<br>'
+        + '<b>7. Close:</b> “Advance eka danna da? Heta demo eke real photos daala live karala dennam.”<br>'
+        + '<hr><b>💰 Pricing:</b> Mini mart 20k · Cafe/Gym/Salon/Car/Fashion 25k · Restaurant 30k · Gem 35k. Launch (first 10) Rs.20,000 flat.'
+        + '</div>';
+      tw.appendChild(guide);
+      var filters = el("div", "board__filters"); tw.appendChild(filters);
+      top.appendChild(tw); mount.appendChild(top);
+      var list = el("div", "wrap board__list"); mount.appendChild(list);
+
+      function demoURL(slug) { return location.origin + location.pathname + "#b=" + slug; }
+      function waNum(b) { return (b.whatsapp || "").replace(/\D/g, ""); }
+      function waIntro(l) {
+        var link = demoURL(l.slug);
+        var msg = "Ayubowan " + l.name + " 🙏 mama Inkora Web Studio eken. Oyaalage business ekata lassana website ekak FREE ekata hadala pennuwa. Rating eka godak hodai (" + l.rating + "⭐). Demo: " + link + "\n\nOona tharam wenaskam FREE karala denna puluwan — gevanne kamathi unoth witharai. — Inkora";
+        return "https://wa.me/" + waNum(l) + "?text=" + encodeURIComponent(msg);
+      }
+      var TYPES = ["All", "🔥 HOT"].concat(B.map(function (x) { return x.typeLabel; }).filter(function (v, i, a) { return a.indexOf(v) === i; }));
+      var filter = "All";
+      function draw() {
+        list.innerHTML = "";
+        var shown = B.filter(function (l) { if (filter === "All") return true; if (filter === "🔥 HOT") return l.tier.indexOf("HOT") >= 0; return l.typeLabel === filter; });
+        shown.forEach(function (l) {
+          var done = DONE[l.slug]; var c = el("div", "lead" + (done ? " done" : ""));
+          var bcl = l.tier.indexOf("HOT") >= 0 ? "hot" : (l.tier.indexOf("WARM") >= 0 ? "warm" : "cold");
+          var hd = el("div", "lead__hd"), left = el("div");
+          left.appendChild(el("div", "lead__nm", l.name));
+          left.appendChild(el("div", "lead__meta", l.typeLabel + " · " + l.city));
+          var mt = el("div", "lead__meta"); mt.innerHTML = '<span class="stars">★ ' + l.rating + '</span> · ' + (+l.reviews).toLocaleString("en-US") + ' reviews · ' + l.phone;
+          left.appendChild(mt);
+          left.appendChild(el("span", "web " + (l.website ? "yes" : "no"), l.website ? "has website" : "NO website — needs one"));
+          left.appendChild(el("div", "lead__meta", "💰 Suggested: Rs. " + (PRICE[l.category] || 25000).toLocaleString("en-US")));
+          hd.appendChild(left); hd.appendChild(el("span", "badge " + bcl, l.tier)); c.appendChild(hd);
+          var acts = el("div", "lead__acts");
+          var dm = el("a", "act demo", "👁 Preview demo"); dm.href = "#b=" + l.slug;
+          var cl = el("a", "act call", "📞 Call"); cl.href = "tel:" + l.phone.replace(/\s/g, "");
+          var mp = el("a", "act", "🗺 Maps"); mp.href = l.maps || ("https://maps.google.com/maps?q=" + encodeURIComponent(l.name)); mp.target = "_blank"; mp.rel = "noopener";
+          var wa = el("a", "act wa", "🟢 WhatsApp"); wa.href = waIntro(l); wa.target = "_blank"; wa.rel = "noopener";
+          var dn = el("button", "act done" + (done ? " on" : ""), done ? "✓ Done" : "Mark done");
+          dn.onclick = function () { if (DONE[l.slug]) delete DONE[l.slug]; else DONE[l.slug] = 1; save(); draw(); };
+          acts.appendChild(dm); acts.appendChild(cl); acts.appendChild(mp); acts.appendChild(wa); acts.appendChild(dn);
+          c.appendChild(acts); list.appendChild(c);
+        });
+        counts.innerHTML = '<span class="pill">Total: ' + B.length + '</span><span class="pill"><b>🔥 ' + B.filter(function (x) { return x.tier.indexOf("HOT") >= 0; }).length + ' HOT</b></span><span class="pill">Done: ' + Object.keys(DONE).length + '</span>';
+      }
+      TYPES.forEach(function (t) { var b = el("button", t === "All" ? "on" : null, t); b.onclick = function () { filter = t;[].forEach.call(filters.children, function (x) { x.className = (x.textContent === t) ? "on" : ""; }); draw(); }; filters.appendChild(b); });
+      draw();
+    }
+  };
+})();
+
+/* scene.js — mood-aware depth field (Three.js). Exposes App.SceneStart(),
+   called only for a demo after libs load. Guarded dynamic import; no errors if blocked. */
+(function () {
+  "use strict";
+  window.App = window.App || {};
+  function hex(v, d) { v = (v || d).replace("#", ""); return parseInt(v.length === 3 ? v.replace(/(.)/g, "$1$1") : v, 16); }
+
+  App.SceneStart = function () {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !App.isDemo) return;
+    import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js").then(function (THREE) {
+      var canvas = document.querySelector("[data-scene]"); if (!canvas) return;
+      var C = (App.categories || {})[(App.business || {}).category] || {};
+      var dark = (C.mood === "dark"); var accent = hex(C.accent, "#10b981");
+      var renderer; try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }); } catch (e) { return; }
+      var isM = innerWidth < 768;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isM ? 1.25 : 1.6));
+      renderer.setSize(innerWidth, innerHeight);
+      var scene = new THREE.Scene();
+      var camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 100); camera.position.z = 16;
+      var tc = document.createElement("canvas"); tc.width = tc.height = 64; var g = tc.getContext("2d");
+      var col = new THREE.Color(accent); var rgb = "rgb(" + ((col.r * 255) | 0) + "," + ((col.g * 255) | 0) + "," + ((col.b * 255) | 0) + ")";
+      var rg = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      rg.addColorStop(0, dark ? rgb : "rgba(255,255,255,0.95)"); rg.addColorStop(0.4, rgb.replace("rgb", "rgba").replace(")", ",0.5)")); rg.addColorStop(1, rgb.replace("rgb", "rgba").replace(")", ",0)"));
+      g.fillStyle = rg; g.fillRect(0, 0, 64, 64); var tex = new THREE.CanvasTexture(tc);
+      var N = isM ? 100 : 220, pos = new Float32Array(N * 3), sd = new Float32Array(N);
+      for (var i = 0; i < N; i++) { pos[i * 3] = (Math.random() - .5) * 34; pos[i * 3 + 1] = (Math.random() - .5) * 26; pos[i * 3 + 2] = (Math.random() - .5) * 20; sd[i] = Math.random() * 6.28; }
+      var geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      var mat = new THREE.PointsMaterial({ map: tex, size: dark ? (isM ? .5 : .42) : (isM ? 2.2 : 2.6), transparent: true, opacity: dark ? .85 : .16, depthWrite: false, blending: dark ? THREE.AdditiveBlending : THREE.NormalBlending });
+      var pts = new THREE.Points(geo, mat); scene.add(pts);
+      var mx = 0, my = 0, cx = 0, cy = 0, sy = 0;
+      addEventListener("pointermove", function (e) { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+      addEventListener("scroll", function () { sy = window.scrollY || 0; }, { passive: true });
+      addEventListener("resize", function () { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+      var vis = true; if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(canvas);
+      var clock = new THREE.Clock();
+      function loop() { requestAnimationFrame(loop); if (document.hidden || !vis) return;
+        var t = clock.getElapsedTime(); cx += (mx - cx) * .04; cy += (my - cy) * .04;
+        var p = geo.attributes.position.array; for (var i = 0; i < N; i++) { p[i * 3 + 1] += (dark ? .006 : .002) + Math.sin(t * .4 + sd[i]) * .0015; if (p[i * 3 + 1] > 13) p[i * 3 + 1] = -13; } geo.attributes.position.needsUpdate = true;
+        pts.rotation.y = cx * .25; pts.position.y = -sy * .0018; camera.position.x = cx * 2.2; camera.position.y = cy * -1.4; camera.lookAt(0, pts.position.y, 0);
+        renderer.render(scene, camera);
+      }
+      loop();
+    }).catch(function () {});
+  };
+})();
+
+/* app.js — router: board (no slug) vs premium demo (#b=slug / ?b=slug).
+   Heavy libs (gsap/scrolltrigger/lenis) load ONLY for a demo, keeping the board instant. */
+(function () {
+  "use strict";
+  window.App = window.App || {};
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function slug() {
+    var h = (location.hash || "").replace(/^#/, "");
+    if (h.indexOf("b=") === 0) return decodeURIComponent(h.slice(2));
+    return new URLSearchParams(location.search).get("b") || "";
+  }
+  function loadLibs(cb) {
+    if (window.__libs) { cb(); return; }
+    var u = ["https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js",
+             "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js",
+             "https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"];
+    var i = 0; (function n() { if (i >= u.length) { window.__libs = 1; cb(); return; } var sc = document.createElement("script"); sc.src = u[i++]; sc.onload = n; sc.onerror = n; document.head.appendChild(sc); })();
+  }
+  function theme(C, B) {
+    document.body.setAttribute("data-mood", C.mood || "light");
+    var r = document.documentElement.style;
+    if (C.accent) r.setProperty("--accent", C.accent);
+    if (C.accent2) r.setProperty("--accent2", C.accent2);
+    if (C.fontDisplay) r.setProperty("--font-dc", '"' + C.fontDisplay + '", system-ui, sans-serif');
+    if (C.fontBody) r.setProperty("--font", '"' + C.fontBody + '", system-ui, -apple-system, sans-serif');
+    var fl = document.getElementById("fontlink"); if (fl && C.fontHref) fl.href = C.fontHref;
+    document.title = (B.name || "Showcase") + " — " + (B.city || "") + " · demo";
+  }
+  function wireWA(B) {
+    var href = "https://wa.me/" + (B.whatsapp || "") + "?text=" + encodeURIComponent("Hi " + (B.name || "") + ", I'd like to get in touch.\n\nMy name:");
+    document.querySelectorAll("[data-wa]").forEach(function (a) { a.href = href; });
+  }
+  function reveals() {
+    var els = document.querySelectorAll(".reveal"); if (!els.length || reduce || !("IntersectionObserver" in window)) return;
+    document.documentElement.classList.add("js-reveal");
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }); }, { threshold: 0.1 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+  function count() {
+    var ns = document.querySelectorAll("[data-count]"); if (!ns.length) return;
+    function run(el) { var to = parseFloat(el.getAttribute("data-count")), dec = +(el.getAttribute("data-dec") || 0), suf = el.getAttribute("data-suffix") || "", t0 = null, d = 1400;
+      function f(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / d), v = to * (1 - Math.pow(1 - p, 3)); el.textContent = (dec ? v.toFixed(dec) : Math.round(v).toLocaleString("en-US")) + suf; if (p < 1) requestAnimationFrame(f); } requestAnimationFrame(f); }
+    if (reduce || !("IntersectionObserver" in window)) { ns.forEach(run); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } }); }, { threshold: 0.5 }); ns.forEach(function (n) { io.observe(n); });
+  }
+  function smooth() {
+    if (reduce || innerWidth < 1024 || typeof window.Lenis !== "function") return;
+    try { var l = new window.Lenis({ lerp: 0.11, smoothWheel: true }); App.lenis = l;
+      if (window.gsap && window.ScrollTrigger) { l.on("scroll", window.ScrollTrigger.update); window.gsap.ticker.add(function (t) { l.raf(t * 1000); }); window.gsap.ticker.lagSmoothing(0); }
+      else { requestAnimationFrame(function r(t) { l.raf(t); requestAnimationFrame(r); }); } } catch (e) {}
+  }
+  function fx() {
+    if (reduce || !window.gsap || !window.ScrollTrigger) return;
+    window.gsap.registerPlugin(window.ScrollTrigger);
+    window.gsap.from(".hero__title .line", { yPercent: 115, opacity: 0, duration: 1.05, stagger: 0.13, ease: "power4.out", delay: 0.15 });
+    window.gsap.utils.toArray(".shead").forEach(function (el) { window.gsap.to(el, { yPercent: -6, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top top", scrub: true } }); });
+    if (window.App.SceneChoreo) window.App.SceneChoreo();
+  }
+
+  function route() {
+    var sl = slug();
+    var biz = (App.businesses || []).filter(function (x) { return x.slug === sl; })[0];
+    if (biz) {
+      App.isDemo = true; App.business = biz;
+      var C = (App.categories || {})[biz.category] || (App.categories || {})["cafe-restaurant"] || {};
+      theme(C, biz);
+      if (App.Render) App.Render.build();
+      var back = document.createElement("a"); back.className = "backlink"; back.href = "#"; back.textContent = "← All leads"; document.body.appendChild(back);
+      wireWA(biz);
+      if (App.Nav) App.Nav.init();
+      reveals(); count();
+      loadLibs(function () { smooth(); fx(); if (App.SceneStart) App.SceneStart(); });
+    } else {
+      App.isDemo = false;
+      document.body.classList.add("board-mode");
+      if (App.Board) App.Board.render();
+    }
+  }
+  window.addEventListener("hashchange", function () { location.reload(); });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", route); else route();
+})();
+</script>
+</body></html>
