@@ -134,6 +134,7 @@ footer{border-top:1px solid var(--line);padding:42px 0;color:var(--muted);backgr
 .gal6 .c:hover img{transform:scale(1.08)}
 @media(max-width:640px){.gal6{grid-template-columns:1fr 1fr;grid-auto-rows:128px}.gal6 .c.big{grid-column:span 2;grid-row:span 2}}
 h1.big .w{display:inline-block}
+.feat,.gal6{perspective:1300px}
 .hero,.marq,.sec,.band2,footer,.stage{position:relative;z-index:1}
 .stage{min-height:46vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:54px 20px;background:radial-gradient(60% 55% at 50% 42%,color-mix(in srgb,var(--a) 13%,transparent),transparent 72%)}@media(min-width:821px){.stage{min-height:62vh}}
 .stage .eyebrow{letter-spacing:4px}
@@ -223,6 +224,17 @@ function renderBoard(){
   '<b>💰 Pricing guide (suggested value-based):</b><br>'+
   'Mini mart: Rs. 20,000 · Cafe/Chocolate: Rs. 25,000 · Gym: Rs. 25,000 · Salon: Rs. 25,000 · Car service: Rs. 25,000 · Restaurant: Rs. 30,000 · Gem/Jewellery: Rs. 35,000<br>'+
   '<small style="color:var(--muted)">Launch (first 10): Rs. 20,000 flat. Pasuwa business value anuwa uda price. Tool cost = Rs. 0 (free hosting), advance eka profit.</small>'+
+  '<hr style="border:0;border-top:1px solid var(--line);margin:10px 0">'+
+  '<b>✅ Kamathi unoth — me dewal ahaganna:</b><br>'+
+  '• Business name eka (brand eke widihata penna oona widiha)?<br>'+
+  '• Logo ekak thiyenawada? (WhatsApp eken ewanna kiyanna)<br>'+
+  '• Orders/bookings enna oona WhatsApp number eka?<br>'+
+  '• Main products/services + prices (Rs.)?<br>'+
+  '• Open hours saha location (Google Maps link)?<br>'+
+  '• Real photos 3–5k (products / shop / team)?<br>'+
+  '• Kamathi colours / style ekak thiyenawada?<br>'+
+  '• FB / Instagram page link?<br>'+
+  '• Advance eka danna puluwanda + live karanna date eka?'+
   '</div>';
  tw.appendChild(guide);
  var filters=el("div","filters");tw.appendChild(filters);
@@ -232,7 +244,7 @@ function renderBoard(){
  var TYPES=["All","🔥 HOT"].concat(B.map(function(x){return x.typeLabel;}).filter(function(v,i,a){return a.indexOf(v)===i;}));
  var filter="All";
  function waIntro(l){var link=demoURL(l.slug);
-  var msg="Hello "+l.name+",\n\nThis is Inkora Web Studio — we design premium websites for Sri Lankan businesses. We came across your excellent "+l.rating+"★ customer reviews and have created a free demo website for you, where your customers can explore what you offer and place orders or bookings directly through WhatsApp — with no commissions and no middleman.\n\nYou can preview it here:\n"+link+"\n\nThere is no cost to try it, and we provide unlimited free changes to make it exactly right. You only pay if you are happy with the result.\n\nWe would love to hear your thoughts.\n\nWarm regards,\nInkora Web Studio";
+  var msg="Hello "+l.name+" 👋\n\nThis is Inkora Web Studio. We built a FREE demo website for your business — your customers can order & book directly on WhatsApp, with no commission.\n\nSee it here:\n"+link+"\n\nUnlimited free changes. You only pay if you love it.\n\n— Inkora Web Studio";
   return "https://wa.me/"+waNum(l)+"?text="+encodeURIComponent(msg);}
  function draw(){
   list.innerHTML="";
@@ -277,7 +289,7 @@ function renderDemo(biz){
  var itemImg=function(ix){return P?P[ix%P.length]:items[ix][2];};
  var pool=[HERO,BAND].concat(GAL).concat(items.map(function(it,ix){return itemImg(ix);})).filter(function(v,i,a){return a.indexOf(v)===i;});
  var prog=el("div");prog.id="prog";app.appendChild(prog);
- document.title=biz.name+" | Sample demo";
+ document.title=biz.name;
  var mood=t.mood||MOOD[biz.type]||"light";document.documentElement.setAttribute("data-mood",mood);document.documentElement.style.setProperty("--a",t.accent);document.documentElement.style.setProperty("--a2",t.a2);document.documentElement.style.setProperty("--bg",(mood==="light"&&LIGHTBG[biz.type])?LIGHTBG[biz.type]:"#fbf6ee");
  var back=el("a","back","← All leads");back.href="#";app.appendChild(back);
  var muted=false,AC;
@@ -382,12 +394,13 @@ function renderDemo(biz){
   gsap.set(".rv",{y:48,autoAlpha:0});
   gsap.timeline({delay:.15}).from(".hcard h1 .w",{yPercent:120,autoAlpha:0,duration:.75,stagger:.07,ease:"power3.out"}).from(".hcard .hchips,.hcard .tag,.hcard .cta",{y:22,autoAlpha:0,duration:.6,stagger:.12,ease:"power3.out"},"-=.35");
   gsap.utils.toArray(".rv").forEach(function(e){gsap.to(e,{y:0,autoAlpha:1,duration:.8,ease:"power3.out",scrollTrigger:{trigger:e,start:"top 88%"}});});
-  gsap.to(".gal6 .c",{y:0,autoAlpha:1,duration:.7,stagger:.09,ease:"power3.out",scrollTrigger:{trigger:".gal6",start:"top 82%"}});
+  gsap.set(".gal6 .c",{rotateX:sm?0:16,transformOrigin:"50% 85%"});gsap.to(".gal6 .c",{y:0,autoAlpha:1,rotateX:0,duration:.85,stagger:.09,ease:"power3.out",scrollTrigger:{trigger:".gal6",start:"top 82%"}});
   var pb=document.getElementById("prog");addEventListener("scroll",function(){var h=document.documentElement;pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+"%";},{passive:true});
   if(!sm){
    gsap.to("#band2Ph",{yPercent:22,ease:"none",scrollTrigger:{trigger:".band2",start:"top bottom",end:"bottom top",scrub:true}});
    gsap.to("#heroPh",{yPercent:16,scale:1.14,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
    gsap.to("#storyPh",{yPercent:18,ease:"none",scrollTrigger:{trigger:".story",start:"top bottom",end:"bottom top",scrub:true}});
+   gsap.from(".dish",{autoAlpha:0,yPercent:8,rotateX:16,duration:.85,stagger:.08,ease:"power3.out",scrollTrigger:{trigger:".feat",start:"top 86%"}});
   }
   gsap.utils.toArray(".stat .n").forEach(function(n){var to=parseFloat(n.dataset.to),dec=+n.dataset.dec,o={v:0};gsap.to(o,{v:to,duration:1.5,ease:"power1.out",scrollTrigger:{trigger:n,start:"top 90%"},onUpdate:function(){n.textContent=dec?o.v.toFixed(1):Math.round(o.v).toLocaleString("en-US");}});});
  }
