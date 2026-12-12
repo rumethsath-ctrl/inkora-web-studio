@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://images.unsplash.com">
 <style>
 :root{--bg:#fbf6ee;--panel:#ffffff;--line:#efe5d4;--text:#20160a;--muted:#7a6a53;--a:#ff7a1a;--a2:#ffd27a;--green:#1faa52;--hot:#e23b2e}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;overflow-x:clip}body{overflow-x:clip}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
@@ -44,7 +44,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .hero .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(251,246,238,.92),rgba(251,246,238,.55) 46%,rgba(251,246,238,.12) 74%,rgba(251,246,238,.35))}
 @media(max-width:820px){.hero .shade{background:linear-gradient(180deg,rgba(251,246,238,.5),rgba(251,246,238,.78) 55%,rgba(251,246,238,.97))}}
 #scene{position:absolute;top:6%;right:2%;width:46%;height:70%;z-index:2;pointer-events:none}
-@media(max-width:820px){#scene{width:86%;right:-6%;top:2%;height:40%;opacity:.85}}
+@media(max-width:820px){#scene{width:84%;right:0;top:2%;height:40%;opacity:.85}}
 .hcard{position:relative;z-index:3;max-width:600px;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.9);border-radius:30px;padding:34px;box-shadow:0 30px 70px rgba(60,40,10,.14)}
 .hchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.82rem;font-weight:600}
@@ -61,7 +61,7 @@ h1.big{font-size:clamp(2.4rem,8vw,5rem);line-height:1;letter-spacing:-2px;font-w
 .marq .row{display:inline-block;animation:scrollx 22s linear infinite;font-weight:800;font-size:1.45rem}
 .marq .row span{margin:0 24px}.marq .row span.dot{color:var(--a)}
 @keyframes scrollx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.sec{padding:78px 0;position:relative}
+.sec{padding:78px 0;position:relative}@media(max-width:640px){.sec{padding:46px 0}.hero{min-height:86vh;padding:84px 0 44px}}
 h2{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.1;letter-spacing:-1px;margin:8px 0 10px;font-weight:800}
 .lead2{color:var(--muted);max-width:560px;font-size:1.05rem}
 .story{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
@@ -140,7 +140,10 @@ function safe(src){var d=document.createElement("div");d.style.cssText="width:10
 function demoURL(slug){return location.origin+location.pathname+"#b="+slug;}
 var PRICE={rest:30000,cafe:25000,gym:25000,salon:25000,car:25000,mart:20000,gem:35000};
 var app=document.getElementById("app");
-function route(){app.innerHTML="";var h=location.hash.replace(/^#/,"");var sl=h.indexOf("b=")===0?decodeURIComponent(h.slice(2)):"";var b=B.filter(function(x){return x.slug===sl;})[0];if(b){renderDemo(b);}else{renderBoard();}window.scrollTo(0,0);}
+function titleFromSlug(sl){var s=sl.replace(/[-_]+/g," ").replace(/([a-z])([A-Z])/g,"$1 $2").replace(/\s+/g," ").trim();s=s.replace(/\b\w/g,function(c){return c.toUpperCase();});return s||"Our Business";}
+function inferType(sl){var s=sl.toLowerCase();var m=[["gym",/gym|fit|cross|workout|muscle|strong|iron|flex|athlet|lift|train/],["cafe",/cafe|coffee|bake|bakery|dessert|choco|sweet|tea|patiss|cake|brew|donut|pastry/],["salon",/salon|beauty|spa|hair|nail|bridal|glow|makeup|barber|lash|skin/],["car",/car|auto|motor|wash|detail|garage|servic|wheel|tyre|tire|lube|mech/],["mart",/mart|super|grocery|store|foods|stores|market|mini|grocer/],["gem",/gem|jewel|jewell|gold|diamond|silver|karat|ornament|bullion/],["fashion",/fashion|cloth|clothing|wear|boutique|apparel|style|garment|dress|textile|label|threads/],["rest",/rest|resto|kitchen|grill|bbq|biryani|kottu|food|dine|curry|cuisine|spice|tandoor|hotel|lounge|bistro|eatery|podi|podium/]];for(var i=0;i<m.length;i++)if(m[i][1].test(s))return m[i][0];return "rest";}
+function synthBiz(sl){var type=inferType(sl),name=titleFromSlug(sl);return {slug:sl,name:name,type:type,area:"Sri Lanka",rating:4.8,reviews:146,wa:STUDIO_WHATSAPP,phone:"+"+STUDIO_WHATSAPP,phone_disp:"Chat on WhatsApp",maps:"",_synth:1};}
+function route(){app.innerHTML="";var h=location.hash.replace(/^#/,"");var sl=h.indexOf("b=")===0?decodeURIComponent(h.slice(2)):"";var b=B.filter(function(x){return x.slug===sl;})[0];if(b){renderDemo(b);}else if(sl){renderDemo(synthBiz(sl));}else{renderBoard();}window.scrollTo(0,0);}
 window.addEventListener("hashchange",route);
 
 /* ================= BOARD ================= */
@@ -271,7 +274,7 @@ function renderDemo(biz){
    q.appendChild(m);q.appendChild(c);q.appendChild(p);r.appendChild(n);r.appendChild(q);box.appendChild(r);});totV.textContent=money(total());hint.style.display="none";}
  wa.onclick=function(){var L=[];items.forEach(function(it,i){if(qty[i])L.push(qty[i]+" x "+it[0]);});if(!L.length){hint.textContent="Pick at least one first.";hint.style.display="block";return;}
    beep("chime");var txt=t.word+" from your website:\n\n"+L.join("\n")+(total()?("\nTotal: "+money(total())):"")+"\n\nName:\nPhone:";
-   window.open("https://wa.me/"+wn+"?text="+encodeURIComponent(txt),"_blank","noopener");hint.textContent="Opening WhatsApp to "+biz.name+" ("+biz.phone_disp+")…";hint.style.display="block";};
+   window.location.href="https://wa.me/"+wn+"?text="+encodeURIComponent(txt);hint.textContent="Opening WhatsApp to "+biz.name+" ("+biz.phone_disp+")…";hint.style.display="block";};
  ocard.appendChild(box);ocard.appendChild(tot);ocard.appendChild(wa);ocard.appendChild(hint);
  var info=el("div","card rv info");[["📍 Location",biz.area+" · tap Maps for directions"],["📞 Call",biz.phone_disp],["🕒 Hours","Mon–Sun · 9:00–21:00"],["⭐ Rating",(biz.rating).toFixed(1)+" ("+(biz.reviews).toLocaleString("en-US")+" reviews)"]].forEach(function(r){var p=el("p");p.appendChild(el("b",null,r[0]));p.appendChild(document.createTextNode(r[1]));info.appendChild(p);});
  cols.appendChild(ocard);cols.appendChild(info);ow.appendChild(cols);os.appendChild(ow);app.appendChild(os);draw();
